@@ -47,6 +47,17 @@ function getProductImages(prod) {
     return ["logo.png"];
 }
 
+// دوال مساعدة للتحقق من المقاس أو اللون المنتهي (تدعم: نفد، نفذ، خلص، خلصان)
+function isItemOutOfStock(text) {
+    if (!text) return false;
+    return text.includes("نفد") || text.includes("نفذ") || text.includes("خلص");
+}
+
+function cleanOptionName(text) {
+    if (!text) return "";
+    return text.replace(/\(?\s*(نفد|نفذ|خلص|خلصان)\s*\)?/g, "").trim();
+}
+
 // ==========================================
 // 2. ضغط الصور تلقائياً قبل الرفع إلى Firestore
 // ==========================================
@@ -304,6 +315,14 @@ function toggleWishlist(event, id) {
 }
 
 function updateFavCount() {
+    // تنظيف المفضلة تلقائياً من أي منتج اتحذف من المتجر
+    if (products.length > 0) {
+        const validWishlist = wishlist.filter(id => products.some(p => p.id === id));
+        if (validWishlist.length !== wishlist.length) {
+            wishlist = validWishlist;
+            localStorage.setItem("johanda_wishlist", JSON.stringify(wishlist));
+        }
+    }
     const el = document.getElementById("fav-count");
     if (el) el.innerText = wishlist.length;
 }
@@ -354,15 +373,29 @@ function renderRecentlyViewed() {
     });
 }
 
-// الإضافة السريعة للسلة من الكارت مباشرة (Quick Add)
+// الإضافة السريعة للسلة من الكارت مباشرة (Quick Add) - بتختار أول مقاس ولون متوفر تلقائياً
 function quickAddToCart(event, id) {
     event.stopPropagation();
     const prod = products.find(p => p.id === id);
     if (!prod || prod.inStock === false) return;
 
+    const prodSizes = prod.sizes || ["Standard"];
+    const firstAvailableSize = prodSizes.find(s => !isItemOutOfStock(s));
+    if (!firstAvailableSize) {
+        return showToast("❌ عذراً، جميع المقاسات نفدت حالياً!");
+    }
+    const defaultSize = cleanOptionName(firstAvailableSize);
+
+    let defaultColor = "";
+    if (prod.colors && prod.colors.length > 0) {
+        const firstAvailableColor = prod.colors.find(c => !isItemOutOfStock(c));
+        if (!firstAvailableColor) {
+            return showToast("❌ عذراً، جميع الألوان نفدت حالياً!");
+        }
+        defaultColor = cleanOptionName(firstAvailableColor);
+    }
+
     const finalPrice = (prod.discountPrice && prod.discountPrice < prod.price) ? prod.discountPrice : prod.price;
-    const defaultSize = (prod.sizes && prod.sizes[0]) || "Standard";
-    const defaultColor = (prod.colors && prod.colors.length > 0) ? prod.colors[0] : "";
 
     const existing = cart.find(item => item.id === prod.id && item.size === defaultSize && item.color === defaultColor);
     if (existing) {
@@ -498,7 +531,6 @@ function openProductModal(id) {
 
     const isAvailable = selectedProduct.inStock !== false;
     selectedQty = 1;
-    selectedSize = (selectedProduct.sizes && selectedProduct.sizes[0]) || "Standard";
 
     const imgs = getProductImages(selectedProduct);
     document.getElementById("detail-img").src = imgs[0];
@@ -530,28 +562,62 @@ function openProductModal(id) {
         ? `<span class="current-price">${finalPrice} ج.م</span> <span class="old-price">${selectedProduct.price} ج.م</span>`
         : `<span class="current-price">${finalPrice} ج.م</span>`;
 
+    // اختيار اللون مع دعم "نفد / نفذ / خلص"
     const colorsSection = document.getElementById("detail-colors-section");
     const colorsBox = document.getElementById("detail-colors");
     colorsBox.innerHTML = "";
     if (selectedProduct.colors && selectedProduct.colors.length > 0) {
         colorsSection.style.display = "block";
-        selectedColor = selectedProduct.colors[0];
-        selectedProduct.colors.forEach((col, idx) => {
-            colorsBox.innerHTML += `<button class="size-chip color-chip ${idx === 0 ? 'selected' : ''}" onclick="chooseColor('${col}', this)">${col}</button>`;
+        selectedColor = "";
+        let firstAvailableColorSet = false;
+
+        selectedProduct.colors.forEach((col) => {
+            const isOut = isItemOutOfStock(col);
+            const cleanName = cleanOptionName(col);
+
+            if (!isOut && !firstAvailableColorSet) {
+                selectedColor = cleanName;
+                firstAvailableColorSet = true;
+                colorsBox.innerHTML += `<button class="size-chip color-chip selected" onclick="chooseColor('${cleanName}', this)">${cleanName}</button>`;
+            } else if (isOut) {
+                colorsBox.innerHTML += `<button class="size-chip color-chip out-of-stock" disabled>${cleanName} (نفد)</button>`;
+            } else {
+                colorsBox.innerHTML += `<button class="size-chip color-chip" onclick="chooseColor('${cleanName}', this)">${cleanName}</button>`;
+            }
         });
     } else {
         colorsSection.style.display = "none";
         selectedColor = "";
     }
 
+    // اختيار المقاس مع دعم "نفد / نفذ / خلص"
     const sizesBox = document.getElementById("detail-sizes");
     sizesBox.innerHTML = "";
-    (selectedProduct.sizes || ["Standard"]).forEach((sz, idx) => {
-        sizesBox.innerHTML += `<button class="size-chip sz-chip ${idx === 0 ? 'selected' : ''}" onclick="chooseSize('${sz}', this)">${sz}</button>`;
+    selectedSize = "";
+    let firstAvailableSizeSet = false;
+    const prodSizes = selectedProduct.sizes || ["Standard"];
+
+    prodSizes.forEach((sz) => {
+        const isOut = isItemOutOfStock(sz);
+        const cleanSize = cleanOptionName(sz);
+
+        if (!isOut && !firstAvailableSizeSet) {
+            selectedSize = cleanSize;
+            firstAvailableSizeSet = true;
+            sizesBox.innerHTML += `<button class="size-chip sz-chip selected" onclick="chooseSize('${cleanSize}', this)">${cleanSize}</button>`;
+        } else if (isOut) {
+            sizesBox.innerHTML += `<button class="size-chip sz-chip out-of-stock" disabled>${cleanSize} (نفد)</button>`;
+        } else {
+            sizesBox.innerHTML += `<button class="size-chip sz-chip" onclick="chooseSize('${cleanSize}', this)">${cleanSize}</button>`;
+        }
     });
 
+    // قفل زر الإضافة للسلة لو كل المقاسات أو الألوان خلصت
     const addBtn = document.getElementById("detail-add-btn");
-    if (isAvailable) {
+    const hasAnySize = selectedSize !== "";
+    const hasAnyColor = !(selectedProduct.colors && selectedProduct.colors.length > 0) || selectedColor !== "";
+
+    if (isAvailable && hasAnySize && hasAnyColor) {
         addBtn.disabled = false;
         addBtn.style.background = "var(--primary-green)";
         addBtn.innerText = "أضف إلى السلة 🛒";
@@ -585,7 +651,7 @@ function changeQty(delta) {
 }
 
 function confirmAddToCart() {
-    if (!selectedProduct || selectedProduct.inStock === false) return;
+    if (!selectedProduct || selectedProduct.inStock === false || !selectedSize) return;
     const finalPrice = (selectedProduct.discountPrice && selectedProduct.discountPrice < selectedProduct.price) 
         ? selectedProduct.discountPrice 
         : selectedProduct.price;
