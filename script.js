@@ -363,7 +363,7 @@ function renderRecentlyViewed() {
         const price = prod.discountPrice || prod.price;
         list.innerHTML += `
             <div class="recent-card" onclick="openProductModal('${prod.id}')">
-                <img src="${imgs[0]}" alt="${prod.name}">
+                <img src="${imgs[0]}" alt="${prod.name}" loading="lazy" decoding="async">
                 <div class="recent-card-info">
                     <h4>${prod.name}</h4>
                     <span>${price} ج.م</span>
@@ -415,7 +415,7 @@ function quickAddToCart(event, id) {
     showToast(`⚡ أُضيف "${prod.name}" (${defaultSize}) للسلة!`);
 }
 
-// عرض المنتجات مع البحث والفلترة والترتيب
+// عرض المنتجات مع البحث والفلترة والترتيب + Lazy Loading للسرعة القصوى
 function renderProducts() {
     updateFavCount();
     renderRecentlyViewed();
@@ -482,7 +482,7 @@ function renderProducts() {
                 <button class="fav-card-btn" onclick="toggleWishlist(event, '${prod.id}')">
                     ${isFav ? '❤️' : '🤍'}
                 </button>
-                <img src="${imgs[0]}" alt="${prod.name}" style="${!isAvailable ? 'opacity:0.6;' : ''}">
+                <img src="${imgs[0]}" alt="${prod.name}" loading="lazy" decoding="async" style="${!isAvailable ? 'opacity:0.6;' : ''}">
                 <div class="product-info">
                     <span class="cat-tag">${prod.category}</span>
                     <h3>${prod.name}</h3>
@@ -543,7 +543,7 @@ function openProductModal(id) {
         thumbsBox.style.display = "flex";
         thumbsBox.innerHTML = "";
         imgs.forEach((src, idx) => {
-            thumbsBox.innerHTML += `<img src="${src}" class="thumb-img ${idx === 0 ? 'active' : ''}" onclick="switchGalleryImage(${idx}, ${imgs.length}, '${src}', this)">`;
+            thumbsBox.innerHTML += `<img src="${src}" loading="lazy" decoding="async" class="thumb-img ${idx === 0 ? 'active' : ''}" onclick="switchGalleryImage(${idx}, ${imgs.length}, '${src}', this)">`;
         });
     } else {
         counterEl.style.display = "none";
@@ -1049,7 +1049,7 @@ function renderAdminProducts() {
         adminList.innerHTML += `
             <div class="admin-item">
                 <div class="admin-item-info">
-                    <img src="${imgs[0]}" alt="">
+                    <img src="${imgs[0]}" alt="" loading="lazy" decoding="async">
                     <div>
                         <strong>${prod.name}</strong><br>
                         <small>${prod.discountPrice || prod.price} ج.م | 📸 ${imgs.length} | ${isAvailable ? '🟢 متوفر' : '🔴 نفد'}</small>
