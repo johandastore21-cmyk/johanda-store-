@@ -4,8 +4,527 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>لوحة تحكم الأونر | جوهندا ستور</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #0a0a0c;
+            --card-dark: #141418;
+            --input-dark: #1d1d24;
+            --gold: #d4af37;
+            --gold-bright: #f5d36c;
+            --gold-glow: rgba(212, 175, 55, 0.22);
+            --red: #d92638;
+            --red-dark: #a61423;
+            --red-glow: rgba(217, 38, 56, 0.25);
+            --text-light: #f4f4f5;
+            --text-muted: #9ca3af;
+            --border-gold: rgba(212, 175, 55, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            background-image:
+                radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(217, 38, 56, 0.1), transparent 40%);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        /* شريط العنوان العلوي */
+        .view-header-bar {
+            background: rgba(14, 14, 18, 0.95);
+            border-bottom: 2px solid var(--gold);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+        }
+
+        .view-header-bar h2 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--gold-bright);
+            letter-spacing: 0.3px;
+        }
+
+        .view-back-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--input-dark);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .view-back-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* الإشعارات */
+        .toast-box {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #141418;
+            color: var(--gold-bright);
+            border: 1px solid var(--gold);
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 15px var(--gold-glow);
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .toast-box.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* الحاوية الرئيسية */
+        .admin-page-container {
+            max-width: 680px;
+            margin: 18px auto;
+            padding: 0 12px;
+        }
+
+        .admin-card-box {
+            background: var(--card-dark);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.06);
+        }
+
+        /* شاشة تسجيل الدخول */
+        #admin-login {
+            padding: 10px 4px;
+            text-align: center;
+        }
+
+        .vip-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 0 12px var(--red-glow);
+        }
+
+        #admin-login h4 {
+            color: var(--gold-bright);
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        /* الحقول والأزرار */
+        input, select, textarea {
+            width: 100%;
+            background: var(--input-dark);
+            border: 1px solid #2d2d38;
+            color: var(--text-light);
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #6b7280;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-glow);
+        }
+
+        select option {
+            background: #141418;
+            color: #fff;
+        }
+
+        .main-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold), #b08b1e);
+            color: #0a0a0c;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 16px var(--gold-glow);
+            transition: transform 0.15s, opacity 0.2s;
+            margin-top: 4px;
+        }
+
+        .main-btn:active {
+            transform: scale(0.98);
+        }
+
+        .main-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .cancel-edit-btn {
+            width: 100%;
+            background: transparent;
+            color: var(--red);
+            border: 1px solid var(--red);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .row-inputs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .select-label {
+            display: block;
+            font-size: 12px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .file-label {
+            display: block;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px dashed var(--gold);
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 13px;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .file-label input[type="file"] {
+            margin-top: 6px;
+            margin-bottom: 0;
+            border: none;
+            background: transparent;
+            padding: 0;
+            font-size: 12px;
+        }
+
+        /* كروت الإحصائيات */
+        .stats-grid {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .stats-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stats-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .stat-card {
+            background: #1a1a22;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 10px 6px;
+            text-align: center;
+        }
+
+        .stat-card span {
+            display: block;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--gold-bright);
+        }
+
+        .stat-card small {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat-card.revenue-done {
+            border-color: rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), #181820);
+        }
+
+        .stat-card.revenue-pending {
+            border-color: rgba(217, 38, 56, 0.5);
+            background: linear-gradient(135deg, rgba(217, 38, 56, 0.14), #181820);
+        }
+
+        .stat-card.revenue-pending span {
+            color: #ff5c6c;
+        }
+
+        /* الشريط السريع */
+        .admin-quick-bar {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .admin-quick-bar .mini-btn {
+            flex: 1;
+            padding: 9px;
+            font-size: 12px;
+        }
+
+        /* التبويبات */
+        .admin-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+            background: #0f0f13;
+            padding: 5px;
+            border-radius: 12px;
+            border: 1px solid #262630;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 9px 4px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #0a0a0c;
+            font-weight: 900;
+            box-shadow: 0 2px 10px var(--gold-glow);
+        }
+
+        h4 {
+            color: var(--gold-bright);
+            font-size: 15px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-gold);
+            margin: 16px 0;
+            opacity: 0.5;
+        }
+
+        /* الأزرار الصغيرة */
+        .mini-btn {
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .edit-btn {
+            background: rgba(212, 175, 55, 0.16);
+            color: var(--gold-bright);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+        }
+
+        .stock-btn {
+            background: #272732;
+            color: #e5e7eb;
+            border: 1px solid #3f3f4e;
+        }
+
+        .del-btn {
+            background: rgba(217, 38, 56, 0.18);
+            color: #ff6b7a;
+            border: 1px solid rgba(217, 38, 56, 0.5);
+        }
+
+        .export-btn {
+            background: var(--gold);
+            color: #000;
+            font-weight: 800;
+        }
+
+        /* كروت المنتجات والأكواد */
+        .admin-item {
+            background: #1a1a22;
+            border: 1px solid #2a2a36;
+            border-right: 3px solid var(--gold);
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .admin-item-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .admin-item-info img {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid var(--border-gold);
+        }
+
+        .admin-item-info strong {
+            font-size: 13px;
+            color: #fff;
+        }
+
+        .admin-item-info small {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .admin-actions-btns {
+            display: flex;
+            gap: 5px;
+        }
+
+        /* قسم الطلبات */
+        .orders-tab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .orders-tab-header h4 {
+            margin-bottom: 0;
+        }
+
+        .order-filter-bar {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            margin-bottom: 12px;
+            padding-bottom: 4px;
+        }
+
+        .filter-chip {
+            background: #1a1a22;
+            color: var(--text-muted);
+            border: 1px solid #2d2d38;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .filter-chip.active {
+            background: var(--red);
+            color: #fff;
+            border-color: var(--red);
+            box-shadow: 0 0 10px var(--red-glow);
+        }
+
+        .order-card-admin {
+            background: #1a1a22;
+            border: 1px solid #2d2d38;
+            border-right: 4px solid var(--red);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .order-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2a2a35;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .order-card-top strong {
+            color: var(--gold-bright);
+            font-size: 14px;
+        }
+
+        .order-status-select {
+            width: auto;
+            margin-bottom: 0;
+            padding: 4px 8px;
+            font-size: 12px;
+            background: #121217;
+            border-color: var(--border-gold);
+        }
+
+        .order-wa-btn {
+            width: 100%;
+            margin-top: 8px;
+            background: linear-gradient(135deg, #1b5e20, #25d366);
+            color: #fff;
+            border: none;
+            padding: 8px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
 
@@ -14,18 +533,19 @@
     </div>
 
     <div class="view-header-bar">
-        <a href="index.html" class="view-back-btn" style="text-decoration:none;">➔</a>
-        <h2>🔐 لوحة تحكم الأونر — جوهندا ستور</h2>
+        <a href="index.html" class="view-back-btn">➔</a>
+        <h2>👑 لوحة تحكم الأونر — جوهندا ستور</h2>
     </div>
 
     <div class="admin-page-container">
         <div class="admin-card-box">
             <div id="admin-login">
-                <h4 style="margin-bottom:8px;">تسجيل دخول الأونر (آمن 100%)</h4>
+                <span class="vip-badge">VIP ADMIN ONLY</span>
+                <h4>🔐 تسجيل دخول الأونر</h4>
                 <input type="email" id="admin-email" placeholder="البريد الإلكتروني للأونر">
                 <input type="password" id="admin-pass" placeholder="كلمة المرور">
-                <button class="main-btn" id="login-btn" onclick="loginAdmin()">دخول</button>
-                <p id="login-error" style="color:#d93838; font-size:12px; margin-top:8px; text-align:center;"></p>
+                <button class="main-btn" id="login-btn" onclick="loginAdmin()">دخول للوحة التحكم</button>
+                <p id="login-error" style="color:#ff5c6c; font-size:12px; margin-top:10px; font-weight:700;"></p>
             </div>
 
             <div id="admin-panel" style="display: none;">
@@ -38,7 +558,7 @@
 
                 <div class="stats-grid stats-2">
                     <div class="stat-card revenue-done"><span id="stat-revenue-done">0 ج.م</span><small>💰 مبيعات مكتملة</small></div>
-                    <div class="stat-card revenue-pending"><span id="stat-revenue-pending">0 ج.م</span><small>⏳ مبيعات قيد التنفيذ</small></div>
+                    <div class="stat-card revenue-pending"><span id="stat-revenue-pending">0 ج.م</span><small>⏳ قيد التنفيذ</small></div>
                 </div>
 
                 <div class="admin-quick-bar">
@@ -72,13 +592,13 @@
                     </div>
                     <input type="text" id="prod-sizes" placeholder="المقاسات (مثلاً: M, L, XL, XXL)">
                     <input type="text" id="prod-colors" placeholder="الألوان (مثلاً: كشمير, نبيتي, زيتي, أسود)">
-                    <label class="file-label">📸 صور المنتج (حتى 4 صور):
+                    <label class="file-label">📸 صور المنتج (حتى 4 صور)
                         <input type="file" id="prod-img" accept="image/*" multiple>
                     </label>
                     <button class="main-btn" id="save-prod-btn" onclick="saveProductForm()">حفظ ونشر المنتج</button>
                     <button class="cancel-edit-btn" id="cancel-edit-btn" style="display:none;" onclick="resetProductForm()">إلغاء التعديل</button>
 
-                    <hr style="margin:15px 0; border-color:var(--border-color);">
+                    <hr>
                     <h4>📦 المنتجات الحالية</h4>
                     <div class="row-inputs" style="align-items:center;">
                         <input type="text" id="admin-prod-search" placeholder="🔍 بحث سريع..." onkeyup="renderAdminProducts()" style="flex:1;">
@@ -118,7 +638,7 @@
                         <input type="number" id="coupon-value" placeholder="قيمة الخصم">
                     </div>
                     <button class="main-btn" onclick="addCoupon()">إضافة الكود</button>
-                    <hr style="margin:15px 0; border-color:var(--border-color);">
+                    <hr>
                     <h4>الأكواد الفعالة حالياً</h4>
                     <div id="admin-coupons-list"></div>
                 </div>
@@ -129,13 +649,13 @@
                     <input type="tel" id="admin-vf-num" placeholder="01009426945">
                     <label class="select-label" style="margin-top:8px;">🟣 رقم إنستاباي (InstaPay):</label>
                     <input type="text" id="admin-ip-num" placeholder="01223638381">
-                    <hr style="margin:15px 0; border-color:var(--border-color);">
+                    <hr>
                     <h4>🚚 إعدادات الشحن</h4>
                     <div class="row-inputs">
                         <div style="flex:1;"><label class="select-label">سعر الشحن:</label><input type="number" id="admin-ship-cost" placeholder="40"></div>
                         <div style="flex:1;"><label class="select-label">شحن مجاني فوق:</label><input type="number" id="admin-free-ship" placeholder="1500"></div>
                     </div>
-                    <hr style="margin:15px 0; border-color:var(--border-color);">
+                    <hr>
                     <h4>📢 نص الشريط العلوي</h4>
                     <textarea id="admin-marquee-text" rows="2"></textarea>
                     <button class="main-btn" onclick="saveStoreSettings()">حفظ الإعدادات ✅</button>
@@ -144,7 +664,6 @@
         </div>
     </div>
 
-    <!-- مكتبات Firebase الأساسية + Auth + Firestore -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -246,7 +765,6 @@
             });
         }
 
-        // متابعة حالة تسجيل الدخول تلقائياً
         auth.onAuthStateChanged(user => {
             if (user) {
                 document.getElementById("admin-login").style.display = "none";
@@ -275,12 +793,12 @@
             try {
                 await auth.signInWithEmailAndPassword(email, pass);
                 document.getElementById("admin-pass").value = "";
-                showToast("✅ تم تسجيل الدخول بأمان!");
+                showToast("👑 أهلاً بك يا أونر!");
             } catch (err) {
                 errBox.innerText = "❌ الإيميل أو كلمة المرور غير صحيحة!";
             } finally {
                 btn.disabled = false;
-                btn.innerText = "دخول";
+                btn.innerText = "دخول للوحة التحكم";
             }
         }
 
@@ -421,7 +939,7 @@
                         <button class="mini-btn del-btn" onclick="deleteProduct('${prod.id}')">حذف</button>
                     </div>
                 </div>`;
-            }).join("") : "<p style='color:#777; font-size:12px;'>لا توجد منتجات مطابقة.</p>";
+            }).join("") : "<p style='color:#9ca3af; font-size:12px;'>لا توجد منتجات مطابقة.</p>";
         }
 
         function setOrderFilter(status, btnEl) {
@@ -465,10 +983,10 @@
                     <div><strong>📍 العنوان:</strong> ${ord.address}</div>
                     <div><strong>💳 الدفع:</strong> ${ord.paymentMethod}</div>
                     <div style="margin:4px 0;">${itemsText}</div>
-                    <div><strong>💰 الإجمالي:</strong> ${ord.total} ج.م</div>
+                    <div><strong>💰 الإجمالي:</strong> <span style="color:#f5d36c; font-weight:800;">${ord.total} ج.م</span></div>
                     <button type="button" class="order-wa-btn" onclick="messageCustomerWhatsApp('${ord.phone}', '${(ord.customerName||'').replace(/'/g,'')}', '${ord.orderId||'#JH'}', '${st}')">💬 واتساب العميل</button>
                 </div>`;
-            }).join("") : "<p style='color:#777; font-size:12px;'>لا توجد طلبات مطابقة.</p>";
+            }).join("") : "<p style='color:#9ca3af; font-size:12px;'>لا توجد طلبات مطابقة.</p>";
         }
 
         async function updateOrderStatus(docId, status) { await db.collection("orders").doc(docId).update({ status }); showToast("✅ تم تحديث الحالة!"); }
@@ -498,7 +1016,7 @@
         async function deleteCoupon(code) { await db.collection("coupons").doc(code).delete(); }
         function renderAdminCoupons() {
             const list = document.getElementById("admin-coupons-list");
-            list.innerHTML = coupons.length ? coupons.map(c => `<div class="admin-item"><div><strong>${c.code}</strong> — <small>${c.type === "percent" ? c.value + "%" : c.value + " ج.م"}</small></div><button class="mini-btn del-btn" onclick="deleteCoupon('${c.code}')">حذف</button></div>`).join("") : "<p style='color:#777; font-size:12px;'>لا توجد أكواد.</p>";
+            list.innerHTML = coupons.length ? coupons.map(c => `<div class="admin-item"><div><strong>${c.code}</strong> — <small>${c.type === "percent" ? c.value + "%" : c.value + " ج.م"}</small></div><button class="mini-btn del-btn" onclick="deleteCoupon('${c.code}')">حذف</button></div>`).join("") : "<p style='color:#9ca3af; font-size:12px;'>لا توجد أكواد.</p>";
         }
 
         async function saveStoreSettings() {
