@@ -10,6 +10,9 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
+// تفعيل التخزين المؤقت لتسريع المتجر وتقليل استهلاك Firebase
+db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+
 let products = [];
 let coupons = [];
 let storeSettings = {
@@ -28,6 +31,11 @@ let activeCoupon = null;
 let lastGeneratedOrderId = "";
 let activeView = "home";
 let previousViewBeforeProduct = "home";
+
+// متغيرات التحكم في عدد المنتجات المعروضة (Pagination) لمنع التهنيج عند 800+ منتج
+const PRODUCTS_PER_PAGE = 20;
+let homeProductsLimit = PRODUCTS_PER_PAGE;
+let searchProductsLimit = PRODUCTS_PER_PAGE;
 
 let selectedProduct = null;
 let selectedSize = "";
@@ -171,11 +179,6 @@ function showSkeletonProducts() {
 window.addEventListener("DOMContentLoaded", showSkeletonProducts);
 
 window.addEventListener("load", () => {
-    setTimeout(() => {
-        const splash = document.getElementById("splash-screen");
-        if (splash) splash.classList.add("hide-splash");
-    }, 2200);
-
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
     if (isIOS && !isStandalone && !sessionStorage.getItem("hide_install_banner")) {
@@ -236,6 +239,7 @@ function switchView(viewName) {
         if (target) target.classList.add("active-view");
 
         if (viewName === "search") {
+            searchProductsLimit = PRODUCTS_PER_PAGE;
             renderSearchPage();
             setTimeout(() => document.getElementById("page-search-input")?.focus(), 250);
         } else if (viewName === "wishlist") {
@@ -317,7 +321,20 @@ function renderSearchPage() {
         list.innerHTML = "<p style='grid-column:1/-1; text-align:center; padding:30px; color:#666;'>مفيش منتجات مطابقة لبحثك حالياً.</p>";
         return;
     }
-    list.innerHTML = filtered.map(buildProductCardHTML).join("");
+
+    const visible = filtered.slice(0, searchProductsLimit);
+    let html = visible.map(buildProductCardHTML).join("");
+    if (filtered.length > searchProductsLimit) {
+        html += `<div style="grid-column:1/-1; text-align:center; margin-top:12px;">
+            <button class="main-btn" style="max-width:260px;" onclick="loadMoreSearchProducts()">عرض المزيد (${filtered.length - searchProductsLimit} متبقي) ⬇️</button>
+        </div>`;
+    }
+    list.innerHTML = html;
+}
+
+function loadMoreSearchProducts() {
+    searchProductsLimit += PRODUCTS_PER_PAGE;
+    renderSearchPage();
 }
 
 function renderWishlistPage() {
@@ -499,11 +516,25 @@ function renderProducts() {
         list.innerHTML = "<p style='grid-column: 1/-1; text-align:center; padding:30px; color:#666;'>لا توجد منتجات في هذا القسم حالياً.</p>";
         return;
     }
-    list.innerHTML = filtered.map(buildProductCardHTML).join("");
+
+    const visible = filtered.slice(0, homeProductsLimit);
+    let html = visible.map(buildProductCardHTML).join("");
+    if (filtered.length > homeProductsLimit) {
+        html += `<div style="grid-column: 1/-1; text-align:center; margin-top:16px;">
+            <button class="main-btn" style="max-width:260px;" onclick="loadMoreHomeProducts()">عرض المزيد (${filtered.length - homeProductsLimit} متبقي) ⬇️</button>
+        </div>`;
+    }
+    list.innerHTML = html;
+}
+
+function loadMoreHomeProducts() {
+    homeProductsLimit += PRODUCTS_PER_PAGE;
+    renderProducts();
 }
 
 function selectCategory(cat, btnElement) {
     currentCategory = cat;
+    homeProductsLimit = PRODUCTS_PER_PAGE;
     document.querySelectorAll(".cat-btn").forEach(btn => btn.classList.remove("active"));
     btnElement.classList.add("active");
     renderProducts();
