@@ -1,6 +1,3 @@
-// ==========================================
-// 1. إعدادات Firebase لمتجر جوهندا ستور
-// ==========================================
 const firebaseConfig = {
     apiKey: "AIzaSyCinXXQtWTEZu_LMLljYw4l1k9ybKgImSs",
     authDomain: "johanda-store-ab0e3.firebaseapp.com",
@@ -15,7 +12,6 @@ const db = firebase.firestore();
 
 let products = [];
 let coupons = [];
-let orders = [];
 let storeSettings = {
     vodafone: "01009426945",
     instapay: "01223638381",
@@ -28,13 +24,10 @@ let wishlist = JSON.parse(localStorage.getItem("johanda_wishlist")) || [];
 let recentlyViewed = JSON.parse(localStorage.getItem("johanda_recent")) || [];
 let cart = [];
 let currentCategory = "الكل";
-let currentOrderFilter = "الكل";
 let activeCoupon = null;
-let editingProductId = null;
 let lastGeneratedOrderId = "";
 let activeView = "home";
 let previousViewBeforeProduct = "home";
-let initialOrdersLoaded = false;
 
 let selectedProduct = null;
 let selectedSize = "";
@@ -42,9 +35,7 @@ let selectedColor = "";
 let selectedQty = 1;
 
 const storeWhatsApp = "201025242470";
-const adminPassword = "Mahmoudsamy1590201101191985";
 
-// قاموس الألوان العربية لتحويلها لدوائر ألوان حقيقية تلقائياً
 const COLOR_HEX_MAP = {
     "اسود": "#111111", "أسود": "#111111", "black": "#111111",
     "ابيض": "#ffffff", "أبيض": "#ffffff", "white": "#ffffff",
@@ -89,66 +80,12 @@ function cleanOptionName(text) {
     return text.replace(/\(?\s*(نفد|نفذ|خلص|خلصان)\s*\)?/g, "").trim();
 }
 
-// ==========================================
-// 2. ضغط الصور تلقائياً قبل الرفع إلى Firestore
-// ==========================================
-function compressImage(file, maxWidth = 700, quality = 0.65) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = (e) => {
-            const img = new Image();
-            img.src = e.target.result;
-            img.onload = () => {
-                const canvas = document.createElement("canvas");
-                let w = img.width, h = img.height;
-                if (w > maxWidth) {
-                    h = Math.round((h * maxWidth) / w);
-                    w = maxWidth;
-                }
-                canvas.width = w;
-                canvas.height = h;
-                canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-                resolve(canvas.toDataURL("image/jpeg", quality));
-            };
-            img.onerror = reject;
-        };
-        reader.onerror = reject;
-    });
-}
-
-function readMultipleFiles(fileList) {
-    const files = Array.from(fileList).slice(0, 4);
-    return Promise.all(files.map(file => compressImage(file, 700, 0.65)));
-}
-
-function playNewOrderSound() {
-    try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.18);
-    } catch (e) {}
-}
-
-// ==========================================
-// 3. المزامنة الحية مع Firebase
-// ==========================================
 function startFirebaseListeners() {
     db.collection("products").orderBy("createdAt", "desc").onSnapshot(
         (snapshot) => {
             products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
             renderProducts();
             renderCurrentSubView();
-            if (document.getElementById("admin-panel")?.style.display === "block") {
-                refreshAdminDashboard();
-            }
         },
         (error) => console.error("خطأ في جلب المنتجات:", error)
     );
@@ -156,31 +93,8 @@ function startFirebaseListeners() {
     db.collection("coupons").onSnapshot(
         (snapshot) => {
             coupons = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-            if (document.getElementById("admin-panel")?.style.display === "block") {
-                refreshAdminDashboard();
-            }
         },
         (error) => console.error("خطأ في جلب الأكواد:", error)
-    );
-
-    db.collection("orders").orderBy("createdAt", "desc").onSnapshot(
-        (snapshot) => {
-            const isAdminOpen = document.getElementById("admin-panel")?.style.display === "block";
-            if (initialOrdersLoaded && isAdminOpen) {
-                const hasNewOrder = snapshot.docChanges().some(change => change.type === "added");
-                if (hasNewOrder) {
-                    playNewOrderSound();
-                    showToast("🔔 وصل طلب جديد دلوقتي!");
-                }
-            }
-            initialOrdersLoaded = true;
-            orders = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-            if (isAdminOpen) {
-                updateOrderStatsUI();
-                renderAdminOrders();
-            }
-        },
-        (error) => console.error("خطأ في جلب الطلبات:", error)
     );
 
     db.collection("settings").doc("payment").onSnapshot(
@@ -217,9 +131,6 @@ function applyStoreSettingsToUI() {
     }
 }
 
-// ==========================================
-// PWA & Load
-// ==========================================
 let deferredInstallPrompt = null;
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
@@ -288,18 +199,12 @@ window.addEventListener("load", () => {
     applyStoreSettingsToUI();
     startFirebaseListeners();
     updateCartUI();
-
-    if (window.location.hash === "#admin") {
-        switchView("admin");
-    }
 });
 
-// ==========================================
-// نظام الصفحات المستقلة
-// ==========================================
 function getHomeElements() {
     return [
         document.querySelector(".hero"),
+        document.querySelector(".trust-strip-wrap"),
         document.querySelector(".flash-sale-banner")?.parentElement,
         document.getElementById("shop-section"),
         document.querySelector("main.container"),
@@ -354,6 +259,15 @@ function buildProductCardHTML(prod) {
     else if (hasDiscount) badgeHTML = `<span class="discount-badge">خصم خاص</span>`;
 
     const multiImgBadge = imgs.length > 1 ? `<span class="multi-img-badge">📸 ${imgs.length} صور</span>` : "";
+
+    let cardColorsHTML = "";
+    if (prod.colors && prod.colors.length > 0) {
+        const shownColors = prod.colors.slice(0, 5);
+        const dots = shownColors.map(c => `<span class="card-color-dot" style="background:${resolveColorHex(c)};" title="${cleanOptionName(c)}"></span>`).join("");
+        const more = prod.colors.length > 5 ? `<span class="card-color-more">+${prod.colors.length - 5}</span>` : "";
+        cardColorsHTML = `<div class="card-colors-row">${dots}${more}</div>`;
+    }
+
     const priceHTML = hasDiscount
         ? `<span class="current-price">${finalPrice} ج.م</span> <span class="old-price">${prod.price} ج.م</span>`
         : `<span class="current-price">${finalPrice} ج.م</span>`;
@@ -376,6 +290,7 @@ function buildProductCardHTML(prod) {
             <div class="product-info">
                 <span class="cat-tag">${prod.category}</span>
                 <h3>${prod.name}</h3>
+                ${cardColorsHTML}
                 <div class="price-box">${priceHTML}</div>
                 ${actionButtonsHTML}
             </div>
@@ -423,22 +338,6 @@ function renderWishlistPage() {
 function renderCurrentSubView() {
     if (activeView === "search") renderSearchPage();
     if (activeView === "wishlist") renderWishlistPage();
-}
-
-// ==========================================
-// الدخول السري للأونر (8 ضغطات متتالية على اللوجو)
-// ==========================================
-let logoTapCount = 0;
-let logoTapTimer;
-function secretLogoTap() {
-    logoTapCount++;
-    clearTimeout(logoTapTimer);
-    if (logoTapCount >= 8) {
-        logoTapCount = 0;
-        switchView("admin");
-    } else {
-        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2500);
-    }
 }
 
 function toggleDarkMode() {
@@ -610,9 +509,6 @@ function selectCategory(cat, btnElement) {
     renderProducts();
 }
 
-// ==========================================
-// صفحة تفاصيل المنتج المستقلة + دوائر الألوان
-// ==========================================
 function toggleSizeGuide() {
     const box = document.getElementById("size-guide-box");
     box.style.display = box.style.display === "none" ? "block" : "none";
@@ -675,7 +571,6 @@ function openProductModal(id) {
         ? `<span class="current-price">${finalPrice} ج.م</span> <span class="old-price">${selectedProduct.price} ج.م</span>`
         : `<span class="current-price">${finalPrice} ج.م</span>`;
 
-    // الألوان كدوائر ألوان حقيقية
     const colorsSection = document.getElementById("detail-colors-section");
     const colorsBox = document.getElementById("detail-colors");
     const colorLabel = document.getElementById("selected-color-label");
@@ -707,7 +602,6 @@ function openProductModal(id) {
         if (colorLabel) colorLabel.innerText = "";
     }
 
-    // المقاسات
     const sizesBox = document.getElementById("detail-sizes");
     sizesBox.innerHTML = "";
     selectedSize = "";
@@ -732,7 +626,7 @@ function openProductModal(id) {
 
     if (isAvailable && hasAnySize && hasAnyColor) {
         addBtn.disabled = false;
-        addBtn.style.background = "var(--primary-green)";
+        addBtn.style.background = "";
         addBtn.innerText = "أضف إلى عربة التسوق 🛒";
     } else {
         addBtn.disabled = true;
@@ -809,9 +703,6 @@ function confirmAddToCart() {
     showToast(`✅ تمت إضافة "${selectedProduct.name}" لعربة التسوق!`);
 }
 
-// ==========================================
-// عربة التسوق
-// ==========================================
 function toggleCart() { switchView("cart"); }
 
 function selectPaymentMethod(methodName, cardId) {
@@ -995,366 +886,16 @@ function closeReceiptModal() {
 }
 
 // ==========================================
-// لوحة تحكم الأونر المستقلة
+// الدخول السري للوحة الأدمن (3 ضغطات على حقوق النشر)
 // ==========================================
-function openAdminModal() { switchView("admin"); }
-function closeAdminModal() { resetProductForm(); switchView("home"); }
-
-function checkAdminPass() {
-    if (document.getElementById("admin-pass").value === adminPassword) {
-        document.getElementById("admin-login").style.display = "none";
-        document.getElementById("admin-panel").style.display = "block";
-        document.getElementById("admin-pass").value = "";
-        refreshAdminDashboard();
-    } else {
-        alert("الرقم السري غير صحيح!");
+let adminTapCount = 0;
+let adminTapTimer;
+function secretAdminTap() {
+    adminTapCount++;
+    clearTimeout(adminTapTimer);
+    if (adminTapCount >= 3) {
+        adminTapCount = 0;
+        window.location.href = "admin.html";
     }
-}
-
-function logoutAdmin() {
-    resetProductForm();
-    document.getElementById("admin-panel").style.display = "none";
-    document.getElementById("admin-login").style.display = "block";
-    document.getElementById("admin-pass").value = "";
-    showToast("🔒 تم تسجيل الخروج من لوحة الأدمن");
-}
-
-function switchAdminTab(tabId, btnElement) {
-    document.querySelectorAll(".tab-content").forEach(tab => tab.style.display = "none");
-    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
-    document.getElementById(tabId).style.display = "block";
-    btnElement.classList.add("active");
-}
-
-function copyStoreLink() {
-    const url = window.location.origin + window.location.pathname;
-    navigator.clipboard.writeText(url);
-    showToast("🔗 تم نسخ رابط المتجر بنجاح!");
-}
-
-function updateOrderStatsUI() {
-    let doneTotal = 0;
-    let pendingTotal = 0;
-    orders.forEach(ord => {
-        const amount = Number(ord.total) || 0;
-        if (ord.status === "تم التوصيل") doneTotal += amount;
-        else pendingTotal += amount;
-    });
-    const statOrders = document.getElementById("stat-total-orders");
-    const statDone = document.getElementById("stat-revenue-done");
-    const statPending = document.getElementById("stat-revenue-pending");
-    if (statOrders) statOrders.innerText = orders.length;
-    if (statDone) statDone.innerText = `${doneTotal} ج.م`;
-    if (statPending) statPending.innerText = `${pendingTotal} ج.م`;
-}
-
-function refreshAdminDashboard() {
-    document.getElementById("stat-total-products").innerText = products.length;
-    document.getElementById("stat-active-offers").innerText = products.filter(p => p.discountPrice && p.discountPrice < p.price).length;
-    document.getElementById("stat-coupons").innerText = coupons.length;
-    updateOrderStatsUI();
-
-    document.getElementById("admin-vf-num").value = storeSettings.vodafone;
-    document.getElementById("admin-ip-num").value = storeSettings.instapay;
-    document.getElementById("admin-ship-cost").value = storeSettings.shippingCost;
-    document.getElementById("admin-free-ship").value = storeSettings.freeShippingThreshold;
-    document.getElementById("admin-marquee-text").value = storeSettings.marqueeText;
-
-    renderAdminProducts();
-    renderAdminOrders();
-    renderAdminCoupons();
-}
-
-function exportOrdersToCSV() {
-    if (orders.length === 0) return alert("لا توجد طلبات لتصديرها حالياً!");
-    const headers = ["رقم الطلب", "اسم العميل", "الموبايل", "العنوان", "طريقة الدفع", "الأصناف", "الإجمالي (ج.م)", "الحالة"];
-    const rows = orders.map(ord => {
-        const itemsStr = (ord.items || []).map(it => `${it.name} (${it.size}${it.color ? ' - ' + it.color : ''}) × ${it.qty}`).join(" | ");
-        return [
-            ord.orderId || "#JH",
-            ord.customerName || "",
-            ord.phone || "",
-            ord.address || "",
-            ord.paymentMethod || "",
-            itemsStr,
-            ord.total || 0,
-            ord.status || "جديد"
-        ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(",");
-    });
-
-    const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `johanda-orders-${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-    showToast("📊 تم تصدير الطلبات لملف إكسل بنجاح!");
-}
-
-async function saveStoreSettings() {
-    const vf = document.getElementById("admin-vf-num").value.trim();
-    const ip = document.getElementById("admin-ip-num").value.trim();
-    const ship = Number(document.getElementById("admin-ship-cost").value);
-    const freeShip = Number(document.getElementById("admin-free-ship").value);
-    const marquee = document.getElementById("admin-marquee-text").value.trim();
-
-    if (!vf || !ip) return alert("اكتب رقم فودافون كاش ورقم إنستاباي!");
-
-    try {
-        await db.collection("settings").doc("payment").set({
-            vodafone: vf,
-            instapay: ip,
-            shippingCost: isNaN(ship) ? 40 : ship,
-            freeShippingThreshold: isNaN(freeShip) ? 1500 : freeShip,
-            marqueeText: marquee || storeSettings.marqueeText
-        });
-        showToast("✅ تم حفظ جميع إعدادات المتجر بنجاح!");
-    } catch (err) {
-        alert("خطأ في حفظ الإعدادات: " + err.message);
-    }
-}
-
-async function saveProductForm() {
-    const name = document.getElementById("prod-name").value.trim();
-    const category = document.getElementById("prod-category").value;
-    const desc = document.getElementById("prod-desc").value.trim();
-    const price = Number(document.getElementById("prod-price").value);
-    const discountPrice = Number(document.getElementById("prod-discount").value) || null;
-    const sizesStr = document.getElementById("prod-sizes").value.trim();
-    const colorsStr = document.getElementById("prod-colors").value.trim();
-    const imgInput = document.getElementById("prod-img");
-    const saveBtn = document.getElementById("save-prod-btn");
-
-    if (!name || !price || !sizesStr) return alert("من فضلك املأ اسم المنتج والسعر والمقاسات!");
-
-    const sizesArray = sizesStr.split(",").map(s => s.trim()).filter(s => s);
-    const colorsArray = colorsStr ? colorsStr.split(",").map(c => c.trim()).filter(c => c) : [];
-
-    saveBtn.disabled = true;
-    saveBtn.innerText = "جاري الحفظ أونلاين...";
-
-    try {
-        let uploadedImages = null;
-        if (imgInput.files && imgInput.files.length > 0) uploadedImages = await readMultipleFiles(imgInput.files);
-
-        if (editingProductId) {
-            const oldProd = products.find(p => p.id === editingProductId);
-            const oldImgs = oldProd ? getProductImages(oldProd) : ["logo.png"];
-            await db.collection("products").doc(editingProductId).update({
-                name, category, desc, price, discountPrice,
-                sizes: sizesArray, colors: colorsArray, images: uploadedImages || oldImgs
-            });
-            showToast("✅ تم حفظ التعديلات أونلاين بنجاح!");
-        } else {
-            await db.collection("products").add({
-                name, category, desc, price, discountPrice,
-                sizes: sizesArray, colors: colorsArray, images: uploadedImages || ["logo.png"],
-                inStock: true, createdAt: firebase.firestore.FieldValue.serverTimestamp()
-            });
-            showToast("🎉 تم نشر المنتج الجديد في المتجر أونلاين!");
-        }
-        resetProductForm();
-    } catch (err) {
-        alert("حدث خطأ أثناء الحفظ: " + err.message);
-    } finally {
-        saveBtn.disabled = false;
-    }
-}
-
-function editProduct(id) {
-    const prod = products.find(p => p.id === id);
-    if (!prod) return;
-    editingProductId = id;
-    document.getElementById("form-title").innerText = "✏️ تعديل المنتج: " + prod.name;
-    document.getElementById("prod-name").value = prod.name;
-    document.getElementById("prod-category").value = prod.category;
-    document.getElementById("prod-desc").value = prod.desc || "";
-    document.getElementById("prod-price").value = prod.price;
-    document.getElementById("prod-discount").value = prod.discountPrice || "";
-    document.getElementById("prod-sizes").value = (prod.sizes || []).join(", ");
-    document.getElementById("prod-colors").value = prod.colors ? prod.colors.join(", ") : "";
-    document.getElementById("save-prod-btn").innerText = "حفظ التعديلات ✅";
-    document.getElementById("cancel-edit-btn").style.display = "block";
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function resetProductForm() {
-    editingProductId = null;
-    document.getElementById("form-title").innerText = "➕ إضافة منتج جديد";
-    document.getElementById("prod-name").value = "";
-    document.getElementById("prod-desc").value = "";
-    document.getElementById("prod-price").value = "";
-    document.getElementById("prod-discount").value = "";
-    document.getElementById("prod-sizes").value = "";
-    document.getElementById("prod-colors").value = "";
-    document.getElementById("prod-img").value = "";
-    document.getElementById("save-prod-btn").innerText = "حفظ ونشر المنتج";
-    document.getElementById("cancel-edit-btn").style.display = "none";
-}
-
-async function toggleStock(id) {
-    const prod = products.find(p => p.id === id);
-    if (prod) await db.collection("products").doc(id).update({ inStock: prod.inStock === false ? true : false });
-}
-
-async function deleteProduct(id) {
-    if (confirm("هل أنت متأكد من حذف هذا المنتج نهائياً؟")) await db.collection("products").doc(id).delete();
-}
-
-function renderAdminProducts() {
-    const adminList = document.getElementById("admin-products-list");
-    if (!adminList) return;
-    const q = (document.getElementById("admin-prod-search")?.value || "").toLowerCase().trim();
-    const sortBy = document.getElementById("admin-prod-sort")?.value || "newest";
-
-    let listToShow = products.filter(p => p.name.toLowerCase().includes(q) || (p.category && p.category.toLowerCase().includes(q)));
-
-    if (sortBy === "low-price") listToShow.sort((a, b) => (a.discountPrice || a.price) - (b.discountPrice || b.price));
-    else if (sortBy === "high-price") listToShow.sort((a, b) => (b.discountPrice || b.price) - (a.discountPrice || a.price));
-    else if (sortBy === "out-of-stock") listToShow.sort((a, b) => (a.inStock === false ? 0 : 1) - (b.inStock === false ? 0 : 1));
-
-    adminList.innerHTML = "";
-    if (listToShow.length === 0) {
-        adminList.innerHTML = "<p style='color:#777; font-size:12px; padding:10px;'>لا توجد منتجات مطابقة.</p>";
-        return;
-    }
-    listToShow.forEach(prod => {
-        const isAvailable = prod.inStock !== false;
-        const imgs = getProductImages(prod);
-        adminList.innerHTML += `
-            <div class="admin-item">
-                <div class="admin-item-info">
-                    <img src="${imgs[0]}" alt="" loading="lazy" decoding="async">
-                    <div>
-                        <strong>${prod.name}</strong><br>
-                        <small>${prod.discountPrice || prod.price} ج.م | 📸 ${imgs.length} | ${isAvailable ? '🟢 متوفر' : '🔴 نفد'}</small>
-                    </div>
-                </div>
-                <div class="admin-actions-btns">
-                    <button class="mini-btn edit-btn" onclick="editProduct('${prod.id}')">تعديل</button>
-                    <button class="mini-btn stock-btn" onclick="toggleStock('${prod.id}')">${isAvailable ? 'نفد' : 'توفر'}</button>
-                    <button class="mini-btn del-btn" onclick="deleteProduct('${prod.id}')">حذف</button>
-                </div>
-            </div>
-        `;
-    });
-}
-
-function setOrderFilter(status, btnEl) {
-    currentOrderFilter = status;
-    document.querySelectorAll("#order-filter-bar .filter-chip").forEach(b => b.classList.remove("active"));
-    if (btnEl) btnEl.classList.add("active");
-    renderAdminOrders();
-}
-
-function messageCustomerWhatsApp(phone, name, orderId, status) {
-    let cleanPhone = String(phone || "").replace(/\D/g, "");
-    if (cleanPhone.startsWith("0")) cleanPhone = "2" + cleanPhone;
-    else if (!cleanPhone.startsWith("20") && cleanPhone.length === 10) cleanPhone = "20" + cleanPhone;
-
-    const msg = `أهلاً أ/ ${name} 🌿\nمعاك متجر *جوهندا ستور* بخصوص طلبك رقم *${orderId}*.\nحالة الطلب الحالية: *${status}*.\nلو عندك أي استفسار إحنا تحت أمرك!`;
-    window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, "_blank");
-}
-
-function renderAdminOrders() {
-    updateOrderStatsUI();
-    const list = document.getElementById("admin-orders-list");
-    if (!list) return;
-
-    const q = (document.getElementById("admin-order-search")?.value || "").toLowerCase().trim();
-    const filteredOrders = orders.filter(ord => {
-        const status = ord.status || "جديد";
-        const matchStatus = currentOrderFilter === "الكل" || status === currentOrderFilter;
-        const matchSearch = !q ||
-            (ord.orderId && ord.orderId.toLowerCase().includes(q)) ||
-            (ord.customerName && ord.customerName.toLowerCase().includes(q)) ||
-            (ord.phone && String(ord.phone).includes(q));
-        return matchStatus && matchSearch;
-    });
-
-    if (filteredOrders.length === 0) {
-        list.innerHTML = "<p style='color:#777; font-size:12px; padding:10px;'>لا توجد طلبات مطابقة حالياً.</p>";
-        return;
-    }
-
-    list.innerHTML = filteredOrders.map(ord => {
-        const status = ord.status || "جديد";
-        const safeName = (ord.customerName || "").replace(/'/g, "");
-        const safeOrderId = (ord.orderId || "#JH").replace(/'/g, "");
-        const itemsText = (ord.items || []).map(it => `• ${it.name} (${it.size}${it.color ? ' - ' + it.color : ''}) × ${it.qty}`).join("<br>");
-        return `
-            <div class="order-card-admin">
-                <div class="order-card-top">
-                    <strong>${ord.orderId || '#JH'}</strong>
-                    <div style="display:flex; gap:6px; align-items:center;">
-                        <select class="order-status-select" onchange="updateOrderStatus('${ord.docId}', this.value)">
-                            <option value="جديد" ${status === 'جديد' ? 'selected' : ''}>🟡 جديد</option>
-                            <option value="جاري التوصيل" ${status === 'جاري التوصيل' ? 'selected' : ''}>🚚 جاري التوصيل</option>
-                            <option value="تم التوصيل" ${status === 'تم التوصيل' ? 'selected' : ''}>✅ تم التوصيل</option>
-                        </select>
-                        <button class="mini-btn del-btn" onclick="deleteOrder('${ord.docId}')">حذف</button>
-                    </div>
-                </div>
-                <div><strong>👤 العميل:</strong> ${ord.customerName} (${ord.phone})</div>
-                <div><strong>📍 العنوان:</strong> ${ord.address}</div>
-                <div><strong>💳 الدفع:</strong> ${ord.paymentMethod}</div>
-                <div style="margin:4px 0;">${itemsText}</div>
-                <div><strong>💰 الإجمالي:</strong> ${ord.total} ج.م</div>
-                <button type="button" class="order-wa-btn" onclick="messageCustomerWhatsApp('${ord.phone}', '${safeName}', '${safeOrderId}', '${status}')">
-                    💬 واتساب العميل
-                </button>
-            </div>
-        `;
-    }).join("");
-}
-
-async function updateOrderStatus(docId, status) {
-    await db.collection("orders").doc(docId).update({ status });
-    showToast("✅ تم تحديث حالة الطلب!");
-}
-
-async function deleteOrder(docId) {
-    if (confirm("هل أنت متأكد من حذف هذا الطلب؟")) {
-        await db.collection("orders").doc(docId).delete();
-    }
-}
-
-async function addCoupon() {
-    const code = document.getElementById("coupon-code").value.trim().toUpperCase();
-    const type = document.getElementById("coupon-type").value;
-    const value = Number(document.getElementById("coupon-value").value);
-    if (!code || !value) return alert("اكتب اسم الكود وقيمة الخصم!");
-    try {
-        await db.collection("coupons").doc(code).set({ code, type, value });
-        document.getElementById("coupon-code").value = "";
-        document.getElementById("coupon-value").value = "";
-        showToast("🎟️ تم تفعيل كود الخصم أونلاين بنجاح!");
-    } catch (err) {
-        alert("خطأ في إضافة الكود: " + err.message);
-    }
-}
-
-async function deleteCoupon(code) { await db.collection("coupons").doc(code).delete(); }
-
-function renderAdminCoupons() {
-    const list = document.getElementById("admin-coupons-list");
-    if (!list) return;
-    list.innerHTML = "";
-    if (coupons.length === 0) {
-        list.innerHTML = "<p style='color:#777; font-size:12px;'>لا توجد أكواد خصم نشطة.</p>";
-        return;
-    }
-    coupons.forEach(c => {
-        const desc = c.type === "percent" ? `خصم ${c.value}%` : `خصم ${c.value} ج.م`;
-        list.innerHTML += `
-            <div class="admin-item">
-                <div><strong>${c.code}</strong> — <small>${desc}</small></div>
-                <button class="mini-btn del-btn" onclick="deleteCoupon('${c.code}')">حذف</button>
-            </div>
-        `;
-    });
+    adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 1000);
 }
