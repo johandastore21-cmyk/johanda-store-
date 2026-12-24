@@ -7,669 +7,102 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-black: #0a0a0c;
-            --card-dark: #141418;
-            --input-dark: #1d1d24;
-            --gold: #d4af37;
-            --gold-bright: #f5d36c;
-            --gold-glow: rgba(212, 175, 55, 0.22);
-            --red: #d92638;
-            --red-dark: #a61423;
-            --red-glow: rgba(217, 38, 56, 0.25);
-            --text-light: #f4f4f5;
-            --text-muted: #9ca3af;
-            --border-gold: rgba(212, 175, 55, 0.3);
+            --bg-black: #0a0a0c; --card-dark: #141418; --input-dark: #1d1d24;
+            --gold: #d4af37; --gold-bright: #f5d36c; --gold-glow: rgba(212, 175, 55, 0.22);
+            --red: #d92638; --red-dark: #a61423; --red-glow: rgba(217, 38, 56, 0.25);
+            --text-light: #f4f4f5; --text-muted: #9ca3af; --border-gold: rgba(212, 175, 55, 0.3);
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
         body {
             background-color: var(--bg-black);
-            background-image:
-                radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 40%),
-                radial-gradient(circle at bottom left, rgba(217, 38, 56, 0.1), transparent 40%);
-            color: var(--text-light);
-            min-height: 100vh;
-            padding-bottom: 40px;
+            background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 40%), radial-gradient(circle at bottom left, rgba(217, 38, 56, 0.1), transparent 40%);
+            color: var(--text-light); min-height: 100vh; padding-bottom: 40px;
         }
-
-        /* ====== شاشة دخلة الأدمن (رعب وفخامة: 5 ثواني) ====== */
         #admin-splash-screen {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at center, #2a0005 0%, #0a0000 55%, #000000 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 999999;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
-            overflow: hidden;
-            font-family: 'Cairo', sans-serif;
+            position: fixed; inset: 0; background: radial-gradient(circle at center, #2a0005 0%, #0a0000 55%, #000000 100%);
+            display: flex; align-items: center; justify-content: center; z-index: 999999;
+            transition: opacity 0.8s ease, visibility 0.8s ease; overflow: hidden;
         }
-        #admin-splash-screen.hide-admin-splash {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        #admin-splash-screen::before {
-            content: "";
-            position: absolute;
-            inset: -20%;
-            background: radial-gradient(circle, rgba(220, 0, 20, 0.28) 0%, transparent 60%);
-            animation: horrorPulse 1.8s infinite alternate ease-in-out;
-            pointer-events: none;
-        }
-        @keyframes horrorPulse {
-            0% { opacity: 0.3; transform: scale(0.95); }
-            100% { opacity: 1; transform: scale(1.1); }
-        }
-        .admin-splash-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            padding: 20px;
-        }
+        #admin-splash-screen.hide-admin-splash { opacity: 0; visibility: hidden; pointer-events: none; }
+        .admin-splash-content { position: relative; z-index: 2; text-align: center; padding: 20px; }
         .admin-splash-ring {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 3px solid #d4af37;
-            padding: 6px;
-            margin: 0 auto 16px;
-            background: #0d0d0d;
-            box-shadow: 0 0 25px rgba(220, 0, 20, 0.85), 0 0 50px rgba(212, 175, 55, 0.4), inset 0 0 15px rgba(220, 0, 20, 0.6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: ringShake 3s infinite;
+            width: 120px; height: 120px; border-radius: 50%; border: 3px solid #d4af37; padding: 6px; margin: 0 auto 16px;
+            background: #0d0d0d; box-shadow: 0 0 25px rgba(220, 0, 20, 0.85), 0 0 50px rgba(212, 175, 55, 0.4);
+            display: flex; align-items: center; justify-content: center;
         }
-        .admin-splash-ring img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 50%;
-            filter: contrast(1.15);
-        }
-        @keyframes ringShake {
-            0%, 88%, 100% { transform: translate(0, 0); }
-            90% { transform: translate(-2px, 2px); }
-            93% { transform: translate(2px, -2px); }
-            96% { transform: translate(-2px, -1px); }
-        }
-        .admin-splash-title {
-            font-size: 26px;
-            font-weight: 800;
-            color: #ffffff;
-            text-shadow: 2px 0 #ff0022, -2px 0 #d4af37, 0 0 18px rgba(255, 0, 34, 0.9);
-            margin: 4px 0;
-            letter-spacing: 1px;
-            animation: glitchText 2s infinite;
-        }
-        @keyframes glitchText {
-            0%, 85%, 100% { transform: skewX(0deg); }
-            87% { transform: skewX(-6deg); text-shadow: -3px 0 #ff0022, 3px 0 #d4af37; }
-            90% { transform: skewX(6deg); text-shadow: 3px 0 #ff0022, -3px 0 #ffffff; }
-            93% { transform: skewX(0deg); }
-        }
-        .admin-splash-sub {
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 3px;
-            color: #ff1e38;
-            margin: 0 0 10px;
-            text-transform: uppercase;
-        }
-        .admin-splash-badge {
-            display: inline-block;
-            border: 1px solid #d4af37;
-            background: rgba(212, 175, 55, 0.12);
-            color: #f5d36c;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 3px 14px;
-            border-radius: 20px;
-            margin-bottom: 18px;
-            box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
-        }
-        .admin-splash-loader {
-            width: 190px;
-            height: 5px;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
-            margin: 0 auto 8px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 0, 34, 0.45);
-        }
-        .admin-splash-bar {
-            display: block !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: linear-gradient(90deg, #ff0022, #d4af37, #ffffff) !important;
-            transform-origin: right center !important;
-            animation: adminSplashFill 5s linear forwards !important;
-        }
-        @keyframes adminSplashFill {
-            0% { transform: scaleX(0); }
-            100% { transform: scaleX(1); }
-        }
-        .admin-splash-warn {
-            font-size: 10px;
-            color: #d1d5db;
-            letter-spacing: 1px;
-            margin: 0;
-        }
+        .admin-splash-ring img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+        .admin-splash-title { font-size: 26px; font-weight: 800; color: #fff; text-shadow: 2px 0 #ff0022, -2px 0 #d4af37; margin: 4px 0; }
+        .admin-splash-sub { font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #ff1e38; margin: 0 0 10px; }
+        .admin-splash-badge { display: inline-block; border: 1px solid #d4af37; background: rgba(212, 175, 55, 0.12); color: #f5d36c; font-size: 11px; font-weight: 800; padding: 3px 14px; border-radius: 20px; margin-bottom: 18px; }
+        .admin-splash-loader { width: 190px; height: 5px; background: rgba(255,255,255,0.15); border-radius: 10px; margin: 0 auto 8px; overflow: hidden; }
+        .admin-splash-bar { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #ff0022, #d4af37, #fff); transform-origin: right center; animation: adminSplashFill 5s linear forwards; }
+        @keyframes adminSplashFill { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+        .admin-splash-warn { font-size: 10px; color: #d1d5db; margin: 0; }
 
-        .view-header-bar {
-            background: rgba(14, 14, 18, 0.95);
-            border-bottom: 2px solid var(--gold);
-            padding: 14px 16px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(8px);
-        }
-
-        .view-header-bar h2 {
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--gold-bright);
-            letter-spacing: 0.3px;
-        }
-
-        .view-back-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: var(--input-dark);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            text-decoration: none;
-            transition: 0.2s;
-        }
-
-        .view-back-btn:hover {
-            background: var(--gold);
-            color: #000;
-        }
-
-        .toast-box {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: #141418;
-            color: var(--gold-bright);
-            border: 1px solid var(--gold);
-            padding: 12px 22px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 700;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 15px var(--gold-glow);
-            z-index: 9999;
-            opacity: 0;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-        }
-
-        .toast-box.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
-
-        .admin-page-container {
-            max-width: 720px;
-            margin: 18px auto;
-            padding: 0 12px;
-        }
-
-        .admin-card-box {
-            background: var(--card-dark);
-            border: 1px solid var(--border-gold);
-            border-radius: 18px;
-            padding: 18px;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.06);
-        }
-
-        #admin-login {
-            padding: 10px 4px;
-            text-align: center;
-        }
-
-        .vip-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--red), var(--red-dark));
-            color: #fff;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-bottom: 12px;
-            letter-spacing: 1px;
-            border: 1px solid rgba(255,255,255,0.15);
-            box-shadow: 0 0 12px var(--red-glow);
-        }
-
-        #admin-login h4 {
-            color: var(--gold-bright);
-            font-size: 18px;
-            font-weight: 800;
-            margin-bottom: 16px;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            background: var(--input-dark);
-            border: 1px solid #2d2d38;
-            color: var(--text-light);
-            padding: 11px 14px;
-            border-radius: 10px;
-            font-size: 14px;
-            margin-bottom: 10px;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        input::placeholder, textarea::placeholder {
-            color: #6b7280;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px var(--gold-glow);
-        }
-
-        select option {
-            background: #141418;
-            color: #fff;
-        }
-
-        .main-btn {
-            width: 100%;
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold), #b08b1e);
-            color: #0a0a0c;
-            border: none;
-            padding: 12px;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 900;
-            cursor: pointer;
-            box-shadow: 0 4px 16px var(--gold-glow);
-            transition: transform 0.15s, opacity 0.2s;
-            margin-top: 4px;
-        }
-
-        .main-btn:active {
-            transform: scale(0.98);
-        }
-
-        .main-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .cancel-edit-btn {
-            width: 100%;
-            background: transparent;
-            color: var(--red);
-            border: 1px solid var(--red);
-            padding: 10px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 8px;
-        }
-
-        .row-inputs {
-            display: flex;
-            gap: 8px;
-        }
-
-        .select-label {
-            display: block;
-            font-size: 12px;
-            color: var(--gold);
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .file-label {
-            display: block;
-            background: rgba(212, 175, 55, 0.08);
-            border: 1px dashed var(--gold);
-            border-radius: 10px;
-            padding: 10px;
-            font-size: 13px;
-            color: var(--gold-bright);
-            margin-bottom: 10px;
-            cursor: pointer;
-            text-align: center;
-        }
-
-        .file-label input[type="file"] {
-            margin-top: 6px;
-            margin-bottom: 0;
-            border: none;
-            background: transparent;
-            padding: 0;
-            font-size: 12px;
-        }
-
-        .stats-grid {
-            display: grid;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        .stats-4 {
-            grid-template-columns: repeat(4, 1fr);
-        }
-
-        .stats-2 {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .stat-card {
-            background: #1a1a22;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            border-radius: 12px;
-            padding: 10px 6px;
-            text-align: center;
-        }
-
-        .stat-card span {
-            display: block;
-            font-size: 18px;
-            font-weight: 900;
-            color: var(--gold-bright);
-        }
-
-        .stat-card small {
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .stat-card.revenue-done {
-            border-color: rgba(212, 175, 55, 0.5);
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), #181820);
-        }
-
-        .stat-card.revenue-pending {
-            border-color: rgba(217, 38, 56, 0.5);
-            background: linear-gradient(135deg, rgba(217, 38, 56, 0.14), #181820);
-        }
-
-        .stat-card.revenue-pending span {
-            color: #ff5c6c;
-        }
-
-        .admin-quick-bar {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            margin: 12px 0;
-        }
-
-        .admin-quick-bar .mini-btn {
-            flex: 1;
-            padding: 9px;
-            font-size: 12px;
-        }
-
-        .admin-tabs {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 5px;
-            margin-bottom: 16px;
-            background: #0f0f13;
-            padding: 5px;
-            border-radius: 12px;
-            border: 1px solid #262630;
-            overflow-x: auto;
-        }
-
-        .tab-btn {
-            background: transparent;
-            color: var(--text-muted);
-            border: none;
-            padding: 9px 3px;
-            border-radius: 9px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-            white-space: nowrap;
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-            color: #0a0a0c;
-            font-weight: 900;
-            box-shadow: 0 2px 10px var(--gold-glow);
-        }
-
-        h4 {
-            color: var(--gold-bright);
-            font-size: 15px;
-            margin-bottom: 10px;
-            font-weight: 800;
-        }
-
-        hr {
-            border: none;
-            border-top: 1px solid var(--border-gold);
-            margin: 16px 0;
-            opacity: 0.5;
-        }
-
-        .mini-btn {
-            border: none;
-            padding: 6px 10px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .edit-btn {
-            background: rgba(212, 175, 55, 0.16);
-            color: var(--gold-bright);
-            border: 1px solid rgba(212, 175, 55, 0.45);
-        }
-
-        .stock-btn {
-            background: #272732;
-            color: #e5e7eb;
-            border: 1px solid #3f3f4e;
-        }
-
-        .del-btn {
-            background: rgba(217, 38, 56, 0.18);
-            color: #ff6b7a;
-            border: 1px solid rgba(217, 38, 56, 0.5);
-        }
-
-        .export-btn {
-            background: var(--gold);
-            color: #000;
-            font-weight: 800;
-        }
-
-        .admin-item {
-            background: #1a1a22;
-            border: 1px solid #2a2a36;
-            border-right: 3px solid var(--gold);
-            border-radius: 12px;
-            padding: 10px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .admin-item-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex: 1;
-            min-width: 180px;
-        }
-
-        .admin-item-info img {
-            width: 52px;
-            height: 52px;
-            border-radius: 10px;
-            object-fit: cover;
-            border: 1px solid var(--border-gold);
-        }
-
-        .admin-item-info strong {
-            font-size: 13px;
-            color: #fff;
-        }
-
-        .admin-item-info small {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .admin-actions-btns {
-            display: flex;
-            gap: 5px;
-        }
-
-        .orders-tab-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            gap: 8px;
-        }
-
-        .orders-tab-header h4 {
-            margin-bottom: 0;
-        }
-
-        .order-filter-bar {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            margin-bottom: 12px;
-            padding-bottom: 4px;
-        }
-
-        .filter-chip {
-            background: #1a1a22;
-            color: var(--text-muted);
-            border: 1px solid #2d2d38;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-        }
-
-        .filter-chip.active {
-            background: var(--red);
-            color: #fff;
-            border-color: var(--red);
-            box-shadow: 0 0 10px var(--red-glow);
-        }
-
-        .order-card-admin {
-            background: #1a1a22;
-            border: 1px solid #2d2d38;
-            border-right: 4px solid var(--red);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 12px;
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        .order-card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #2a2a35;
-            padding-bottom: 8px;
-            margin-bottom: 8px;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .order-card-top strong {
-            color: var(--gold-bright);
-            font-size: 14px;
-        }
-
-        .order-status-select {
-            width: auto;
-            margin-bottom: 0;
-            padding: 4px 8px;
-            font-size: 12px;
-            background: #121217;
-            border-color: var(--border-gold);
-        }
-
-        .order-wa-btn {
-            width: 100%;
-            margin-top: 8px;
-            background: linear-gradient(135deg, #1b5e20, #25d366);
-            color: #fff;
-            border: none;
-            padding: 8px;
-            border-radius: 9px;
-            font-size: 13px;
-            font-weight: 800;
-            cursor: pointer;
-        }
+        .view-header-bar { background: rgba(14, 14, 18, 0.95); border-bottom: 2px solid var(--gold); padding: 14px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 100; }
+        .view-header-bar h2 { font-size: 16px; font-weight: 800; color: var(--gold-bright); }
+        .view-back-btn { width: 36px; height: 36px; border-radius: 10px; background: var(--input-dark); border: 1px solid var(--border-gold); color: var(--gold-bright); display: flex; align-items: center; justify-content: center; font-size: 18px; text-decoration: none; }
+        .toast-box { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: #141418; color: var(--gold-bright); border: 1px solid var(--gold); padding: 12px 22px; border-radius: 12px; font-size: 14px; font-weight: 700; z-index: 9999; opacity: 0; transition: all 0.3s ease; white-space: nowrap; }
+        .toast-box.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .admin-page-container { max-width: 720px; margin: 18px auto; padding: 0 12px; }
+        .admin-card-box { background: var(--card-dark); border: 1px solid var(--border-gold); border-radius: 18px; padding: 18px; }
+        #admin-login { padding: 10px 4px; text-align: center; }
+        .vip-badge { display: inline-block; background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
+        input, select, textarea { width: 100%; background: var(--input-dark); border: 1px solid #2d2d38; color: var(--text-light); padding: 11px 14px; border-radius: 10px; font-size: 14px; margin-bottom: 10px; outline: none; }
+        .main-btn { width: 100%; background: linear-gradient(135deg, var(--gold-bright), var(--gold), #b08b1e); color: #0a0a0c; border: none; padding: 12px; border-radius: 12px; font-size: 15px; font-weight: 900; cursor: pointer; margin-top: 4px; }
+        .cancel-edit-btn { width: 100%; background: transparent; color: var(--red); border: 1px solid var(--red); padding: 10px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+        .row-inputs { display: flex; gap: 8px; }
+        .select-label { display: block; font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+        .file-label { display: block; background: rgba(212, 175, 55, 0.08); border: 1px dashed var(--gold); border-radius: 10px; padding: 10px; font-size: 13px; color: var(--gold-bright); margin-bottom: 10px; cursor: pointer; text-align: center; }
+        .stats-grid { display: grid; gap: 8px; margin-bottom: 10px; }
+        .stats-4 { grid-template-columns: repeat(4, 1fr); }
+        .stats-2 { grid-template-columns: repeat(2, 1fr); }
+        .stat-card { background: #1a1a22; border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 12px; padding: 10px 6px; text-align: center; }
+        .stat-card span { display: block; font-size: 18px; font-weight: 900; color: var(--gold-bright); }
+        .stat-card small { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+        .stat-card.revenue-pending span { color: #ff5c6c; }
+        .admin-quick-bar { display: flex; justify-content: space-between; gap: 8px; margin: 12px 0; }
+        .admin-quick-bar .mini-btn { flex: 1; padding: 9px; font-size: 12px; }
+        .admin-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 16px; background: #0f0f13; padding: 5px; border-radius: 12px; border: 1px solid #262630; overflow-x: auto; }
+        .tab-btn { background: transparent; color: var(--text-muted); border: none; padding: 9px 3px; border-radius: 9px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .tab-btn.active { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #0a0a0c; font-weight: 900; }
+        h4 { color: var(--gold-bright); font-size: 15px; margin-bottom: 10px; font-weight: 800; }
+        hr { border: none; border-top: 1px solid var(--border-gold); margin: 16px 0; opacity: 0.5; }
+        .mini-btn { border: none; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .edit-btn { background: rgba(212, 175, 55, 0.16); color: var(--gold-bright); border: 1px solid rgba(212, 175, 55, 0.45); }
+        .stock-btn { background: #272732; color: #e5e7eb; border: 1px solid #3f3f4e; }
+        .del-btn { background: rgba(217, 38, 56, 0.18); color: #ff6b7a; border: 1px solid rgba(217, 38, 56, 0.5); }
+        .export-btn { background: var(--gold); color: #000; font-weight: 800; }
+        .admin-item { background: #1a1a22; border: 1px solid #2a2a36; border-right: 3px solid var(--gold); border-radius: 12px; padding: 10px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .admin-item-info { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 180px; }
+        .admin-item-info img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border-gold); }
+        .admin-actions-btns { display: flex; gap: 5px; }
+        .orders-tab-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+        .order-filter-bar { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
+        .filter-chip { background: #1a1a22; color: var(--text-muted); border: 1px solid #2d2d38; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+        .filter-chip.active { background: var(--red); color: #fff; border-color: var(--red); }
+        .order-card-admin { background: #1a1a22; border: 1px solid #2d2d38; border-right: 4px solid var(--red); border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 13px; line-height: 1.7; }
+        .order-card-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a2a35; padding-bottom: 8px; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+        .order-status-select { width: auto; margin-bottom: 0; padding: 4px 8px; font-size: 12px; background: #121217; border-color: var(--border-gold); }
+        .order-wa-btn { width: 100%; margin-top: 8px; background: linear-gradient(135deg, #1b5e20, #25d366); color: #fff; border: none; padding: 8px; border-radius: 9px; font-size: 13px; font-weight: 800; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <!-- شاشة دخلة الأدمن -->
     <div id="admin-splash-screen">
         <div class="admin-splash-content">
-            <div class="admin-splash-ring">
-                <img src="logo.png" alt="Johanda Admin">
-            </div>
+            <div class="admin-splash-ring"><img src="logo.png" alt="Johanda Admin"></div>
             <h1 class="admin-splash-title">تحكّم جوهندا ستور</h1>
             <p class="admin-splash-sub">RESTRICTED ADMIN ZONE</p>
             <span class="admin-splash-badge">⚠ دخول خاص بالإدارة فقط ⚠</span>
-            <div class="admin-splash-loader">
-                <div class="admin-splash-bar"></div>
-            </div>
+            <div class="admin-splash-loader"><div class="admin-splash-bar"></div></div>
             <p class="admin-splash-warn">جاري فتح لوحة التحكم...</p>
         </div>
     </div>
 
-    <div id="toast-box" class="toast-box">
-        <span id="toast-msg">✅ تم بنجاح!</span>
-    </div>
+    <div id="toast-box" class="toast-box"><span id="toast-msg">✅ تم بنجاح!</span></div>
 
-    <div class="view-header-bar">
-        <a href="index.html" class="view-back-btn">➔</a>
-        <h2>👑 لوحة تحكم الأونر — جوهندا ستور</h2>
-    </div>
+    <div class="view-header-bar"><a href="index.html" class="view-back-btn">➔</a><h2>👑 لوحة تحكم الأونر — جوهندا ستور</h2></div>
 
     <div class="admin-page-container">
         <div class="admin-card-box">
@@ -689,12 +122,10 @@
                     <div class="stat-card"><span id="stat-active-offers">0</span><small>العروض</small></div>
                     <div class="stat-card"><span id="stat-coupons">0</span><small>الأكواد</small></div>
                 </div>
-
                 <div class="stats-grid stats-2">
-                    <div class="stat-card revenue-done"><span id="stat-revenue-done">0 ج.م</span><small>💰 مبيعات مكتملة</small></div>
+                    <div class="stat-card"><span id="stat-revenue-done">0 ج.م</span><small>💰 مبيعات مكتملة</small></div>
                     <div class="stat-card revenue-pending"><span id="stat-revenue-pending">0 ج.م</span><small>⏳ قيد التنفيذ</small></div>
                 </div>
-
                 <div class="admin-quick-bar">
                     <button type="button" class="mini-btn edit-btn" onclick="copyStoreLink()">🔗 نسخ رابط المتجر</button>
                     <button type="button" class="mini-btn del-btn" onclick="logoutAdmin()">🔒 تسجيل خروج</button>
@@ -702,58 +133,40 @@
 
                 <div class="admin-tabs">
                     <button class="tab-btn active" onclick="switchAdminTab('products-tab', this)">👕 المنتجات</button>
-                    <button class="tab-btn" onclick="switchAdminTab('orders-tab', this)">📦 الطلبات</button>
-                    <button class="tab-btn" onclick="switchAdminTab('installments-tab', this)">💳 القسط</button>
+                    <button class="tab-btn" onclick="switchAdminTab('orders-tab', this)">📦 الطلبات <span id="badge-new-orders" style="background:#d92638;color:#fff;padding:1px 5px;border-radius:10px;font-size:10px;display:none;">0</span></button>
+                    <button class="tab-btn" onclick="switchAdminTab('installments-tab', this)">💳 القسط <span id="badge-late-inst" style="background:#d92638;color:#fff;padding:1px 5px;border-radius:10px;font-size:10px;display:none;">0</span></button>
                     <button class="tab-btn" onclick="switchAdminTab('coupons-tab', this)">🎟️ الأكواد</button>
                     <button class="tab-btn" onclick="switchAdminTab('payment-tab', this)">⚙️ الإعدادات</button>
                 </div>
 
-                <!-- تبويب المنتجات -->
                 <div id="products-tab" class="tab-content">
                     <h4 id="form-title">➕ إضافة منتج جديد</h4>
-                    <input type="text" id="prod-name" placeholder="اسم المنتج (مثلاً: بيجامة قطن حريمي)">
+                    <input type="text" id="prod-name" placeholder="اسم المنتج">
                     <select id="prod-category">
-                        <option value="بيجامات حريمي">القسم: بيجامات حريمي</option>
-                        <option value="بيجامات بناتي">القسم: بيجامات بناتي</option>
-                        <option value="بيجامات رجالي">القسم: بيجامات رجالي</option>
-                        <option value="ترنجات رجالي">القسم: ترنجات رجالي</option>
-                        <option value="بيجامات أولادي">القسم: بيجامات أولادي</option>
-                        <option value="جلابيات">القسم: جلابيات</option>
-                        <option value="المفروشات">القسم: المفروشات</option>
+                        <option value="بيجامات حريمي">القسم: بيجامات حريمي</option><option value="بيجامات بناتي">القسم: بيجامات بناتي</option>
+                        <option value="بيجامات رجالي">القسم: بيجامات رجالي</option><option value="ترنجات رجالي">القسم: ترنجات رجالي</option>
+                        <option value="بيجامات أولادي">القسم: بيجامات أولادي</option><option value="جلابيات">القسم: جلابيات</option><option value="المفروشات">القسم: المفروشات</option>
                     </select>
                     <textarea id="prod-desc" placeholder="وصف المنتج" rows="2"></textarea>
-                    <div class="row-inputs">
-                        <input type="number" id="prod-price" placeholder="السعر الأساسي (ج.م)">
-                        <input type="number" id="prod-discount" placeholder="بعد الخصم (اختياري)">
-                    </div>
+                    <div class="row-inputs"><input type="number" id="prod-price" placeholder="السعر الأساسي (ج.م)"><input type="number" id="prod-discount" placeholder="بعد الخصم (اختياري)"></div>
                     <input type="text" id="prod-sizes" placeholder="المقاسات (مثلاً: M, L, XL, XXL)">
                     <input type="text" id="prod-colors" placeholder="الألوان (مثلاً: كشمير, نبيتي, زيتي, أسود)">
-                    <label class="file-label">📸 صور المنتج (حتى 4 صور)
-                        <input type="file" id="prod-img" accept="image/*" multiple>
-                    </label>
+                    <label class="file-label">📸 صور المنتج (حتى 4 صور)<input type="file" id="prod-img" accept="image/*" multiple></label>
                     <button class="main-btn" id="save-prod-btn" onclick="saveProductForm()">حفظ ونشر المنتج</button>
                     <button class="cancel-edit-btn" id="cancel-edit-btn" style="display:none;" onclick="resetProductForm()">إلغاء التعديل</button>
-
                     <hr>
                     <h4>📦 المنتجات الحالية</h4>
                     <div class="row-inputs" style="align-items:center;">
                         <input type="text" id="admin-prod-search" placeholder="🔍 بحث سريع..." onkeyup="adminProdLimit=30; renderAdminProducts()" style="flex:1;">
                         <select id="admin-prod-sort" onchange="adminProdLimit=30; renderAdminProducts()" style="width:auto; min-width:120px;">
-                            <option value="newest">الأحدث</option>
-                            <option value="low-price">الأقل سعراً</option>
-                            <option value="high-price">الأعلى سعراً</option>
-                            <option value="out-of-stock">النافذة أولاً</option>
+                            <option value="newest">الأحدث</option><option value="low-price">الأقل سعراً</option><option value="high-price">الأعلى سعراً</option><option value="out-of-stock">النافذة أولاً</option>
                         </select>
                     </div>
                     <div id="admin-products-list"></div>
                 </div>
 
-                <!-- تبويب الطلبات -->
                 <div id="orders-tab" class="tab-content" style="display:none;">
-                    <div class="orders-tab-header">
-                        <h4>📦 سجل طلبات العملاء</h4>
-                        <button type="button" class="mini-btn export-btn" onclick="exportOrdersToCSV()">📊 تصدير إكسل</button>
-                    </div>
+                    <div class="orders-tab-header"><h4>📦 سجل طلبات العملاء</h4><button type="button" class="mini-btn export-btn" onclick="exportOrdersToCSV()">📊 تصدير إكسل</button></div>
                     <input type="text" id="admin-order-search" placeholder="🔍 ابحث باسم العميل أو الموبايل أو رقم الطلب" onkeyup="renderAdminOrders()">
                     <div class="order-filter-bar" id="order-filter-bar">
                         <button type="button" class="filter-chip active" onclick="setOrderFilter('الكل', this)">الكل</button>
@@ -764,28 +177,13 @@
                     <div id="admin-orders-list"></div>
                 </div>
 
-                <!-- تبويب القسط -->
                 <div id="installments-tab" class="tab-content" style="display:none;">
-                    <div class="orders-tab-header">
-                        <h4>💳 إدارة عملاء القسط</h4>
-                        <button type="button" class="mini-btn export-btn" onclick="exportOverdueToCSV()">📊 تصدير المتأخرين</button>
-                    </div>
-
+                    <div class="orders-tab-header"><h4>💳 إدارة عملاء القسط</h4><button type="button" class="mini-btn export-btn" onclick="exportOverdueToCSV()">📊 تصدير المتأخرين</button></div>
                     <input type="text" id="inst-name" placeholder="اسم العميل (ثلاثي)">
-                    <div class="row-inputs">
-                        <input type="tel" id="inst-phone" placeholder="رقم الموبايل (مثلاً: 010...)">
-                        <input type="text" id="inst-pin" placeholder="كود سري للعميل (مثلاً: 1234)">
-                    </div>
-                    <div class="row-inputs">
-                        <input type="number" id="inst-total" placeholder="إجمالي الحساب (ج.م)">
-                        <input type="number" id="inst-paid" placeholder="المدفوع الآن (ج.م)">
-                    </div>
-                    <div class="row-inputs">
-                        <input type="number" id="inst-next-amount" placeholder="قيمة القسط القادم (ج.م)">
-                        <input type="date" id="inst-due-date" title="تاريخ الاستحقاق القادم">
-                    </div>
+                    <div class="row-inputs"><input type="tel" id="inst-phone" placeholder="رقم الموبايل (مثلاً: 010...)"><input type="text" id="inst-pin" placeholder="كود سري للعميل (مثلاً: 1234)"></div>
+                    <div class="row-inputs"><input type="number" id="inst-total" placeholder="إجمالي الحساب (ج.م)"><input type="number" id="inst-paid" placeholder="المدفوع الآن (ج.م)"></div>
+                    <div class="row-inputs"><input type="number" id="inst-next-amount" placeholder="قيمة القسط القادم (ج.م)"><input type="date" id="inst-due-date"></div>
                     <button class="main-btn" onclick="saveInstallmentCustomer()">حفظ عميل القسط ✅</button>
-
                     <hr>
                     <div class="order-filter-bar" id="inst-filter-bar">
                         <button type="button" class="filter-chip active" onclick="setInstFilter('الكل', this)">الكل</button>
@@ -797,30 +195,20 @@
                     <div id="admin-installments-list"></div>
                 </div>
 
-                <!-- تبويب الأكواد -->
                 <div id="coupons-tab" class="tab-content" style="display:none;">
                     <h4>🎟️ إنشاء كود خصم جديد</h4>
                     <input type="text" id="coupon-code" placeholder="اسم الكود (مثلاً: JOHANDA10)">
-                    <div class="row-inputs">
-                        <select id="coupon-type">
-                            <option value="percent">نسبة مئوية (%)</option>
-                            <option value="fixed">مبلغ ثابت (ج.م)</option>
-                        </select>
-                        <input type="number" id="coupon-value" placeholder="قيمة الخصم">
-                    </div>
+                    <div class="row-inputs"><select id="coupon-type"><option value="percent">نسبة مئوية (%)</option><option value="fixed">مبلغ ثابت (ج.م)</option></select><input type="number" id="coupon-value" placeholder="قيمة الخصم"></div>
                     <button class="main-btn" onclick="addCoupon()">إضافة الكود</button>
                     <hr>
                     <h4>الأكواد الفعالة حالياً</h4>
                     <div id="admin-coupons-list"></div>
                 </div>
 
-                <!-- تبويب الإعدادات -->
                 <div id="payment-tab" class="tab-content" style="display:none;">
                     <h4>💳 أرقام استلام التحويلات</h4>
-                    <label class="select-label">🔴 رقم فودافون كاش:</label>
-                    <input type="tel" id="admin-vf-num" placeholder="01009426945">
-                    <label class="select-label" style="margin-top:8px;">🟣 رقم إنستاباي (InstaPay):</label>
-                    <input type="text" id="admin-ip-num" placeholder="01223638381">
+                    <label class="select-label">🔴 رقم فودافون كاش:</label><input type="tel" id="admin-vf-num" placeholder="01009426945">
+                    <label class="select-label" style="margin-top:8px;">🟣 رقم إنستاباي (InstaPay):</label><input type="text" id="admin-ip-num" placeholder="01223638381">
                     <hr>
                     <h4>🚚 إعدادات الشحن</h4>
                     <div class="row-inputs">
@@ -841,11 +229,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
     <script>
-        // إخفاء شاشة دخلة الأدمن بعد 5 ثواني بالظبط
-        setTimeout(function () {
-            const adminSplash = document.getElementById("admin-splash-screen");
-            if (adminSplash) adminSplash.classList.add("hide-admin-splash");
-        }, 5000);
+        setTimeout(() => { document.getElementById("admin-splash-screen")?.classList.add("hide-admin-splash"); }, 5000);
 
         const firebaseConfig = {
             apiKey: "AIzaSyCinXXQtWTEZu_LMLljYw4l1k9ybKgImSs",
@@ -858,26 +242,20 @@
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
         const db = firebase.firestore();
-
-        // تفعيل التخزين المؤقت للأداء الفائق وتقليل استهلاك Firebase
         db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
 
         let products = [], coupons = [], orders = [], installments = [];
-        let adminProdLimit = 30;
-        let adminInstLimit = 30;
-        let editingProductId = null;
-        let currentOrderFilter = "الكل";
-        let currentInstFilter = "الكل";
-        let storeSettings = {
-            vodafone: "01009426945",
-            instapay: "01223638381",
-            shippingCost: 40,
-            freeShippingThreshold: 1500,
-            marqueeText: "🌿 خامات قطنية 100% فاخرة منذ عام 1985"
-        };
-        let toastTimeout;
-        let listenersStarted = false;
+        let adminProdLimit = 30, adminInstLimit = 30, editingProductId = null;
+        let currentOrderFilter = "الكل", currentInstFilter = "الكل", toastTimeout, listenersStarted = false;
+        let storeSettings = { vodafone: "01009426945", instapay: "01223638381", shippingCost: 40, freeShippingThreshold: 1500, marqueeText: "🌿 خامات قطنية 100% فاخرة منذ عام 1985" };
 
+        function normalizePhone(input) {
+            const arabicNums = "٠١٢٣٤٥٦٧٨٩";
+            let str = String(input || "").replace(/[٠-٩]/g, d => arabicNums.indexOf(d)).replace(/\D/g, "");
+            if (str.startsWith("20") && str.length >= 12) str = "0" + str.slice(2);
+            return str;
+        }
+        function getEgyptTodayISO() { return new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" }); }
         function showToast(text) {
             const toast = document.getElementById("toast-box");
             if (!toast) return;
@@ -886,20 +264,12 @@
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => toast.classList.remove("show"), 3000);
         }
-
-        function getProductImages(prod) {
-            if (prod.images && prod.images.length > 0) return prod.images;
-            if (prod.image) return [prod.image];
-            return ["logo.png"];
-        }
-
+        function getProductImages(prod) { return (prod.images && prod.images.length > 0) ? prod.images : (prod.image ? [prod.image] : ["logo.png"]); }
         function compressImage(file, maxWidth = 700, quality = 0.65) {
             return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.readAsDataURL(file);
+                const reader = new FileReader(); reader.readAsDataURL(file);
                 reader.onload = (e) => {
-                    const img = new Image();
-                    img.src = e.target.result;
+                    const img = new Image(); img.src = e.target.result;
                     img.onload = () => {
                         const canvas = document.createElement("canvas");
                         let w = img.width, h = img.height;
@@ -907,118 +277,66 @@
                         canvas.width = w; canvas.height = h;
                         canvas.getContext("2d").drawImage(img, 0, 0, w, h);
                         resolve(canvas.toDataURL("image/jpeg", quality));
-                    };
-                    img.onerror = reject;
-                };
-                reader.onerror = reject;
+                    }; img.onerror = reject;
+                }; reader.onerror = reject;
             });
         }
-
-        function readMultipleFiles(fileList) {
-            return Promise.all(Array.from(fileList).slice(0, 4).map(f => compressImage(f, 700, 0.65)));
-        }
+        function readMultipleFiles(fileList) { return Promise.all(Array.from(fileList).slice(0, 4).map(f => compressImage(f, 700, 0.65))); }
 
         function startAdminListeners() {
-            if (listenersStarted) return;
-            listenersStarted = true;
-
-            db.collection("products").orderBy("createdAt", "desc").onSnapshot(snap => {
-                products = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                refreshAdminDashboard();
-            });
-            db.collection("coupons").onSnapshot(snap => {
-                coupons = snap.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-                refreshAdminDashboard();
-            });
-            db.collection("orders").orderBy("createdAt", "desc").onSnapshot(snap => {
-                orders = snap.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-                updateOrderStatsUI();
-                renderAdminOrders();
-            });
+            if (listenersStarted) return; listenersStarted = true;
+            db.collection("products").orderBy("createdAt", "desc").onSnapshot(snap => { products = snap.docs.map(doc => ({ id: doc.id, ...doc.data() })); refreshAdminDashboard(); });
+            db.collection("coupons").onSnapshot(snap => { coupons = snap.docs.map(doc => ({ docId: doc.id, ...doc.data() })); refreshAdminDashboard(); });
+            db.collection("orders").orderBy("createdAt", "desc").onSnapshot(snap => { orders = snap.docs.map(doc => ({ docId: doc.id, ...doc.data() })); updateOrderStatsUI(); renderAdminOrders(); });
             db.collection("settings").doc("payment").onSnapshot(doc => {
                 if (doc.exists) {
                     const d = doc.data();
                     storeSettings = {
-                        vodafone: d.vodafone || "01009426945",
-                        instapay: d.instapay || "01223638381",
+                        vodafone: d.vodafone || "01009426945", instapay: d.instapay || "01223638381",
                         shippingCost: typeof d.shippingCost === "number" ? d.shippingCost : 40,
                         freeShippingThreshold: typeof d.freeShippingThreshold === "number" ? d.freeShippingThreshold : 1500,
                         marqueeText: d.marqueeText || storeSettings.marqueeText
                     };
                 }
             });
-            db.collection("installments").onSnapshot(snap => {
-                installments = snap.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-                renderInstallments();
-            });
+            db.collection("installments").onSnapshot(snap => { installments = snap.docs.map(doc => ({ docId: doc.id, ...doc.data() })); renderInstallments(); });
         }
 
         auth.onAuthStateChanged(user => {
-            if (user) {
-                document.getElementById("admin-login").style.display = "none";
-                document.getElementById("admin-panel").style.display = "block";
-                startAdminListeners();
-            } else {
-                document.getElementById("admin-panel").style.display = "none";
-                document.getElementById("admin-login").style.display = "block";
-            }
+            if (user) { document.getElementById("admin-login").style.display = "none"; document.getElementById("admin-panel").style.display = "block"; startAdminListeners(); }
+            else { document.getElementById("admin-panel").style.display = "none"; document.getElementById("admin-login").style.display = "block"; }
         });
 
         async function loginAdmin() {
-            const email = document.getElementById("admin-email").value.trim();
-            const pass = document.getElementById("admin-pass").value.trim();
-            const errBox = document.getElementById("login-error");
-            const btn = document.getElementById("login-btn");
-
+            const email = document.getElementById("admin-email").value.trim(), pass = document.getElementById("admin-pass").value.trim();
+            const errBox = document.getElementById("login-error"), btn = document.getElementById("login-btn");
             errBox.innerText = "";
-            if (!email || !pass) {
-                errBox.innerText = "من فضلك اكتب الإيميل وكلمة المرور!";
-                return;
-            }
-
-            btn.disabled = true;
-            btn.innerText = "جاري التحقق...";
-            try {
-                await auth.signInWithEmailAndPassword(email, pass);
-                document.getElementById("admin-pass").value = "";
-                showToast("👑 أهلاً بك يا أونر!");
-            } catch (err) {
-                errBox.innerText = "❌ الإيميل أو كلمة المرور غير صحيحة!";
-            } finally {
-                btn.disabled = false;
-                btn.innerText = "دخول للوحة التحكم";
-            }
+            if (!email || !pass) { errBox.innerText = "من فضلك اكتب الإيميل وكلمة المرور!"; return; }
+            btn.disabled = true; btn.innerText = "جاري التحقق...";
+            try { await auth.signInWithEmailAndPassword(email, pass); document.getElementById("admin-pass").value = ""; showToast("👑 أهلاً بك يا أونر!"); }
+            catch (err) { errBox.innerText = "❌ الإيميل أو كلمة المرور غير صحيحة!"; }
+            finally { btn.disabled = false; btn.innerText = "دخول للوحة التحكم"; }
         }
-
-        async function logoutAdmin() {
-            resetProductForm();
-            await auth.signOut();
-            showToast("🔒 تم تسجيل الخروج");
-        }
-
+        async function logoutAdmin() { resetProductForm(); await auth.signOut(); showToast("🔒 تم تسجيل الخروج"); }
         function switchAdminTab(tabId, btnElement) {
             document.querySelectorAll(".tab-content").forEach(tab => tab.style.display = "none");
             document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
-            document.getElementById(tabId).style.display = "block";
-            btnElement.classList.add("active");
+            document.getElementById(tabId).style.display = "block"; btnElement.classList.add("active");
         }
-
-        function copyStoreLink() {
-            const url = window.location.origin + window.location.pathname.replace("admin.html", "index.html");
-            navigator.clipboard.writeText(url);
-            showToast("🔗 تم نسخ رابط المتجر!");
-        }
+        function copyStoreLink() { navigator.clipboard.writeText(window.location.origin + window.location.pathname.replace("admin.html", "index.html")); showToast("🔗 تم نسخ رابط المتجر!"); }
 
         function updateOrderStatsUI() {
-            let doneTotal = 0, pendingTotal = 0;
+            let doneTotal = 0, pendingTotal = 0, newCount = 0;
             orders.forEach(ord => {
-                const amount = Number(ord.total) || 0;
-                if (ord.status === "تم التوصيل") doneTotal += amount;
-                else pendingTotal += amount;
+                const amount = Number(ord.total) || 0, st = ord.status || "جديد";
+                if (st === "تم التوصيل") doneTotal += amount; else pendingTotal += amount;
+                if (st === "جديد") newCount++;
             });
             document.getElementById("stat-total-orders").innerText = orders.length;
             document.getElementById("stat-revenue-done").innerText = `${doneTotal} ج.م`;
             document.getElementById("stat-revenue-pending").innerText = `${pendingTotal} ج.م`;
+            const badge = document.getElementById("badge-new-orders");
+            if (badge) { badge.innerText = newCount; badge.style.display = newCount > 0 ? "inline-block" : "none"; }
         }
 
         function refreshAdminDashboard() {
@@ -1031,44 +349,27 @@
             document.getElementById("admin-ship-cost").value = storeSettings.shippingCost;
             document.getElementById("admin-free-ship").value = storeSettings.freeShippingThreshold;
             document.getElementById("admin-marquee-text").value = storeSettings.marqueeText;
-            renderAdminProducts();
-            renderAdminOrders();
-            renderAdminCoupons();
-            renderInstallments();
+            renderAdminProducts(); renderAdminOrders(); renderAdminCoupons(); renderInstallments();
         }
 
         async function saveProductForm() {
-            const name = document.getElementById("prod-name").value.trim();
-            const category = document.getElementById("prod-category").value;
-            const desc = document.getElementById("prod-desc").value.trim();
-            const price = Number(document.getElementById("prod-price").value);
+            const name = document.getElementById("prod-name").value.trim(), category = document.getElementById("prod-category").value;
+            const desc = document.getElementById("prod-desc").value.trim(), price = Number(document.getElementById("prod-price").value);
             const discountPrice = Number(document.getElementById("prod-discount").value) || null;
-            const sizesStr = document.getElementById("prod-sizes").value.trim();
-            const colorsStr = document.getElementById("prod-colors").value.trim();
-            const imgInput = document.getElementById("prod-img");
-            const saveBtn = document.getElementById("save-prod-btn");
+            const sizesStr = document.getElementById("prod-sizes").value.trim(), colorsStr = document.getElementById("prod-colors").value.trim();
+            const imgInput = document.getElementById("prod-img"), saveBtn = document.getElementById("save-prod-btn");
             if (!name || !price || !sizesStr) return alert("املأ اسم المنتج والسعر والمقاسات!");
-
-            const sizesArray = sizesStr.split(",").map(s => s.trim()).filter(Boolean);
-            const colorsArray = colorsStr ? colorsStr.split(",").map(c => c.trim()).filter(Boolean) : [];
+            const sizesArray = sizesStr.split(",").map(s => s.trim()).filter(Boolean), colorsArray = colorsStr ? colorsStr.split(",").map(c => c.trim()).filter(Boolean) : [];
             saveBtn.disabled = true; saveBtn.innerText = "جاري الحفظ...";
-
             try {
                 let uploadedImages = null;
                 if (imgInput.files && imgInput.files.length > 0) uploadedImages = await readMultipleFiles(imgInput.files);
                 if (editingProductId) {
                     const oldProd = products.find(p => p.id === editingProductId);
-                    await db.collection("products").doc(editingProductId).update({
-                        name, category, desc, price, discountPrice, sizes: sizesArray, colors: colorsArray,
-                        images: uploadedImages || (oldProd ? getProductImages(oldProd) : ["logo.png"])
-                    });
+                    await db.collection("products").doc(editingProductId).update({ name, category, desc, price, discountPrice, sizes: sizesArray, colors: colorsArray, images: uploadedImages || (oldProd ? getProductImages(oldProd) : ["logo.png"]) });
                     showToast("✅ تم حفظ التعديلات!");
                 } else {
-                    await db.collection("products").add({
-                        name, category, desc, price, discountPrice, sizes: sizesArray, colors: colorsArray,
-                        images: uploadedImages || ["logo.png"], inStock: true,
-                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                    });
+                    await db.collection("products").add({ name, category, desc, price, discountPrice, sizes: sizesArray, colors: colorsArray, images: uploadedImages || ["logo.png"], inStock: true, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
                     showToast("🎉 تم نشر المنتج الجديد!");
                 }
                 resetProductForm();
@@ -1077,37 +378,23 @@
         }
 
         function editProduct(id) {
-            const prod = products.find(p => p.id === id);
-            if (!prod) return;
+            const prod = products.find(p => p.id === id); if (!prod) return;
             editingProductId = id;
             document.getElementById("form-title").innerText = "✏️ تعديل: " + prod.name;
-            document.getElementById("prod-name").value = prod.name;
-            document.getElementById("prod-category").value = prod.category;
-            document.getElementById("prod-desc").value = prod.desc || "";
-            document.getElementById("prod-price").value = prod.price;
+            document.getElementById("prod-name").value = prod.name; document.getElementById("prod-category").value = prod.category;
+            document.getElementById("prod-desc").value = prod.desc || ""; document.getElementById("prod-price").value = prod.price;
             document.getElementById("prod-discount").value = prod.discountPrice || "";
-            document.getElementById("prod-sizes").value = (prod.sizes || []).join(", ");
-            document.getElementById("prod-colors").value = (prod.colors || []).join(", ");
-            document.getElementById("save-prod-btn").innerText = "حفظ التعديلات ✅";
-            document.getElementById("cancel-edit-btn").style.display = "block";
+            document.getElementById("prod-sizes").value = (prod.sizes || []).join(", "); document.getElementById("prod-colors").value = (prod.colors || []).join(", ");
+            document.getElementById("save-prod-btn").innerText = "حفظ التعديلات ✅"; document.getElementById("cancel-edit-btn").style.display = "block";
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
-
         function resetProductForm() {
-            editingProductId = null;
-            document.getElementById("form-title").innerText = "➕ إضافة منتج جديد";
+            editingProductId = null; document.getElementById("form-title").innerText = "➕ إضافة منتج جديد";
             ["prod-name","prod-desc","prod-price","prod-discount","prod-sizes","prod-colors","prod-img"].forEach(id => document.getElementById(id).value = "");
-            document.getElementById("save-prod-btn").innerText = "حفظ ونشر المنتج";
-            document.getElementById("cancel-edit-btn").style.display = "none";
+            document.getElementById("save-prod-btn").innerText = "حفظ ونشر المنتج"; document.getElementById("cancel-edit-btn").style.display = "none";
         }
-
-        async function toggleStock(id) {
-            const prod = products.find(p => p.id === id);
-            if (prod) await db.collection("products").doc(id).update({ inStock: prod.inStock === false });
-        }
-        async function deleteProduct(id) {
-            if (confirm("حذف المنتج نهائياً؟")) await db.collection("products").doc(id).delete();
-        }
+        async function toggleStock(id) { const prod = products.find(p => p.id === id); if (prod) await db.collection("products").doc(id).update({ inStock: prod.inStock === false }); }
+        async function deleteProduct(id) { if (confirm("حذف المنتج نهائياً؟")) await db.collection("products").doc(id).delete(); }
 
         function renderAdminProducts() {
             const adminList = document.getElementById("admin-products-list");
@@ -1117,230 +404,114 @@
             if (sortBy === "low-price") listToShow.sort((a, b) => (a.discountPrice || a.price) - (b.discountPrice || b.price));
             else if (sortBy === "high-price") listToShow.sort((a, b) => (b.discountPrice || b.price) - (a.discountPrice || a.price));
             else if (sortBy === "out-of-stock") listToShow.sort((a, b) => (a.inStock === false ? 0 : 1) - (b.inStock === false ? 0 : 1));
-
             const visible = listToShow.slice(0, adminProdLimit);
             adminList.innerHTML = visible.length ? visible.map(prod => {
-                const imgs = getProductImages(prod);
-                const avail = prod.inStock !== false;
-                return `<div class="admin-item">
-                    <div class="admin-item-info"><img src="${imgs[0]}" loading="lazy"><div><strong>${prod.name}</strong><br><small>${prod.discountPrice || prod.price} ج.م | ${avail ? '🟢 متوفر' : '🔴 نفد'}</small></div></div>
-                    <div class="admin-actions-btns">
-                        <button class="mini-btn edit-btn" onclick="editProduct('${prod.id}')">تعديل</button>
-                        <button class="mini-btn stock-btn" onclick="toggleStock('${prod.id}')">${avail ? 'نفد' : 'توفر'}</button>
-                        <button class="mini-btn del-btn" onclick="deleteProduct('${prod.id}')">حذف</button>
-                    </div>
-                </div>`;
+                const imgs = getProductImages(prod), avail = prod.inStock !== false;
+                return `<div class="admin-item"><div class="admin-item-info"><img src="${imgs[0]}" loading="lazy"><div><strong>${prod.name}</strong><br><small>${prod.discountPrice || prod.price} ج.م | ${avail ? '🟢 متوفر' : '🔴 نفد'}</small></div></div><div class="admin-actions-btns"><button class="mini-btn edit-btn" onclick="editProduct('${prod.id}')">تعديل</button><button class="mini-btn stock-btn" onclick="toggleStock('${prod.id}')">${avail ? 'نفد' : 'توفر'}</button><button class="mini-btn del-btn" onclick="deleteProduct('${prod.id}')">حذف</button></div></div>`;
             }).join("") : "<p style='color:#9ca3af; font-size:12px;'>لا توجد منتجات مطابقة.</p>";
-
-            if (listToShow.length > adminProdLimit) {
-                adminList.innerHTML += `<button class="main-btn" style="margin-top:8px;" onclick="adminProdLimit += 30; renderAdminProducts();">عرض المزيد (${listToShow.length - adminProdLimit} متبقي)</button>`;
-            }
+            if (listToShow.length > adminProdLimit) adminList.innerHTML += `<button class="main-btn" style="margin-top:8px;" onclick="adminProdLimit += 30; renderAdminProducts();">عرض المزيد (${listToShow.length - adminProdLimit} متبقي)</button>`;
         }
 
-        function setOrderFilter(status, btnEl) {
-            currentOrderFilter = status;
-            document.querySelectorAll("#order-filter-bar .filter-chip").forEach(b => b.classList.remove("active"));
-            if (btnEl) btnEl.classList.add("active");
-            renderAdminOrders();
-        }
-
+        function setOrderFilter(status, btnEl) { currentOrderFilter = status; document.querySelectorAll("#order-filter-bar .filter-chip").forEach(b => b.classList.remove("active")); if (btnEl) btnEl.classList.add("active"); renderAdminOrders(); }
         function messageCustomerWhatsApp(phone, name, orderId, status) {
-            let clean = String(phone || "").replace(/\D/g, "");
-            if (clean.startsWith("0")) clean = "2" + clean;
-            const msg = `أهلاً أ/ ${name} 🌿\nمعاك متجر *جوهندا ستور* بخصوص طلبك رقم *${orderId}*.\nحالة الطلب: *${status}*.`;
-            window.open(`https://wa.me/${clean}?text=${encodeURIComponent(msg)}`, "_blank");
+            let clean = normalizePhone(phone); if (clean.startsWith("0")) clean = "2" + clean;
+            window.open(`https://wa.me/${clean}?text=${encodeURIComponent(`أهلاً أ/ ${name} 🌿\nمعاك متجر *جوهندا ستور* بخصوص طلبك رقم *${orderId}*.\nحالة الطلب: *${status}*.`)}`, "_blank");
         }
-
         function renderAdminOrders() {
-            const list = document.getElementById("admin-orders-list");
-            const q = (document.getElementById("admin-order-search")?.value || "").toLowerCase().trim();
-            const filtered = orders.filter(ord => {
-                const st = ord.status || "جديد";
-                return (currentOrderFilter === "الكل" || st === currentOrderFilter) &&
-                    (!q || (ord.orderId || "").toLowerCase().includes(q) || (ord.customerName || "").toLowerCase().includes(q) || String(ord.phone || "").includes(q));
-            });
+            const list = document.getElementById("admin-orders-list"), q = (document.getElementById("admin-order-search")?.value || "").toLowerCase().trim();
+            const filtered = orders.filter(ord => (currentOrderFilter === "الكل" || (ord.status || "جديد") === currentOrderFilter) && (!q || (ord.orderId || "").toLowerCase().includes(q) || (ord.customerName || "").toLowerCase().includes(q) || String(ord.phone || "").includes(q)));
             list.innerHTML = filtered.length ? filtered.map(ord => {
-                const st = ord.status || "جديد";
-                const itemsText = (ord.items || []).map(it => `• ${it.name} (${it.size}${it.color ? ' - ' + it.color : ''}) × ${it.qty}`).join("<br>");
-                return `<div class="order-card-admin">
-                    <div class="order-card-top">
-                        <strong>${ord.orderId || '#JH'}</strong>
-                        <div style="display:flex; gap:6px; align-items:center;">
-                            <select class="order-status-select" onchange="updateOrderStatus('${ord.docId}', this.value)">
-                                <option value="جديد" ${st === 'جديد' ? 'selected' : ''}>🟡 جديد</option>
-                                <option value="جاري التوصيل" ${st === 'جاري التوصيل' ? 'selected' : ''}>🚚 جاري التوصيل</option>
-                                <option value="تم التوصيل" ${st === 'تم التوصيل' ? 'selected' : ''}>✅ تم التوصيل</option>
-                            </select>
-                            <button class="mini-btn del-btn" onclick="deleteOrder('${ord.docId}')">حذف</button>
-                        </div>
-                    </div>
-                    <div><strong>👤 العميل:</strong> ${ord.customerName} (${ord.phone})</div>
-                    <div><strong>📍 العنوان:</strong> ${ord.address}</div>
-                    <div><strong>💳 الدفع:</strong> ${ord.paymentMethod}</div>
-                    <div style="margin:4px 0;">${itemsText}</div>
-                    <div><strong>💰 الإجمالي:</strong> <span style="color:#f5d36c; font-weight:800;">${ord.total} ج.م</span></div>
-                    <button type="button" class="order-wa-btn" onclick="messageCustomerWhatsApp('${ord.phone}', '${(ord.customerName||'').replace(/'/g,'')}', '${ord.orderId||'#JH'}', '${st}')">💬 واتساب العميل</button>
-                </div>`;
+                const st = ord.status || "جديد", itemsText = (ord.items || []).map(it => `• ${it.name} (${it.size}${it.color ? ' - ' + it.color : ''}) × ${it.qty}`).join("<br>");
+                return `<div class="order-card-admin"><div class="order-card-top"><strong>${ord.orderId || '#JH'}</strong><div style="display:flex; gap:6px; align-items:center;"><select class="order-status-select" onchange="updateOrderStatus('${ord.docId}', this.value)"><option value="جديد" ${st === 'جديد' ? 'selected' : ''}>🟡 جديد</option><option value="جاري التوصيل" ${st === 'جاري التوصيل' ? 'selected' : ''}>🚚 جاري التوصيل</option><option value="تم التوصيل" ${st === 'تم التوصيل' ? 'selected' : ''}>✅ تم التوصيل</option></select><button class="mini-btn del-btn" onclick="deleteOrder('${ord.docId}')">حذف</button></div></div><div><strong>👤 العميل:</strong> ${ord.customerName} (${ord.phone})</div><div><strong>📍 العنوان:</strong> ${ord.address}</div><div><strong>💳 الدفع:</strong> ${ord.paymentMethod}</div><div style="margin:4px 0;">${itemsText}</div><div><strong>💰 الإجمالي:</strong> <span style="color:#f5d36c; font-weight:800;">${ord.total} ج.م</span></div><button type="button" class="order-wa-btn" onclick="messageCustomerWhatsApp('${ord.phone}', '${(ord.customerName||'').replace(/'/g,'')}', '${ord.orderId||'#JH'}', '${st}')">💬 واتساب العميل</button></div>`;
             }).join("") : "<p style='color:#9ca3af; font-size:12px;'>لا توجد طلبات مطابقة.</p>";
         }
-
         async function updateOrderStatus(docId, status) { await db.collection("orders").doc(docId).update({ status }); showToast("✅ تم تحديث الحالة!"); }
         async function deleteOrder(docId) { if (confirm("حذف الطلب؟")) await db.collection("orders").doc(docId).delete(); }
-
         function exportOrdersToCSV() {
             if (!orders.length) return alert("لا توجد طلبات!");
             const headers = ["رقم الطلب", "العميل", "الموبايل", "العنوان", "الدفع", "الأصناف", "الإجمالي", "الحالة"];
-            const rows = orders.map(o => [
-                o.orderId || "#JH", o.customerName || "", o.phone || "", o.address || "", o.paymentMethod || "",
-                (o.items || []).map(i => `${i.name} (${i.size}) x${i.qty}`).join(" | "), o.total || 0, o.status || "جديد"
-            ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
-            const blob = new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob); a.download = `johanda-orders.csv`; a.click();
+            const rows = orders.map(o => [o.orderId || "#JH", o.customerName || "", o.phone || "", o.address || "", o.paymentMethod || "", (o.items || []).map(i => `${i.name} (${i.size}) x${i.qty}`).join(" | "), o.total || 0, o.status || "جديد"].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+            const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" })); a.download = `johanda-orders.csv`; a.click();
         }
 
-        /* ====== دوال نظام القسط (محسّنة لـ 800+ عميل) ====== */
         function getInstStatus(c) {
-            const remaining = (Number(c.totalAmount) || 0) - (Number(c.paidAmount) || 0);
-            if (remaining <= 0) return "مكتمل";
-            const today = new Date().toISOString().split("T")[0];
-            if (c.nextDueDate && c.nextDueDate < today) return "متأخر";
-            return "منتظم";
+            if (((Number(c.totalAmount) || 0) - (Number(c.paidAmount) || 0)) <= 0) return "مكتمل";
+            return (c.nextDueDate && c.nextDueDate < getEgyptTodayISO()) ? "متأخر" : "منتظم";
         }
-
-        function setInstFilter(status, btnEl) {
-            currentInstFilter = status;
-            adminInstLimit = 30;
-            document.querySelectorAll("#inst-filter-bar .filter-chip").forEach(b => b.classList.remove("active"));
-            if (btnEl) btnEl.classList.add("active");
-            renderInstallments();
-        }
-
+        function setInstFilter(status, btnEl) { currentInstFilter = status; adminInstLimit = 30; document.querySelectorAll("#inst-filter-bar .filter-chip").forEach(b => b.classList.remove("active")); if (btnEl) btnEl.classList.add("active"); renderInstallments(); }
         async function saveInstallmentCustomer() {
-            const name = document.getElementById("inst-name").value.trim();
-            const phone = document.getElementById("inst-phone").value.replace(/\D/g, "");
-            const pin = document.getElementById("inst-pin").value.trim();
-            const totalAmount = Number(document.getElementById("inst-total").value) || 0;
-            const paidAmount = Number(document.getElementById("inst-paid").value) || 0;
-            const nextAmount = Number(document.getElementById("inst-next-amount").value) || 0;
+            const name = document.getElementById("inst-name").value.trim(), phone = normalizePhone(document.getElementById("inst-phone").value);
+            const pin = document.getElementById("inst-pin").value.trim(), totalAmount = Number(document.getElementById("inst-total").value) || 0;
+            const paidAmount = Number(document.getElementById("inst-paid").value) || 0, nextAmount = Number(document.getElementById("inst-next-amount").value) || 0;
             const nextDueDate = document.getElementById("inst-due-date").value;
-
-            if (!name || !phone || !pin || !totalAmount) {
-                return alert("املأ الاسم ورقم الموبايل والكود السري وإجمالي الحساب!");
-            }
-
-            await db.collection("installments").doc(phone).set({
-                name, phone, pin, totalAmount, paidAmount, nextAmount, nextDueDate,
-                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-            }, { merge: true });
-
-            ["inst-name", "inst-phone", "inst-pin", "inst-total", "inst-paid", "inst-next-amount", "inst-due-date"].forEach(id => {
-                document.getElementById(id).value = "";
-            });
+            if (!name || !phone || !pin || !totalAmount) return alert("املأ الاسم ورقم الموبايل والكود السري وإجمالي الحساب!");
+            await db.collection("installments").doc(phone).set({ name, phone, pin, totalAmount, paidAmount, nextAmount, nextDueDate, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+            ["inst-name", "inst-phone", "inst-pin", "inst-total", "inst-paid", "inst-next-amount", "inst-due-date"].forEach(id => document.getElementById(id).value = "");
             showToast("✅ تم حفظ حساب القسط بنجاح!");
         }
-
+        function editInstallmentCustomer(c) {
+            document.getElementById("inst-name").value = c.name || ""; document.getElementById("inst-phone").value = c.phone || ""; document.getElementById("inst-pin").value = c.pin || "";
+            document.getElementById("inst-total").value = c.totalAmount || 0; document.getElementById("inst-paid").value = c.paidAmount || 0;
+            document.getElementById("inst-next-amount").value = c.nextAmount || 0; document.getElementById("inst-due-date").value = c.nextDueDate || "";
+            window.scrollTo({ top: 0, behavior: "smooth" }); showToast("✏️ تم تحميل بيانات العميل للتعديل");
+        }
         async function addInstallmentPayment(phone, currentPaid, total) {
-            const val = Number(prompt("اكتب المبلغ المدفوع الجديد (ج.م):"));
-            if (!val || val <= 0) return;
-            const newPaid = currentPaid + val;
+            const val = Number(prompt("اكتب المبلغ المدفوع الجديد (ج.م):")); if (!val || val <= 0) return;
             const nextDate = prompt("تاريخ القسط الجاي (مثال: 2027-01-25) أو اتركه فارغاً لو خالص:", "");
-            const updateData = { paidAmount: newPaid, updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
-            if (nextDate) updateData.nextDueDate = nextDate.trim();
+            const updateData = { paidAmount: currentPaid + val, payments: firebase.firestore.FieldValue.arrayUnion({ amount: val, date: getEgyptTodayISO() }), updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
+            if (nextDate && nextDate.trim()) updateData.nextDueDate = nextDate.trim();
             await db.collection("installments").doc(phone).update(updateData);
             showToast(`💰 تم تسجيل دفعة ${val} ج.م!`);
         }
-
-        async function deleteInstallment(phone) {
-            if (confirm("حذف حساب العميل ده نهائياً؟")) {
-                await db.collection("installments").doc(phone).delete();
-                showToast("🗑️ تم حذف الحساب");
-            }
+        function printInstallmentReceipt(c) {
+            const remaining = Math.max(0, (Number(c.totalAmount) || 0) - (Number(c.paidAmount) || 0));
+            const win = window.open("", "_blank", "width=400,height=600");
+            win.document.write(`<html dir="rtl" lang="ar"><head><title>إيصال قسط - جوهندا ستور</title><style>body{font-family:Arial,sans-serif;padding:20px;text-align:center;} .box{border:2px dashed #154726;padding:15px;border-radius:12px;}</style></head><body><div class="box"><h2>جوهندا ستور</h2><small>JOHANDA COTTON HOME WEAR — EST. 1985</small><hr><p><strong>إيصال حساب قسط</strong></p><p>العميل: ${c.name}</p><p>الموبايل: ${c.phone}</p><p>إجمالي الحساب: ${c.totalAmount} ج.م</p><p>المدفوع حتى الآن: ${c.paidAmount} ج.م</p><p><strong>المتبقي: ${remaining} ج.م</strong></p><p>القسط القادم: ${c.nextAmount || 0} ج.م (${c.nextDueDate || "غير محدد"})</p><hr><small>تاريخ الطباعة: ${getEgyptTodayISO()}</small></div><script>window.print();<\/script></body></html>`);
+            win.document.close();
         }
-
+        async function deleteInstallment(phone) { if (confirm("حذف حساب العميل ده نهائياً؟")) { await db.collection("installments").doc(phone).delete(); showToast("🗑️ تم حذف الحساب"); } }
         function sendInstallmentReminder(c) {
             const remaining = (Number(c.totalAmount) || 0) - (Number(c.paidAmount) || 0);
-            let clean = String(c.phone || "").replace(/\D/g, "");
-            if (clean.startsWith("0")) clean = "2" + clean;
-            const msg = `أهلاً أ/ ${c.name} 🌿\nتذكير من *جوهندا ستور* بخصوص قسط حضرتك.\n• القسط المستحق: *${c.nextAmount} ج.م*\n• تاريخ الاستحقاق: *${c.nextDueDate || "غير محدد"}*\n• إجمالي المتبقي: *${remaining} ج.م*\nنرجو التفضل بالسداد في أقرب وقت، وشكراً لحضرتك.`;
-            window.open(`https://wa.me/${clean}?text=${encodeURIComponent(msg)}`, "_blank");
+            let clean = normalizePhone(c.phone); if (clean.startsWith("0")) clean = "2" + clean;
+            window.open(`https://wa.me/${clean}?text=${encodeURIComponent(`أهلاً أ/ ${c.name} 🌿\nتذكير من *جوهندا ستور* بخصوص قسط حضرتك.\n• القسط المستحق: *${c.nextAmount} ج.م*\n• تاريخ الاستحقاق: *${c.nextDueDate || "غير محدد"}*\n• إجمالي المتبقي: *${remaining} ج.م*\nنرجو التفضل بالسداد في أقرب وقت، وشكراً لحضرتك.`)}`, "_blank");
         }
-
         function renderInstallments() {
-            const list = document.getElementById("admin-installments-list");
-            if (!list) return;
+            const list = document.getElementById("admin-installments-list"); if (!list) return;
+            const lateCount = installments.filter(c => getInstStatus(c) === "متأخر").length;
+            const lateBadge = document.getElementById("badge-late-inst");
+            if (lateBadge) { lateBadge.innerText = lateCount; lateBadge.style.display = lateCount > 0 ? "inline-block" : "none"; }
             const q = (document.getElementById("admin-inst-search")?.value || "").toLowerCase().trim();
-            const filtered = installments.filter(c => {
-                const st = getInstStatus(c);
-                return (currentInstFilter === "الكل" || st === currentInstFilter) &&
-                    (!q || (c.name || "").toLowerCase().includes(q) || String(c.phone || "").includes(q));
-            });
-
+            const filtered = installments.filter(c => (currentInstFilter === "الكل" || getInstStatus(c) === currentInstFilter) && (!q || (c.name || "").toLowerCase().includes(q) || String(c.phone || "").includes(q)));
             const visible = filtered.slice(0, adminInstLimit);
             list.innerHTML = visible.length ? visible.map(c => {
-                const st = getInstStatus(c);
-                const remaining = (Number(c.totalAmount) || 0) - (Number(c.paidAmount) || 0);
+                const st = getInstStatus(c), remaining = (Number(c.totalAmount) || 0) - (Number(c.paidAmount) || 0);
                 const badgeColor = st === "متأخر" ? "#ff5c6c" : (st === "مكتمل" ? "#25d366" : "#f5d36c");
-                return `<div class="order-card-admin" style="border-right-color:${badgeColor};">
-                    <div class="order-card-top">
-                        <strong>👤 ${c.name} (${c.phone})</strong>
-                        <span style="color:${badgeColor}; font-weight:800; font-size:12px;">${st === "متأخر" ? "🔴 متأخر" : st === "مكتمل" ? "✅ خالص" : "🟢 منتظم"}</span>
-                    </div>
-                    <div>🔑 الكود السري (PIN): <strong style="color:#f5d36c;">${c.pin}</strong></div>
-                    <div>💰 الإجمالي: ${c.totalAmount} ج.م | المدفوع: ${c.paidAmount} ج.م | <strong style="color:#ff5c6c;">المتبقي: ${remaining > 0 ? remaining : 0} ج.م</strong></div>
-                    <div>📅 القسط القادم: <strong>${c.nextAmount || 0} ج.م</strong> — يوم <strong>${c.nextDueDate || "غير محدد"}</strong></div>
-                    <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
-                        <button class="mini-btn edit-btn" onclick="addInstallmentPayment('${c.phone}', ${Number(c.paidAmount)||0}, ${Number(c.totalAmount)||0})">➕ تسجيل دفعة</button>
-                        <button class="mini-btn export-btn" style="background:#25d366; color:#fff;" onclick='sendInstallmentReminder(${JSON.stringify(c)})'>💬 واتساب</button>
-                        <button class="mini-btn del-btn" onclick="deleteInstallment('${c.phone}')">حذف</button>
-                    </div>
-                </div>`;
+                const cJson = JSON.stringify(c).replace(/'/g, "&#39;");
+                return `<div class="order-card-admin" style="border-right-color:${badgeColor};"><div class="order-card-top"><strong>👤 ${c.name} (${c.phone})</strong><span style="color:${badgeColor}; font-weight:800; font-size:12px;">${st === "متأخر" ? "🔴 متأخر" : st === "مكتمل" ? "✅ خالص" : "🟢 منتظم"}</span></div><div>🔑 الكود السري (PIN): <strong style="color:#f5d36c;">${c.pin}</strong></div><div>💰 الإجمالي: ${c.totalAmount} ج.م | المدفوع: ${c.paidAmount} ج.م | <strong style="color:#ff5c6c;">المتبقي: ${remaining > 0 ? remaining : 0} ج.م</strong></div><div>📅 القسط القادم: <strong>${c.nextAmount || 0} ج.م</strong> — يوم <strong>${c.nextDueDate || "غير محدد"}</strong></div><div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;"><button class="mini-btn edit-btn" onclick="addInstallmentPayment('${c.phone}', ${Number(c.paidAmount)||0}, ${Number(c.totalAmount)||0})">➕ دفعة</button><button class="mini-btn stock-btn" onclick='editInstallmentCustomer(${cJson})'>✏️ تعديل</button><button class="mini-btn stock-btn" onclick='printInstallmentReceipt(${cJson})'>🧾 إيصال</button><button class="mini-btn export-btn" style="background:#25d366; color:#fff;" onclick='sendInstallmentReminder(${cJson})'>💬 واتساب</button><button class="mini-btn del-btn" onclick="deleteInstallment('${c.phone}')">حذف</button></div></div>`;
             }).join("") : "<p style='color:#9ca3af; font-size:12px;'>لا يوجد عملاء قسط مطابقين.</p>";
-
-            if (filtered.length > adminInstLimit) {
-                list.innerHTML += `<button class="main-btn" style="margin-top:8px;" onclick="adminInstLimit += 30; renderInstallments();">عرض المزيد (${filtered.length - adminInstLimit} متبقي)</button>`;
-            }
+            if (filtered.length > adminInstLimit) list.innerHTML += `<button class="main-btn" style="margin-top:8px;" onclick="adminInstLimit += 30; renderInstallments();">عرض المزيد (${filtered.length - adminInstLimit} متبقي)</button>`;
         }
-
         function exportOverdueToCSV() {
-            const overdue = installments.filter(c => getInstStatus(c) === "متأخر");
-            if (!overdue.length) return alert("مفيش أي عملاء متأخرين حالياً! 🎉");
+            const overdue = installments.filter(c => getInstStatus(c) === "متأخر"); if (!overdue.length) return alert("مفيش أي عملاء متأخرين حالياً! 🎉");
             const headers = ["الاسم", "الموبايل", "الإجمالي", "المدفوع", "المتبقي", "القسط المستحق", "تاريخ الاستحقاق"];
-            const rows = overdue.map(c => [
-                c.name, c.phone, c.totalAmount, c.paidAmount, (c.totalAmount - c.paidAmount), c.nextAmount, c.nextDueDate
-            ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
-            const blob = new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = `johanda-overdue-${new Date().toISOString().split("T")[0]}.csv`;
-            a.click();
+            const rows = overdue.map(c => [c.name, c.phone, c.totalAmount, c.paidAmount, (c.totalAmount - c.paidAmount), c.nextAmount, c.nextDueDate].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+            const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" })); a.download = `johanda-overdue-${getEgyptTodayISO()}.csv`; a.click();
         }
-
         async function addCoupon() {
-            const code = document.getElementById("coupon-code").value.trim().toUpperCase();
-            const type = document.getElementById("coupon-type").value;
-            const value = Number(document.getElementById("coupon-value").value);
+            const code = document.getElementById("coupon-code").value.trim().toUpperCase(), type = document.getElementById("coupon-type").value, value = Number(document.getElementById("coupon-value").value);
             if (!code || !value) return alert("اكتب الكود والقيمة!");
             await db.collection("coupons").doc(code).set({ code, type, value });
-            document.getElementById("coupon-code").value = ""; document.getElementById("coupon-value").value = "";
-            showToast("🎟️ تم تفعيل الكود!");
+            document.getElementById("coupon-code").value = ""; document.getElementById("coupon-value").value = ""; showToast("🎟️ تم تفعيل الكود!");
         }
         async function deleteCoupon(code) { await db.collection("coupons").doc(code).delete(); }
         function renderAdminCoupons() {
             const list = document.getElementById("admin-coupons-list");
             list.innerHTML = coupons.length ? coupons.map(c => `<div class="admin-item"><div><strong>${c.code}</strong> — <small>${c.type === "percent" ? c.value + "%" : c.value + " ج.م"}</small></div><button class="mini-btn del-btn" onclick="deleteCoupon('${c.code}')">حذف</button></div>`).join("") : "<p style='color:#9ca3af; font-size:12px;'>لا توجد أكواد.</p>";
         }
-
         async function saveStoreSettings() {
-            const vf = document.getElementById("admin-vf-num").value.trim();
-            const ip = document.getElementById("admin-ip-num").value.trim();
+            const vf = document.getElementById("admin-vf-num").value.trim(), ip = document.getElementById("admin-ip-num").value.trim();
             if (!vf || !ip) return alert("اكتب رقم فودافون كاش وإنستاباي!");
-            await db.collection("settings").doc("payment").set({
-                vodafone: vf, instapay: ip,
-                shippingCost: Number(document.getElementById("admin-ship-cost").value) || 40,
-                freeShippingThreshold: Number(document.getElementById("admin-free-ship").value) || 1500,
-                marqueeText: document.getElementById("admin-marquee-text").value.trim() || storeSettings.marqueeText
-            });
+            await db.collection("settings").doc("payment").set({ vodafone: vf, instapay: ip, shippingCost: Number(document.getElementById("admin-ship-cost").value) || 40, freeShippingThreshold: Number(document.getElementById("admin-free-ship").value) || 1500, marqueeText: document.getElementById("admin-marquee-text").value.trim() || storeSettings.marqueeText });
             showToast("✅ تم حفظ الإعدادات!");
         }
     </script>
