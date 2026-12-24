@@ -38,7 +38,132 @@
             padding-bottom: 40px;
         }
 
-        /* شريط العنوان العلوي */
+        /* ====== شاشة دخلة الأدمن (رعب وفخامة: 5 ثواني) ====== */
+        #admin-splash-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #2a0005 0%, #0a0000 55%, #000000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            overflow: hidden;
+            font-family: 'Cairo', sans-serif;
+        }
+        #admin-splash-screen.hide-admin-splash {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #admin-splash-screen::before {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            background: radial-gradient(circle, rgba(220, 0, 20, 0.28) 0%, transparent 60%);
+            animation: horrorPulse 1.8s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        @keyframes horrorPulse {
+            0% { opacity: 0.3; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+        .admin-splash-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+        }
+        .admin-splash-ring {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #d4af37;
+            padding: 6px;
+            margin: 0 auto 16px;
+            background: #0d0d0d;
+            box-shadow: 0 0 25px rgba(220, 0, 20, 0.85), 0 0 50px rgba(212, 175, 55, 0.4), inset 0 0 15px rgba(220, 0, 20, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: ringShake 3s infinite;
+        }
+        .admin-splash-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            filter: contrast(1.15);
+        }
+        @keyframes ringShake {
+            0%, 88%, 100% { transform: translate(0, 0); }
+            90% { transform: translate(-2px, 2px); }
+            93% { transform: translate(2px, -2px); }
+            96% { transform: translate(-2px, -1px); }
+        }
+        .admin-splash-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 2px 0 #ff0022, -2px 0 #d4af37, 0 0 18px rgba(255, 0, 34, 0.9);
+            margin: 4px 0;
+            letter-spacing: 1px;
+            animation: glitchText 2s infinite;
+        }
+        @keyframes glitchText {
+            0%, 85%, 100% { transform: skewX(0deg); }
+            87% { transform: skewX(-6deg); text-shadow: -3px 0 #ff0022, 3px 0 #d4af37; }
+            90% { transform: skewX(6deg); text-shadow: 3px 0 #ff0022, -3px 0 #ffffff; }
+            93% { transform: skewX(0deg); }
+        }
+        .admin-splash-sub {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #ff1e38;
+            margin: 0 0 10px;
+            text-transform: uppercase;
+        }
+        .admin-splash-badge {
+            display: inline-block;
+            border: 1px solid #d4af37;
+            background: rgba(212, 175, 55, 0.12);
+            color: #f5d36c;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 14px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+        }
+        .admin-splash-loader {
+            width: 190px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            margin: 0 auto 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 0, 34, 0.45);
+        }
+        .admin-splash-bar {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: linear-gradient(90deg, #ff0022, #d4af37, #ffffff) !important;
+            transform-origin: right center !important;
+            animation: adminSplashFill 5s linear forwards !important;
+        }
+        @keyframes adminSplashFill {
+            0% { transform: scaleX(0); }
+            100% { transform: scaleX(1); }
+        }
+        .admin-splash-warn {
+            font-size: 10px;
+            color: #d1d5db;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
         .view-header-bar {
             background: rgba(14, 14, 18, 0.95);
             border-bottom: 2px solid var(--gold);
@@ -80,7 +205,6 @@
             color: #000;
         }
 
-        /* الإشعارات */
         .toast-box {
             position: fixed;
             bottom: 20px;
@@ -105,9 +229,8 @@
             opacity: 1;
         }
 
-        /* الحاوية الرئيسية */
         .admin-page-container {
-            max-width: 680px;
+            max-width: 720px;
             margin: 18px auto;
             padding: 0 12px;
         }
@@ -120,7 +243,6 @@
             box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.06);
         }
 
-        /* شاشة تسجيل الدخول */
         #admin-login {
             padding: 10px 4px;
             text-align: center;
@@ -147,7 +269,6 @@
             margin-bottom: 16px;
         }
 
-        /* الحقول والأزرار */
         input, select, textarea {
             width: 100%;
             background: var(--input-dark);
@@ -247,7 +368,6 @@
             font-size: 12px;
         }
 
-        /* كروت الإحصائيات */
         .stats-grid {
             display: grid;
             gap: 8px;
@@ -297,7 +417,6 @@
             color: #ff5c6c;
         }
 
-        /* الشريط السريع */
         .admin-quick-bar {
             display: flex;
             justify-content: space-between;
@@ -311,28 +430,29 @@
             font-size: 12px;
         }
 
-        /* التبويبات */
         .admin-tabs {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
             margin-bottom: 16px;
             background: #0f0f13;
             padding: 5px;
             border-radius: 12px;
             border: 1px solid #262630;
+            overflow-x: auto;
         }
 
         .tab-btn {
             background: transparent;
             color: var(--text-muted);
             border: none;
-            padding: 9px 4px;
+            padding: 9px 3px;
             border-radius: 9px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             cursor: pointer;
             transition: 0.2s;
+            white-space: nowrap;
         }
 
         .tab-btn.active {
@@ -356,7 +476,6 @@
             opacity: 0.5;
         }
 
-        /* الأزرار الصغيرة */
         .mini-btn {
             border: none;
             padding: 6px 10px;
@@ -391,7 +510,6 @@
             font-weight: 800;
         }
 
-        /* كروت المنتجات والأكواد */
         .admin-item {
             background: #1a1a22;
             border: 1px solid #2a2a36;
@@ -437,12 +555,12 @@
             gap: 5px;
         }
 
-        /* قسم الطلبات */
         .orders-tab-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
+            gap: 8px;
         }
 
         .orders-tab-header h4 {
@@ -528,6 +646,22 @@
 </head>
 <body>
 
+    <!-- شاشة دخلة الأدمن -->
+    <div id="admin-splash-screen">
+        <div class="admin-splash-content">
+            <div class="admin-splash-ring">
+                <img src="logo.png" alt="Johanda Admin">
+            </div>
+            <h1 class="admin-splash-title">تحكّم جوهندا ستور</h1>
+            <p class="admin-splash-sub">RESTRICTED ADMIN ZONE</p>
+            <span class="admin-splash-badge">⚠ دخول خاص بالإدارة فقط ⚠</span>
+            <div class="admin-splash-loader">
+                <div class="admin-splash-bar"></div>
+            </div>
+            <p class="admin-splash-warn">جاري فتح لوحة التحكم...</p>
+        </div>
+    </div>
+
     <div id="toast-box" class="toast-box">
         <span id="toast-msg">✅ تم بنجاح!</span>
     </div>
@@ -569,10 +703,12 @@
                 <div class="admin-tabs">
                     <button class="tab-btn active" onclick="switchAdminTab('products-tab', this)">👕 المنتجات</button>
                     <button class="tab-btn" onclick="switchAdminTab('orders-tab', this)">📦 الطلبات</button>
+                    <button class="tab-btn" onclick="switchAdminTab('installments-tab', this)">💳 القسط</button>
                     <button class="tab-btn" onclick="switchAdminTab('coupons-tab', this)">🎟️ الأكواد</button>
                     <button class="tab-btn" onclick="switchAdminTab('payment-tab', this)">⚙️ الإعدادات</button>
                 </div>
 
+                <!-- تبويب المنتجات -->
                 <div id="products-tab" class="tab-content">
                     <h4 id="form-title">➕ إضافة منتج جديد</h4>
                     <input type="text" id="prod-name" placeholder="اسم المنتج (مثلاً: بيجامة قطن حريمي)">
@@ -601,8 +737,8 @@
                     <hr>
                     <h4>📦 المنتجات الحالية</h4>
                     <div class="row-inputs" style="align-items:center;">
-                        <input type="text" id="admin-prod-search" placeholder="🔍 بحث سريع..." onkeyup="renderAdminProducts()" style="flex:1;">
-                        <select id="admin-prod-sort" onchange="renderAdminProducts()" style="width:auto; min-width:120px;">
+                        <input type="text" id="admin-prod-search" placeholder="🔍 بحث سريع..." onkeyup="adminProdLimit=30; renderAdminProducts()" style="flex:1;">
+                        <select id="admin-prod-sort" onchange="adminProdLimit=30; renderAdminProducts()" style="width:auto; min-width:120px;">
                             <option value="newest">الأحدث</option>
                             <option value="low-price">الأقل سعراً</option>
                             <option value="high-price">الأعلى سعراً</option>
@@ -612,6 +748,7 @@
                     <div id="admin-products-list"></div>
                 </div>
 
+                <!-- تبويب الطلبات -->
                 <div id="orders-tab" class="tab-content" style="display:none;">
                     <div class="orders-tab-header">
                         <h4>📦 سجل طلبات العملاء</h4>
@@ -627,6 +764,40 @@
                     <div id="admin-orders-list"></div>
                 </div>
 
+                <!-- تبويب القسط -->
+                <div id="installments-tab" class="tab-content" style="display:none;">
+                    <div class="orders-tab-header">
+                        <h4>💳 إدارة عملاء القسط</h4>
+                        <button type="button" class="mini-btn export-btn" onclick="exportOverdueToCSV()">📊 تصدير المتأخرين</button>
+                    </div>
+
+                    <input type="text" id="inst-name" placeholder="اسم العميل (ثلاثي)">
+                    <div class="row-inputs">
+                        <input type="tel" id="inst-phone" placeholder="رقم الموبايل (مثلاً: 010...)">
+                        <input type="text" id="inst-pin" placeholder="كود سري للعميل (مثلاً: 1234)">
+                    </div>
+                    <div class="row-inputs">
+                        <input type="number" id="inst-total" placeholder="إجمالي الحساب (ج.م)">
+                        <input type="number" id="inst-paid" placeholder="المدفوع الآن (ج.م)">
+                    </div>
+                    <div class="row-inputs">
+                        <input type="number" id="inst-next-amount" placeholder="قيمة القسط القادم (ج.م)">
+                        <input type="date" id="inst-due-date" title="تاريخ الاستحقاق القادم">
+                    </div>
+                    <button class="main-btn" onclick="saveInstallmentCustomer()">حفظ عميل القسط ✅</button>
+
+                    <hr>
+                    <div class="order-filter-bar" id="inst-filter-bar">
+                        <button type="button" class="filter-chip active" onclick="setInstFilter('الكل', this)">الكل</button>
+                        <button type="button" class="filter-chip" onclick="setInstFilter('متأخر', this)">🔴 المتأخرين عن الدفع</button>
+                        <button type="button" class="filter-chip" onclick="setInstFilter('منتظم', this)">🟢 منتظم</button>
+                        <button type="button" class="filter-chip" onclick="setInstFilter('مكتمل', this)">✅ خالص</button>
+                    </div>
+                    <input type="text" id="admin-inst-search" placeholder="🔍 بحث باسم العميل أو الموبايل..." onkeyup="adminInstLimit=30; renderInstallments()">
+                    <div id="admin-installments-list"></div>
+                </div>
+
+                <!-- تبويب الأكواد -->
                 <div id="coupons-tab" class="tab-content" style="display:none;">
                     <h4>🎟️ إنشاء كود خصم جديد</h4>
                     <input type="text" id="coupon-code" placeholder="اسم الكود (مثلاً: JOHANDA10)">
@@ -643,6 +814,7 @@
                     <div id="admin-coupons-list"></div>
                 </div>
 
+                <!-- تبويب الإعدادات -->
                 <div id="payment-tab" class="tab-content" style="display:none;">
                     <h4>💳 أرقام استلام التحويلات</h4>
                     <label class="select-label">🔴 رقم فودافون كاش:</label>
@@ -669,6 +841,12 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
     <script>
+        // إخفاء شاشة دخلة الأدمن بعد 5 ثواني بالظبط
+        setTimeout(function () {
+            const adminSplash = document.getElementById("admin-splash-screen");
+            if (adminSplash) adminSplash.classList.add("hide-admin-splash");
+        }, 5000);
+
         const firebaseConfig = {
             apiKey: "AIzaSyCinXXQtWTEZu_LMLljYw4l1k9ybKgImSs",
             authDomain: "johanda-store-ab0e3.firebaseapp.com",
@@ -681,9 +859,15 @@
         const auth = firebase.auth();
         const db = firebase.firestore();
 
-        let products = [], coupons = [], orders = [];
+        // تفعيل التخزين المؤقت للأداء الفائق وتقليل استهلاك Firebase
+        db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+
+        let products = [], coupons = [], orders = [], installments = [];
+        let adminProdLimit = 30;
+        let adminInstLimit = 30;
         let editingProductId = null;
         let currentOrderFilter = "الكل";
+        let currentInstFilter = "الكل";
         let storeSettings = {
             vodafone: "01009426945",
             instapay: "01223638381",
@@ -762,6 +946,10 @@
                         marqueeText: d.marqueeText || storeSettings.marqueeText
                     };
                 }
+            });
+            db.collection("installments").onSnapshot(snap => {
+                installments = snap.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
+                renderInstallments();
             });
         }
 
@@ -846,6 +1034,7 @@
             renderAdminProducts();
             renderAdminOrders();
             renderAdminCoupons();
+            renderInstallments();
         }
 
         async function saveProductForm() {
@@ -928,11 +1117,13 @@
             if (sortBy === "low-price") listToShow.sort((a, b) => (a.discountPrice || a.price) - (b.discountPrice || b.price));
             else if (sortBy === "high-price") listToShow.sort((a, b) => (b.discountPrice || b.price) - (a.discountPrice || a.price));
             else if (sortBy === "out-of-stock") listToShow.sort((a, b) => (a.inStock === false ? 0 : 1) - (b.inStock === false ? 0 : 1));
-            adminList.innerHTML = listToShow.length ? listToShow.map(prod => {
+
+            const visible = listToShow.slice(0, adminProdLimit);
+            adminList.innerHTML = visible.length ? visible.map(prod => {
                 const imgs = getProductImages(prod);
                 const avail = prod.inStock !== false;
                 return `<div class="admin-item">
-                    <div class="admin-item-info"><img src="${imgs[0]}"><div><strong>${prod.name}</strong><br><small>${prod.discountPrice || prod.price} ج.م | ${avail ? '🟢 متوفر' : '🔴 نفد'}</small></div></div>
+                    <div class="admin-item-info"><img src="${imgs[0]}" loading="lazy"><div><strong>${prod.name}</strong><br><small>${prod.discountPrice || prod.price} ج.م | ${avail ? '🟢 متوفر' : '🔴 نفد'}</small></div></div>
                     <div class="admin-actions-btns">
                         <button class="mini-btn edit-btn" onclick="editProduct('${prod.id}')">تعديل</button>
                         <button class="mini-btn stock-btn" onclick="toggleStock('${prod.id}')">${avail ? 'نفد' : 'توفر'}</button>
@@ -940,6 +1131,10 @@
                     </div>
                 </div>`;
             }).join("") : "<p style='color:#9ca3af; font-size:12px;'>لا توجد منتجات مطابقة.</p>";
+
+            if (listToShow.length > adminProdLimit) {
+                adminList.innerHTML += `<button class="main-btn" style="margin-top:8px;" onclick="adminProdLimit += 30; renderAdminProducts();">عرض المزيد (${listToShow.length - adminProdLimit} متبقي)</button>`;
+            }
         }
 
         function setOrderFilter(status, btnEl) {
@@ -1002,6 +1197,123 @@
             const blob = new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
             const a = document.createElement("a");
             a.href = URL.createObjectURL(blob); a.download = `johanda-orders.csv`; a.click();
+        }
+
+        /* ====== دوال نظام القسط (محسّنة لـ 800+ عميل) ====== */
+        function getInstStatus(c) {
+            const remaining = (Number(c.totalAmount) || 0) - (Number(c.paidAmount) || 0);
+            if (remaining <= 0) return "مكتمل";
+            const today = new Date().toISOString().split("T")[0];
+            if (c.nextDueDate && c.nextDueDate < today) return "متأخر";
+            return "منتظم";
+        }
+
+        function setInstFilter(status, btnEl) {
+            currentInstFilter = status;
+            adminInstLimit = 30;
+            document.querySelectorAll("#inst-filter-bar .filter-chip").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            renderInstallments();
+        }
+
+        async function saveInstallmentCustomer() {
+            const name = document.getElementById("inst-name").value.trim();
+            const phone = document.getElementById("inst-phone").value.replace(/\D/g, "");
+            const pin = document.getElementById("inst-pin").value.trim();
+            const totalAmount = Number(document.getElementById("inst-total").value) || 0;
+            const paidAmount = Number(document.getElementById("inst-paid").value) || 0;
+            const nextAmount = Number(document.getElementById("inst-next-amount").value) || 0;
+            const nextDueDate = document.getElementById("inst-due-date").value;
+
+            if (!name || !phone || !pin || !totalAmount) {
+                return alert("املأ الاسم ورقم الموبايل والكود السري وإجمالي الحساب!");
+            }
+
+            await db.collection("installments").doc(phone).set({
+                name, phone, pin, totalAmount, paidAmount, nextAmount, nextDueDate,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+
+            ["inst-name", "inst-phone", "inst-pin", "inst-total", "inst-paid", "inst-next-amount", "inst-due-date"].forEach(id => {
+                document.getElementById(id).value = "";
+            });
+            showToast("✅ تم حفظ حساب القسط بنجاح!");
+        }
+
+        async function addInstallmentPayment(phone, currentPaid, total) {
+            const val = Number(prompt("اكتب المبلغ المدفوع الجديد (ج.م):"));
+            if (!val || val <= 0) return;
+            const newPaid = currentPaid + val;
+            const nextDate = prompt("تاريخ القسط الجاي (مثال: 2027-01-25) أو اتركه فارغاً لو خالص:", "");
+            const updateData = { paidAmount: newPaid, updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
+            if (nextDate) updateData.nextDueDate = nextDate.trim();
+            await db.collection("installments").doc(phone).update(updateData);
+            showToast(`💰 تم تسجيل دفعة ${val} ج.م!`);
+        }
+
+        async function deleteInstallment(phone) {
+            if (confirm("حذف حساب العميل ده نهائياً؟")) {
+                await db.collection("installments").doc(phone).delete();
+                showToast("🗑️ تم حذف الحساب");
+            }
+        }
+
+        function sendInstallmentReminder(c) {
+            const remaining = (Number(c.totalAmount) || 0) - (Number(c.paidAmount) || 0);
+            let clean = String(c.phone || "").replace(/\D/g, "");
+            if (clean.startsWith("0")) clean = "2" + clean;
+            const msg = `أهلاً أ/ ${c.name} 🌿\nتذكير من *جوهندا ستور* بخصوص قسط حضرتك.\n• القسط المستحق: *${c.nextAmount} ج.م*\n• تاريخ الاستحقاق: *${c.nextDueDate || "غير محدد"}*\n• إجمالي المتبقي: *${remaining} ج.م*\nنرجو التفضل بالسداد في أقرب وقت، وشكراً لحضرتك.`;
+            window.open(`https://wa.me/${clean}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        function renderInstallments() {
+            const list = document.getElementById("admin-installments-list");
+            if (!list) return;
+            const q = (document.getElementById("admin-inst-search")?.value || "").toLowerCase().trim();
+            const filtered = installments.filter(c => {
+                const st = getInstStatus(c);
+                return (currentInstFilter === "الكل" || st === currentInstFilter) &&
+                    (!q || (c.name || "").toLowerCase().includes(q) || String(c.phone || "").includes(q));
+            });
+
+            const visible = filtered.slice(0, adminInstLimit);
+            list.innerHTML = visible.length ? visible.map(c => {
+                const st = getInstStatus(c);
+                const remaining = (Number(c.totalAmount) || 0) - (Number(c.paidAmount) || 0);
+                const badgeColor = st === "متأخر" ? "#ff5c6c" : (st === "مكتمل" ? "#25d366" : "#f5d36c");
+                return `<div class="order-card-admin" style="border-right-color:${badgeColor};">
+                    <div class="order-card-top">
+                        <strong>👤 ${c.name} (${c.phone})</strong>
+                        <span style="color:${badgeColor}; font-weight:800; font-size:12px;">${st === "متأخر" ? "🔴 متأخر" : st === "مكتمل" ? "✅ خالص" : "🟢 منتظم"}</span>
+                    </div>
+                    <div>🔑 الكود السري (PIN): <strong style="color:#f5d36c;">${c.pin}</strong></div>
+                    <div>💰 الإجمالي: ${c.totalAmount} ج.م | المدفوع: ${c.paidAmount} ج.م | <strong style="color:#ff5c6c;">المتبقي: ${remaining > 0 ? remaining : 0} ج.م</strong></div>
+                    <div>📅 القسط القادم: <strong>${c.nextAmount || 0} ج.م</strong> — يوم <strong>${c.nextDueDate || "غير محدد"}</strong></div>
+                    <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+                        <button class="mini-btn edit-btn" onclick="addInstallmentPayment('${c.phone}', ${Number(c.paidAmount)||0}, ${Number(c.totalAmount)||0})">➕ تسجيل دفعة</button>
+                        <button class="mini-btn export-btn" style="background:#25d366; color:#fff;" onclick='sendInstallmentReminder(${JSON.stringify(c)})'>💬 واتساب</button>
+                        <button class="mini-btn del-btn" onclick="deleteInstallment('${c.phone}')">حذف</button>
+                    </div>
+                </div>`;
+            }).join("") : "<p style='color:#9ca3af; font-size:12px;'>لا يوجد عملاء قسط مطابقين.</p>";
+
+            if (filtered.length > adminInstLimit) {
+                list.innerHTML += `<button class="main-btn" style="margin-top:8px;" onclick="adminInstLimit += 30; renderInstallments();">عرض المزيد (${filtered.length - adminInstLimit} متبقي)</button>`;
+            }
+        }
+
+        function exportOverdueToCSV() {
+            const overdue = installments.filter(c => getInstStatus(c) === "متأخر");
+            if (!overdue.length) return alert("مفيش أي عملاء متأخرين حالياً! 🎉");
+            const headers = ["الاسم", "الموبايل", "الإجمالي", "المدفوع", "المتبقي", "القسط المستحق", "تاريخ الاستحقاق"];
+            const rows = overdue.map(c => [
+                c.name, c.phone, c.totalAmount, c.paidAmount, (c.totalAmount - c.paidAmount), c.nextAmount, c.nextDueDate
+            ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+            const blob = new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `johanda-overdue-${new Date().toISOString().split("T")[0]}.csv`;
+            a.click();
         }
 
         async function addCoupon() {
