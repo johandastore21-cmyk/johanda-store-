@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>جوهندا ستور | Johanda Store</title>
     
+    <!-- Open Graph / WhatsApp & Facebook Preview -->
+    <meta name="description" content="أرقى الملابس القطنية المريحة للمنزل والمفروشات في الإسماعيلية منذ عام 1985 — خامات قطن مصري 100% وتوصيل خلال 24 ساعة.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="جوهندا ستور | Johanda Cotton Home Wear">
+    <meta property="og:description" content="أرقى الملابس القطنية المنزلية والمفروشات الفاخرة في الإسماعيلية منذ عام 1985.">
+    <meta property="og:image" content="logo.png">
+    <meta property="og:locale" content="ar_EG">
+
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#154726">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -52,6 +60,49 @@
             cursor: pointer;
         }
         .cart-btn { font-size: 10.5px !important; padding: 6px 7px !important; white-space: nowrap; }
+
+        /* شريط البحث فوق الملابس زي أمازون */
+        .amazon-search-wrap {
+            margin: 10px 0 12px;
+        }
+        .amazon-search-bar {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg, #fff);
+            border: 2px solid #154726;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(21, 71, 38, 0.12);
+        }
+        .amazon-search-bar input {
+            flex: 1;
+            border: none !important;
+            background: transparent !important;
+            padding: 11px 14px;
+            font-size: 14px;
+            font-family: 'Cairo', sans-serif;
+            outline: none;
+            margin: 0 !important;
+            color: var(--text-color, #111);
+        }
+        .amazon-search-bar .search-clear-btn {
+            background: transparent;
+            border: none;
+            color: #9ca3af;
+            font-size: 16px;
+            padding: 0 8px;
+            cursor: pointer;
+            display: none;
+        }
+        .amazon-search-bar .search-go-btn {
+            background: #d4af37;
+            color: #0a0a0c;
+            border: none;
+            padding: 11px 15px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+        }
 
         .bottom-nav {
             width: 100% !important;
@@ -211,7 +262,15 @@
         </div>
     </div>
 
+    <!-- خانة البحث فوق الملابس مباشرة (زي أمازون) + الأقسام -->
     <section class="filter-section container" id="shop-section">
+        <div class="amazon-search-wrap">
+            <div class="amazon-search-bar">
+                <input type="text" id="home-search-input" placeholder="ابحث في جوهندا ستور... (بيجامة، ترنج، قطيفة، جلابية)" oninput="onHomeSearchInput()">
+                <button type="button" class="search-clear-btn" id="home-search-clear" onclick="clearHomeSearch()">✖</button>
+                <button type="button" class="search-go-btn" onclick="onHomeSearchInput()">🔍</button>
+            </div>
+        </div>
         <div class="categories-bar" id="categories-bar">
             <button class="cat-btn active" onclick="selectCategory('الكل', this)">الكل</button>
             <button class="cat-btn" onclick="selectCategory('بيجامات حريمي', this)">بيجامات حريمي</button>
@@ -269,19 +328,37 @@
                     <label class="select-label" style="margin-top:14px;">الكمية:</label>
                     <div class="qty-selector"><button onclick="changeQty(-1)">-</button><span id="detail-qty">1</span><button onclick="changeQty(1)">+</button></div>
                     <button class="main-btn" id="detail-add-btn" onclick="confirmAddToCart()">أضف إلى عربة التسوق 🛒</button>
+
+                    <!-- تقييمات العملاء الحقيقية -->
+                    <hr style="margin:18px 0; border-color:var(--border-color);">
+                    <div id="product-reviews-box">
+                        <h4 style="margin-bottom:8px; color:var(--primary-green);">⭐ تقييمات العملاء</h4>
+                        <div id="reviews-list" style="margin-bottom:10px; font-size:13px;"></div>
+                        <input type="text" id="rev-name" placeholder="اسمك" style="margin-bottom:6px;">
+                        <select id="rev-stars" style="margin-bottom:6px;">
+                            <option value="5">⭐⭐⭐⭐⭐ ممتاز (5/5)</option>
+                            <option value="4">⭐⭐⭐⭐ جيد جداً (4/5)</option>
+                            <option value="3">⭐⭐⭐ جيد (3/5)</option>
+                        </select>
+                        <textarea id="rev-comment" rows="2" placeholder="اكتب رأيك في المنتج..."></textarea>
+                        <button type="button" class="main-btn" style="padding:9px; font-size:13px;" onclick="submitProductReview()">إرسال التقييم ✅</button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="view-search" class="app-view">
-        <div class="view-header-bar"><button class="view-back-btn" onclick="goView('home')">➔</button><h2>🔍 البحث عن منتجات</h2></div>
+    <!-- صفحة تتبع الطلب المستقلة (بالرقم أو الموبايل) -->
+    <section id="view-track" class="app-view">
+        <div class="view-header-bar"><button class="view-back-btn" onclick="goView('home')">➔</button><h2>📦 تتبع طلبك</h2></div>
         <div class="container">
-            <div class="search-sort-row" style="margin-bottom: 14px;">
-                <div class="search-box"><input type="text" id="page-search-input" placeholder="اكتب اسم الموديل أو الخامة..." onkeyup="renderSearchPage()"></div>
-                <select id="page-sort-select" class="sort-select" onchange="renderSearchPage()"><option value="newest">الأحدث</option><option value="low-price">الأقل سعراً</option><option value="high-price">الأعلى سعراً</option></select>
+            <div class="inst-login-box">
+                <h3 style="margin-bottom:6px;">تتبع حالة طلبك لحظياً</h3>
+                <p style="font-size:13px; color:#666; margin-bottom:12px;">اكتب <strong>رقم موبايلك</strong> أو <strong>رقم الطلب</strong> (4 أرقام فقط)</p>
+                <input type="text" id="track-order-id" placeholder="رقم الموبايل (010...) أو رقم الطلب (1042)">
+                <button class="main-btn" id="track-order-btn" onclick="trackMyOrder()">تتبع الطلب 🔍</button>
+                <div id="track-order-result" style="margin-top:12px; font-size:13px;"></div>
             </div>
-            <div class="products-grid" id="search-products-list"><p style="grid-column:1/-1; text-align:center; padding:30px; color:#666;">اكتب كلمة للبحث في منتجات جوهندا ستور 🌿</p></div>
         </div>
     </section>
 
@@ -290,6 +367,7 @@
         <div class="container"><div class="products-grid" id="wishlist-products-list"></div></div>
     </section>
 
+    <!-- صفحة القسط صافية بدون تتبع الطلب -->
     <section id="view-installments" class="app-view">
         <div class="view-header-bar"><button class="view-back-btn" onclick="goView('home')">➔</button><h2>💳 حساب القسط — عملاء جوهندا</h2></div>
         <div class="container">
@@ -371,7 +449,7 @@
             <div class="receipt-icon">🧾</div>
             <h3>تم تجهيز طلبك بنجاح!</h3>
             <p class="receipt-sub">احتفظ برقم الطلب لمتابعة التوصيل في الإسماعيلية</p>
-            <div class="order-id-badge">رقم الطلب: <strong id="receipt-order-id">#JH-1000</strong><button type="button" class="mini-btn edit-btn" onclick="copyOrderId()">📋 نسخ</button></div>
+            <div class="order-id-badge">رقم الطلب: <strong id="receipt-order-id">1000</strong><button type="button" class="mini-btn edit-btn" onclick="copyOrderId()">📋 نسخ</button></div>
             <div id="receipt-details" class="receipt-details"></div>
             <button class="main-btn" onclick="closeReceiptModal()">تم، العودة للمتجر ✅</button>
         </div>
@@ -380,9 +458,10 @@
     <div id="image-lightbox" class="lightbox-overlay" onclick="closeLightbox()"><button class="lightbox-close" onclick="closeLightbox()">✖</button><img id="lightbox-img" src="" alt="معاينة الصورة" onclick="event.stopPropagation()"></div>
     <button id="back-to-top-btn" onclick="scrollToTop()" title="العودة للأعلى">⬆</button>
 
+    <!-- الشريط السفلي: تتبع طلبك مكان البحث -->
     <nav class="bottom-nav">
         <button id="nav-btn-home" class="active-nav" onclick="goView('home')"><span class="nav-icon">🏠</span><span>الرئيسية</span></button>
-        <button id="nav-btn-search" onclick="goView('search')"><span class="nav-icon">🔍</span><span>بحث</span></button>
+        <button id="nav-btn-track" onclick="goView('track')"><span class="nav-icon">📦</span><span>تتبع طلبك</span></button>
         <button id="nav-btn-installments" onclick="goView('installments')"><span class="nav-icon">💳</span><span>القسط</span></button>
         <button id="nav-btn-wishlist" onclick="goView('wishlist')"><span class="nav-icon">❤️</span><span>المفضلة</span><span class="nav-badge" id="nav-fav-count">0</span></button>
         <button id="nav-btn-cart" onclick="goView('cart')"><span class="nav-icon">🛒</span><span>عربة التسوق</span><span class="nav-badge" id="nav-cart-count">0</span></button>
@@ -411,13 +490,19 @@
         }
 
         function goView(name) {
-            if (name === "installments") {
-                if (typeof switchView === "function") switchView("search");
+            if (name === "installments" || name === "track") {
+                if (typeof switchView === "function") switchView("home");
+                document.querySelectorAll(".hero, .trust-strip-wrap, #shop-section, main.container, #recent-section, .trust-section, footer").forEach(el => {
+                    if (el) el.style.display = "none";
+                });
+                const flashWrap = document.querySelector(".flash-sale-banner")?.parentElement;
+                if (flashWrap) flashWrap.style.display = "none";
+
                 document.querySelectorAll(".app-view").forEach(v => { v.style.display = "none"; v.classList.remove("active-view", "active"); });
-                const instView = document.getElementById("view-installments");
-                if (instView) { instView.style.display = "block"; instView.classList.add("active-view", "active"); }
+                const target = document.getElementById("view-" + name);
+                if (target) { target.style.display = "block"; target.classList.add("active-view", "active"); }
                 document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active-nav"));
-                const navBtn = document.getElementById("nav-btn-installments");
+                const navBtn = document.getElementById("nav-btn-" + name);
                 if (navBtn) navBtn.classList.add("active-nav");
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 return;
@@ -427,6 +512,103 @@
             const navBtn = document.getElementById("nav-btn-" + name);
             if (navBtn) navBtn.classList.add("active-nav");
             if (typeof switchView === "function") switchView(name);
+        }
+
+        async function trackMyOrder() {
+            const rawInput = (document.getElementById("track-order-id").value || "").trim();
+            const resBox = document.getElementById("track-order-result");
+            const btn = document.getElementById("track-order-btn");
+
+            if (!rawInput) {
+                resBox.innerHTML = "<span style='color:#d93838;'>اكتب رقم موبايلك أو رقم الطلب أولاً!</span>";
+                return;
+            }
+
+            const cleanedPhone = normalizePhone(rawInput);
+            const cleanedId = rawInput.replace(/[^0-9]/g, "");
+
+            btn.disabled = true;
+            btn.innerText = "جاري البحث...";
+            resBox.innerHTML = "";
+
+            try {
+                let docs = [];
+
+                if (cleanedPhone.length >= 10) {
+                    const snapPhone = await firebase.firestore().collection("orders")
+                        .where("phone", "==", cleanedPhone).get();
+                    if (!snapPhone.empty) docs = snapPhone.docs;
+                }
+
+                if (docs.length === 0) {
+                    const tryIds = [rawInput.toUpperCase(), cleanedId, `#JH-${cleanedId}`].filter(Boolean);
+                    for (const testId of tryIds) {
+                        const snapId = await firebase.firestore().collection("orders")
+                            .where("orderId", "==", testId).limit(5).get();
+                        if (!snapId.empty) {
+                            docs = snapId.docs;
+                            break;
+                        }
+                    }
+                }
+
+                if (docs.length === 0) {
+                    resBox.innerHTML = "<span style='color:#d93838; font-weight:700;'>❌ مفيش طلب بالرقم ده، تأكد من رقم الموبايل أو رقم الطلب.</span>";
+                    return;
+                }
+
+                resBox.innerHTML = docs.map(doc => {
+                    const ord = doc.data();
+                    const st = ord.status || "جديد";
+                    const color = st === "تم التوصيل" ? "#25d366" : (st === "جاري التوصيل" ? "#f59e0b" : "#3b82f6");
+                    const icon = st === "تم التوصيل" ? "✅" : (st === "جاري التوصيل" ? "🚚" : "🟡");
+                    return `
+                        <div style="background:#141418; color:#fff; border:1px solid ${color}; border-radius:12px; padding:12px; text-align:right; margin-bottom:10px;">
+                            <div><strong>رقم الطلب:</strong> <span style="color:#f5d36c;">${ord.orderId}</span></div>
+                            <div><strong>العميل:</strong> ${ord.customerName}</div>
+                            <div><strong>الإجمالي:</strong> ${ord.total} ج.م</div>
+                            <div style="margin-top:6px;"><strong>الحالة:</strong> <span style="color:${color}; font-weight:800;">${icon} ${st}</span></div>
+                        </div>`;
+                }).join("");
+            } catch (e) {
+                resBox.innerHTML = "<span style='color:#d93838;'>حدث خطأ أثناء الاتصال.</span>";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "تتبع الطلب 🔍";
+            }
+        }
+
+        async function loadProductReviews(productId) {
+            const list = document.getElementById("reviews-list");
+            if (!list || !productId) return;
+            list.innerHTML = "<small style='color:#888;'>جاري تحميل التقييمات...</small>";
+            try {
+                const snap = await firebase.firestore().collection("reviews").where("productId", "==", productId).limit(10).get();
+                if (snap.empty) { list.innerHTML = "<small style='color:#888;'>لا توجد تقييمات بعد — كن أول من يقيّم المنتج!</small>"; return; }
+                list.innerHTML = snap.docs.map(d => {
+                    const r = d.data();
+                    return `<div style="background:var(--gray); padding:8px; border-radius:8px; margin-bottom:6px; border:1px solid var(--border-color);">
+                        <strong>${r.name}</strong> <span style="color:#f59e0b;">${"⭐".repeat(r.stars || 5)}</span>
+                        <div style="font-size:12px; color:var(--sub-text);">${r.comment}</div>
+                    </div>`;
+                }).join("");
+            } catch (e) { list.innerHTML = ""; }
+        }
+
+        async function submitProductReview() {
+            if (!window.selectedProduct) return;
+            const name = (document.getElementById("rev-name").value || "").trim();
+            const stars = Number(document.getElementById("rev-stars").value) || 5;
+            const comment = (document.getElementById("rev-comment").value || "").trim();
+            if (!name || !comment) return alert("اكتب اسمك ورأيك أولاً!");
+            await firebase.firestore().collection("reviews").add({
+                productId: selectedProduct.id, name, stars, comment,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            document.getElementById("rev-name").value = "";
+            document.getElementById("rev-comment").value = "";
+            loadProductReviews(selectedProduct.id);
+            if (typeof showToast === "function") showToast("⭐ شكراً لتقييمك!");
         }
 
         async function checkMyInstallment() {
