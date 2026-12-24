@@ -1,4 +1,4 @@
-const CACHE_NAME = "johanda-store-v2";
+const CACHE_NAME = "johanda-store-v3";
 const ASSETS = [
     "./",
     "./index.html",
@@ -20,6 +20,7 @@ self.addEventListener("activate", (event) => {
             keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
         ))
     );
+    self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
