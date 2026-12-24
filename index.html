@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>جوهندا ستور | Johanda Store</title>
     
     <link rel="manifest" href="manifest.json">
@@ -14,10 +14,250 @@
 
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ====== إصلاحات تناسق شاشة الموبايل ومنع القص ====== */
+        html, body {
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        * {
+            box-sizing: border-box;
+        }
+
+        /* تظبيط الهيدر الثابت لـ 3 زراير (الوضع الليلي + القسط + عربة التسوق) */
+        header {
+            position: sticky !important;
+            top: 0;
+            z-index: 999;
+            width: 100% !important;
+            max-width: 100vw !important;
+            padding: 10px 10px !important;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .logo-box h1 {
+            font-size: 14px !important;
+            line-height: 1.2;
+        }
+        .logo-box span {
+            font-size: 8px !important;
+        }
+        .header-actions {
+            display: flex !important;
+            align-items: center;
+            gap: 4px !important;
+            flex-shrink: 0;
+        }
+        .theme-btn {
+            width: 32px !important;
+            height: 32px !important;
+            padding: 0 !important;
+            font-size: 14px !important;
+            flex-shrink: 0;
+        }
+        .header-inst-btn {
+            background: #d4af37 !important;
+            color: #0a0a0c !important;
+            border: none !important;
+            font-weight: 800 !important;
+            font-size: 11px !important;
+            padding: 6px 8px !important;
+            border-radius: 10px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .cart-btn {
+            font-size: 10.5px !important;
+            padding: 6px 7px !important;
+            white-space: nowrap;
+        }
+
+        .bottom-nav {
+            width: 100% !important;
+            max-width: 100vw !important;
+            display: grid !important;
+            grid-template-columns: repeat(5, 1fr) !important;
+            padding: 6px 2px !important;
+            left: 0 !important;
+            right: 0 !important;
+        }
+        .bottom-nav button {
+            min-width: 0 !important;
+            padding: 4px 2px !important;
+            font-size: 10px !important;
+        }
+        .container, .trust-section, .faq-list, .faq-item, footer, .footer-content {
+            max-width: 100% !important;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        .floating-wa {
+            right: auto !important;
+            left: 12px !important;
+            bottom: 72px !important;
+            font-size: 12px !important;
+            padding: 8px 12px !important;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ====== شاشة الدخلة (3 ثواني مع شريط ذهبي يوصل 100%) ====== */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #1b5e32 0%, #0d2b17 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #splash-screen.hide-splash {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .splash-content {
+            text-align: center;
+            color: #fff;
+        }
+        .splash-logo-ring {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            border: 3px solid #d4af37;
+            padding: 6px;
+            margin: 0 auto 14px;
+            background: #fff;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .splash-logo-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+        .splash-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #f5d36c;
+            margin: 4px 0;
+        }
+        .splash-subtitle {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #e5e7eb;
+            margin: 0 0 8px;
+        }
+        .splash-est {
+            display: inline-block;
+            border: 1px solid #d4af37;
+            color: #f5d36c;
+            font-size: 11px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+        .splash-loader {
+            width: 160px;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .splash-bar {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: linear-gradient(90deg, #d4af37, #f5d36c) !important;
+            transform-origin: right center !important;
+            animation: splashLoadFull 3s linear forwards !important;
+        }
+        @keyframes splashLoadFull {
+            0% { transform: scaleX(0); }
+            100% { transform: scaleX(1); }
+        }
+
+        /* ====== ستايل صفحة حساب القسط ====== */
+        .inst-login-box {
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #e5e7eb);
+            border-radius: 16px;
+            padding: 20px;
+            max-width: 480px;
+            margin: 16px auto;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+        .inst-login-box input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-family: 'Cairo', sans-serif;
+        }
+        .inst-result-card {
+            background: #141418;
+            color: #f4f4f5;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 16px;
+            padding: 18px;
+            max-width: 480px;
+            margin: 16px auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+        .inst-status-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .inst-status-ok { background: rgba(37, 211, 102, 0.18); color: #25d366; border: 1px solid #25d366; }
+        .inst-status-late { background: rgba(217, 38, 56, 0.2); color: #ff5c6c; border: 1px solid #ff5c6c; }
+        .inst-status-done { background: rgba(212, 175, 55, 0.2); color: #f5d36c; border: 1px solid #d4af37; }
+        .inst-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 14px 0;
+        }
+        .inst-stat-box {
+            background: #1d1d24;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 10px 6px;
+            text-align: center;
+        }
+        .inst-stat-box small { display: block; font-size: 11px; color: #9ca3af; }
+        .inst-stat-box strong { font-size: 14px; color: #f5d36c; }
+        .inst-next-box {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px dashed #d4af37;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
 </head>
 <body>
 
-    <!-- شاشة الدخلة -->
+    <!-- شاشة الدخلة (منظور الفتحة) -->
     <div id="splash-screen">
         <div class="splash-content">
             <div class="splash-logo-ring">
@@ -50,7 +290,7 @@
     <!-- إشعار Toast -->
     <div id="toast-box" class="toast-box">
         <span id="toast-msg">✅ تمت الإضافة إلى عربة التسوق!</span>
-        <button onclick="switchView('cart'); hideToast();">عرض العربة 🛒</button>
+        <button onclick="goView('cart'); hideToast();">عرض العربة 🛒</button>
     </div>
 
     <!-- إشعارات الطلبات الحية -->
@@ -71,18 +311,19 @@
         </div>
     </div>
 
-    <!-- الهيدر -->
+    <!-- الهيدر الثابت -->
     <header>
-        <div class="logo-box" onclick="switchView('home')" style="cursor: pointer;">
+        <div class="logo-box" onclick="goView('home')" style="cursor: pointer; min-width:0;">
             <img src="logo.png" alt="Johanda Store Logo" id="store-logo">
-            <div>
+            <div style="min-width:0;">
                 <h1>جوهندا ستور</h1>
                 <span>JOHANDA COTTON HOME WEAR</span>
             </div>
         </div>
         <div class="header-actions">
             <button class="theme-btn" id="theme-toggle-btn" onclick="toggleDarkMode()" title="الوضع الليلي">🌙</button>
-            <button class="cart-btn" onclick="switchView('cart')">🛒 عربة التسوق (<span id="cart-count">0</span>)</button>
+            <button class="header-inst-btn" onclick="goView('installments')">💳 القسط</button>
+            <button class="cart-btn" onclick="goView('cart')">🛒 عربة التسوق (<span id="cart-count">0</span>)</button>
         </div>
     </header>
 
@@ -92,7 +333,7 @@
             <img src="logo.png" alt="Johanda Logo" class="hero-logo">
             <br>
             <span class="hero-badge">تشكيلة شتاء 2026 — الإسماعيلية</span>
-            <h2>أرقى المفروشات و الملابس القطنيه </h2>
+            <h2>أرقى المفروشات والملابس القطنية</h2>
             <p>تصميمات عصرية وخامات ناعمة تدوم طويلاً، صُممت خصيصاً لراحتك</p>
             <a href="#shop-section" class="hero-cta">تسوق التشكيلة الآن ⬇️</a>
         </div>
@@ -257,13 +498,13 @@
     <!-- صفحة البحث المستقلة -->
     <section id="view-search" class="app-view">
         <div class="view-header-bar">
-            <button class="view-back-btn" onclick="switchView('home')">➔</button>
+            <button class="view-back-btn" onclick="goView('home')">➔</button>
             <h2>🔍 البحث عن منتجات</h2>
         </div>
         <div class="container">
             <div class="search-sort-row" style="margin-bottom: 14px;">
                 <div class="search-box">
-                    <input type="text" id="page-search-input" placeholder="اكتب اسم الموديل أو الخامة (بيجامة، ترنج، مفروشات...)" onkeyup="renderSearchPage()">
+                    <input type="text" id="page-search-input" placeholder="اكتب اسم الموديل أو الخامة..." onkeyup="renderSearchPage()">
                 </div>
                 <select id="page-sort-select" class="sort-select" onchange="renderSearchPage()">
                     <option value="newest">الأحدث</option>
@@ -280,7 +521,7 @@
     <!-- صفحة المفضلة المستقلة -->
     <section id="view-wishlist" class="app-view">
         <div class="view-header-bar">
-            <button class="view-back-btn" onclick="switchView('home')">➔</button>
+            <button class="view-back-btn" onclick="goView('home')">➔</button>
             <h2>❤️ المفضلة (<span id="page-fav-count">0</span>)</h2>
         </div>
         <div class="container">
@@ -288,10 +529,29 @@
         </div>
     </section>
 
+    <!-- صفحة حساب القسط المستقلة -->
+    <section id="view-installments" class="app-view">
+        <div class="view-header-bar">
+            <button class="view-back-btn" onclick="goView('home')">➔</button>
+            <h2>💳 حساب القسط — عملاء جوهندا</h2>
+        </div>
+        <div class="container">
+            <div class="inst-login-box" id="inst-login-form">
+                <h3 style="margin-bottom:6px;">استعلام عن حساب القسط</h3>
+                <p style="font-size:13px; color:#666; margin-bottom:14px;">اكتب رقم موبايلك والكود السري (PIN) اللي استلمته من المحل</p>
+                <input type="tel" id="client-inst-phone" placeholder="رقم الموبايل (مثلاً: 010...)">
+                <input type="password" id="client-inst-pin" placeholder="الكود السري (PIN)">
+                <button class="main-btn" id="client-inst-btn" onclick="checkMyInstallment()">عرض حسابي 🔍</button>
+                <p id="client-inst-error" style="color:#d93838; font-size:13px; margin-top:10px; font-weight:700;"></p>
+            </div>
+            <div id="client-inst-result" style="display:none;"></div>
+        </div>
+    </section>
+
     <!-- صفحة عربة التسوق المستقلة -->
     <section id="view-cart" class="app-view">
         <div class="view-header-bar">
-            <button class="view-back-btn" onclick="switchView('home')">➔</button>
+            <button class="view-back-btn" onclick="goView('home')">➔</button>
             <h2>🛒 عربة التسوق</h2>
         </div>
         <div class="cart-page-container" id="cart-page-body">
@@ -390,7 +650,7 @@
 
     <!-- زر واتساب عائم -->
     <button class="floating-wa" onclick="openQuickWhatsApp()" title="تواصل معنا واتساب">
-        💬 استفسر واتساب
+        💬 واتساب
     </button>
 
     <!-- الفوتر (مربوط بالـ 3 ضغطات السرية) -->
@@ -432,22 +692,26 @@
 
     <button id="back-to-top-btn" onclick="scrollToTop()" title="العودة للأعلى">⬆</button>
 
-    <!-- شريط التنقل السفلي -->
+    <!-- شريط التنقل السفلي (مظبوط 5 أعمدة بدون قص) -->
     <nav class="bottom-nav">
-        <button id="nav-btn-home" class="active-nav" onclick="switchView('home')">
+        <button id="nav-btn-home" class="active-nav" onclick="goView('home')">
             <span class="nav-icon">🏠</span>
             <span>الرئيسية</span>
         </button>
-        <button id="nav-btn-search" onclick="switchView('search')">
+        <button id="nav-btn-search" onclick="goView('search')">
             <span class="nav-icon">🔍</span>
             <span>بحث</span>
         </button>
-        <button id="nav-btn-wishlist" onclick="switchView('wishlist')">
+        <button id="nav-btn-installments" onclick="goView('installments')">
+            <span class="nav-icon">💳</span>
+            <span>القسط</span>
+        </button>
+        <button id="nav-btn-wishlist" onclick="goView('wishlist')">
             <span class="nav-icon">❤️</span>
             <span>المفضلة</span>
             <span class="nav-badge" id="nav-fav-count">0</span>
         </button>
-        <button id="nav-btn-cart" onclick="switchView('cart')">
+        <button id="nav-btn-cart" onclick="goView('cart')">
             <span class="nav-icon">🛒</span>
             <span>عربة التسوق</span>
             <span class="nav-badge" id="nav-cart-count">0</span>
@@ -457,5 +721,133 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script src="script.js"></script>
+
+    <!-- سكريبت موحّد: شاشة الدخلة (3 ثواني متزامنة مع الشريط الذهبي) + إصلاح التنقل + نظام القسط -->
+    <script>
+        // 1. إخفاء شاشة الدخلة بعد 3 ثواني بالظبط متزامنة مع الشريط الذهبي
+        setTimeout(function () {
+            const splash = document.getElementById("splash-screen");
+            if (splash) splash.classList.add("hide-splash");
+        }, 3000);
+
+        // 2. دالة تنقل موحّدة تمنع تداخل الصفحات وتعليق القسط تماماً
+        function goView(name) {
+            if (name === "installments") {
+                if (typeof switchView === "function") {
+                    switchView("search");
+                }
+                document.querySelectorAll(".app-view").forEach(v => {
+                    v.style.display = "none";
+                    v.classList.remove("active-view", "active");
+                });
+                const instView = document.getElementById("view-installments");
+                if (instView) {
+                    instView.style.display = "block";
+                    instView.classList.add("active-view", "active");
+                }
+                document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active-nav"));
+                const navBtn = document.getElementById("nav-btn-installments");
+                if (navBtn) navBtn.classList.add("active-nav");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
+
+            document.querySelectorAll(".app-view").forEach(v => {
+                v.style.display = "";
+                v.classList.remove("active-view", "active");
+            });
+            document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active-nav"));
+            const navBtn = document.getElementById("nav-btn-" + name);
+            if (navBtn) navBtn.classList.add("active-nav");
+
+            if (typeof switchView === "function") {
+                switchView(name);
+            }
+        }
+
+        // 3. نظام الاستعلام عن القسط للعميل
+        async function checkMyInstallment() {
+            const phone = document.getElementById("client-inst-phone").value.replace(/\D/g, "");
+            const pin = document.getElementById("client-inst-pin").value.trim();
+            const errEl = document.getElementById("client-inst-error");
+            const resEl = document.getElementById("client-inst-result");
+            const btn = document.getElementById("client-inst-btn");
+
+            errEl.innerText = "";
+            resEl.style.display = "none";
+
+            if (!phone || !pin) {
+                errEl.innerText = "من فضلك اكتب رقم الموبايل والكود السري!";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "جاري البحث...";
+
+            try {
+                const doc = await firebase.firestore().collection("installments").doc(phone).get();
+                if (!doc.exists) {
+                    errEl.innerText = "❌ رقم الموبايل غير مسجل في نظام القسط.";
+                    return;
+                }
+                const c = doc.data();
+                if (String(c.pin) !== String(pin)) {
+                    errEl.innerText = "❌ الكود السري (PIN) غير صحيح!";
+                    return;
+                }
+
+                const total = Number(c.totalAmount) || 0;
+                const paid = Number(c.paidAmount) || 0;
+                const remaining = total - paid > 0 ? total - paid : 0;
+                const today = new Date().toISOString().split("T")[0];
+
+                let statusClass = "inst-status-ok", statusText = "🟢 حساب منتظم";
+                if (remaining <= 0) {
+                    statusClass = "inst-status-done"; statusText = "✅ تم السداد بالكامل";
+                } else if (c.nextDueDate && c.nextDueDate < today) {
+                    statusClass = "inst-status-late"; statusText = "🔴 قسط متأخر عن المعاد";
+                }
+
+                resEl.innerHTML = `
+                    <div class="inst-result-card">
+                        <span class="inst-status-pill ${statusClass}">${statusText}</span>
+                        <h3 style="margin:4px 0 2px; color:#f5d36c;">أهلاً أ/ ${c.name}</h3>
+                        <small style="color:#9ca3af;">رقم الهاتف: ${c.phone}</small>
+
+                        <div class="inst-grid">
+                            <div class="inst-stat-box"><small>إجمالي الحساب</small><strong>${total} ج.م</strong></div>
+                            <div class="inst-stat-box"><small>المدفوع</small><strong style="color:#25d366;">${paid} ج.م</strong></div>
+                            <div class="inst-stat-box"><small>المتبقي</small><strong style="color:#ff5c6c;">${remaining} ج.م</strong></div>
+                        </div>
+
+                        ${remaining > 0 ? `
+                        <div class="inst-next-box">
+                            <small style="color:#d4af37; display:block;">القسط القادم المطلوب</small>
+                            <strong style="font-size:20px; color:#fff;">${c.nextAmount || 0} ج.م</strong>
+                            <div style="font-size:13px; color:#f5d36c; margin-top:4px;">📅 المعاد: ${c.nextDueDate || "غير محدد"}</div>
+                        </div>` : `
+                        <div class="inst-next-box" style="border-color:#25d366; background:rgba(37,211,102,0.1);">
+                            <strong style="color:#25d366;">شكراً لالتزامك! حسابك خالص بالكامل 🎉</strong>
+                        </div>`}
+                        <button type="button" class="main-btn" style="margin-top:14px;" onclick="resetInstallmentLookup()">تسجيل خروج / بحث برقم آخر</button>
+                    </div>
+                `;
+                document.getElementById("inst-login-form").style.display = "none";
+                resEl.style.display = "block";
+            } catch (e) {
+                errEl.innerText = "حدث خطأ أثناء الاتصال، تأكد من الإنترنت وجرب تاني.";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "عرض حسابي 🔍";
+            }
+        }
+
+        function resetInstallmentLookup() {
+            document.getElementById("client-inst-phone").value = "";
+            document.getElementById("client-inst-pin").value = "";
+            document.getElementById("client-inst-result").style.display = "none";
+            document.getElementById("inst-login-form").style.display = "block";
+        }
+    </script>
 </body>
 </html>
