@@ -74,7 +74,7 @@
     <!-- الهيدر -->
     <header>
         <div class="logo-box" onclick="switchView('home')" style="cursor: pointer;">
-            <img src="logo.png" alt="Johanda Store Logo" id="store-logo" onclick="event.stopPropagation(); secretLogoTap();" style="cursor: pointer;">
+            <img src="logo.png" alt="Johanda Store Logo" id="store-logo">
             <div>
                 <h1>جوهندا ستور</h1>
                 <span>JOHANDA COTTON HOME WEAR</span>
@@ -97,6 +97,16 @@
             <a href="#shop-section" class="hero-cta">تسوق التشكيلة الآن ⬇️</a>
         </div>
     </section>
+
+    <!-- شريط الثقة الفاخر -->
+    <div class="container trust-strip-wrap">
+        <div class="trust-strip">
+            <div class="trust-item"><span>🌿</span><strong>قطن مصري 100%</strong><small>خامات فاخرة منذ 1985</small></div>
+            <div class="trust-item"><span>🚚</span><strong>توصيل خلال 24 ساعة</strong><small>داخل الإسماعيلية</small></div>
+            <div class="trust-item"><span>🔄</span><strong>استبدال سهل</strong><small>خلال 3 أيام</small></div>
+            <div class="trust-item"><span>💳</span><strong>دفع آمن ومرن</strong><small>كاش / فودافون / إنستاباي</small></div>
+        </div>
+    </div>
 
     <!-- عداد تنازلي للخصومات -->
     <div class="container">
@@ -182,9 +192,7 @@
         </div>
     </section>
 
-    <!-- ==============================
-         صفحة تفاصيل المنتج المستقلة
-         ============================== -->
+    <!-- صفحة تفاصيل المنتج المستقلة -->
     <section id="view-product" class="app-view">
         <div class="view-header-bar">
             <button class="view-back-btn" onclick="goBackFromProduct()">➔</button>
@@ -207,7 +215,6 @@
                     <p id="detail-desc" class="detail-desc"></p>
                     <div id="detail-price-box" class="price-box"></div>
 
-                    <!-- اختيار اللون (دوائر ألوان حقيقية) -->
                     <div id="detail-colors-section" style="display:none;">
                         <label class="select-label" style="margin-top:12px;">
                             اختر اللون: <span id="selected-color-label" class="selected-color-label"></span>
@@ -247,9 +254,7 @@
         </div>
     </section>
 
-    <!-- ==============================
-         صفحة البحث المستقلة
-         ============================== -->
+    <!-- صفحة البحث المستقلة -->
     <section id="view-search" class="app-view">
         <div class="view-header-bar">
             <button class="view-back-btn" onclick="switchView('home')">➔</button>
@@ -272,9 +277,7 @@
         </div>
     </section>
 
-    <!-- ==============================
-         صفحة المفضلة المستقلة
-         ============================== -->
+    <!-- صفحة المفضلة المستقلة -->
     <section id="view-wishlist" class="app-view">
         <div class="view-header-bar">
             <button class="view-back-btn" onclick="switchView('home')">➔</button>
@@ -285,9 +288,7 @@
         </div>
     </section>
 
-    <!-- ==============================
-         صفحة عربة التسوق المستقلة
-         ============================== -->
+    <!-- صفحة عربة التسوق المستقلة -->
     <section id="view-cart" class="app-view">
         <div class="view-header-bar">
             <button class="view-back-btn" onclick="switchView('home')">➔</button>
@@ -387,179 +388,12 @@
         </div>
     </section>
 
-    <!-- ==============================
-         صفحة لوحة تحكم الأونر المستقلة
-         ============================== -->
-    <section id="view-admin" class="app-view">
-        <div class="view-header-bar">
-            <button class="view-back-btn" onclick="switchView('home')">➔</button>
-            <h2>🔐 لوحة تحكم الأونر</h2>
-        </div>
-        <div class="admin-page-container">
-            <div class="admin-card-box">
-                <div id="admin-login">
-                    <h4 style="margin-bottom:8px;">تسجيل دخول الأونر</h4>
-                    <input type="password" id="admin-pass" placeholder="أدخل الرقم السري للأونر">
-                    <button class="main-btn" onclick="checkAdminPass()">دخول</button>
-                </div>
-
-                <div id="admin-panel" style="display: none;">
-                    <div class="stats-grid stats-4">
-                        <div class="stat-card">
-                            <span id="stat-total-products">0</span>
-                            <small>المنتجات</small>
-                        </div>
-                        <div class="stat-card">
-                            <span id="stat-total-orders">0</span>
-                            <small>الطلبات</small>
-                        </div>
-                        <div class="stat-card">
-                            <span id="stat-active-offers">0</span>
-                            <small>العروض</small>
-                        </div>
-                        <div class="stat-card">
-                            <span id="stat-coupons">0</span>
-                            <small>الأكواد</small>
-                        </div>
-                    </div>
-
-                    <div class="stats-grid stats-2">
-                        <div class="stat-card revenue-done">
-                            <span id="stat-revenue-done">0 ج.م</span>
-                            <small>💰 مبيعات مكتملة (تم التوصيل)</small>
-                        </div>
-                        <div class="stat-card revenue-pending">
-                            <span id="stat-revenue-pending">0 ج.م</span>
-                            <small>⏳ مبيعات قيد التنفيذ</small>
-                        </div>
-                    </div>
-
-                    <div class="admin-quick-bar">
-                        <button type="button" class="mini-btn edit-btn" onclick="copyStoreLink()">🔗 نسخ رابط المتجر</button>
-                        <button type="button" class="mini-btn del-btn" onclick="logoutAdmin()">🔒 تسجيل خروج</button>
-                    </div>
-
-                    <div class="admin-tabs">
-                        <button class="tab-btn active" onclick="switchAdminTab('products-tab', this)">👕 المنتجات</button>
-                        <button class="tab-btn" onclick="switchAdminTab('orders-tab', this)">📦 الطلبات</button>
-                        <button class="tab-btn" onclick="switchAdminTab('coupons-tab', this)">🎟️ الأكواد</button>
-                        <button class="tab-btn" onclick="switchAdminTab('payment-tab', this)">⚙️ الإعدادات</button>
-                    </div>
-
-                    <!-- تبويب المنتجات -->
-                    <div id="products-tab" class="tab-content">
-                        <h4 id="form-title">➕ إضافة منتج جديد</h4>
-                        <input type="text" id="prod-name" placeholder="اسم المنتج (مثلاً: بيجامة قطن حريمي)">
-                        <select id="prod-category">
-                            <option value="بيجامات حريمي">القسم: بيجامات حريمي</option>
-                            <option value="بيجامات بناتي">القسم: بيجامات بناتي</option>
-                            <option value="بيجامات رجالي">القسم: بيجامات رجالي</option>
-                            <option value="ترنجات رجالي">القسم: ترنجات رجالي</option>
-                            <option value="بيجامات أولادي">القسم: بيجامات أولادي</option>
-                            <option value="جلابيات">القسم: جلابيات</option>
-                            <option value="المفروشات">القسم: المفروشات</option>
-                        </select>
-                        <textarea id="prod-desc" placeholder="وصف المنتج (مثلاً: قطن ناعم مريح للصيف متوفر بألوان مميزة)" rows="2"></textarea>
-                        <div class="row-inputs">
-                            <input type="number" id="prod-price" placeholder="السعر الأساسي (ج.م)">
-                            <input type="number" id="prod-discount" placeholder="بعد الخصم (اختياري)">
-                        </div>
-                        <input type="text" id="prod-sizes" placeholder="المقاسات (مثلاً: M, L, XL, XXL)">
-                        <input type="text" id="prod-colors" placeholder="الألوان (مثلاً: كشمير, نبيتي, زيتي, أسود)">
-                        <label class="file-label">📸 صور المنتج (يمكنك اختيار حتى 4 صور معاً):
-                            <input type="file" id="prod-img" accept="image/*" multiple>
-                        </label>
-                        
-                        <button class="main-btn" id="save-prod-btn" onclick="saveProductForm()">حفظ ونشر المنتج</button>
-                        <button class="cancel-edit-btn" id="cancel-edit-btn" style="display:none;" onclick="resetProductForm()">إلغاء التعديل</button>
-
-                        <hr style="margin:15px 0; border-color:var(--border-color);">
-                        <h4>📦 المنتجات الحالية</h4>
-                        <div class="row-inputs" style="align-items:center;">
-                            <input type="text" id="admin-prod-search" placeholder="🔍 بحث سريع في منتجاتك..." onkeyup="renderAdminProducts()" style="flex:1;">
-                            <select id="admin-prod-sort" onchange="renderAdminProducts()" style="width:auto; min-width:120px;">
-                                <option value="newest">الأحدث</option>
-                                <option value="low-price">الأقل سعراً</option>
-                                <option value="high-price">الأعلى سعراً</option>
-                                <option value="out-of-stock">النافذة أولاً</option>
-                            </select>
-                        </div>
-                        <div id="admin-products-list"></div>
-                    </div>
-
-                    <!-- تبويب الطلبات -->
-                    <div id="orders-tab" class="tab-content" style="display:none;">
-                        <div class="orders-tab-header">
-                            <h4>📦 سجل طلبات العملاء</h4>
-                            <button type="button" class="mini-btn export-btn" onclick="exportOrdersToCSV()">📊 تصدير إكسل (CSV)</button>
-                        </div>
-                        <input type="text" id="admin-order-search" placeholder="🔍 ابحث باسم العميل أو الموبايل أو رقم الطلب (#JH-...)" onkeyup="renderAdminOrders()">
-                        <div class="order-filter-bar" id="order-filter-bar">
-                            <button type="button" class="filter-chip active" onclick="setOrderFilter('الكل', this)">الكل</button>
-                            <button type="button" class="filter-chip" onclick="setOrderFilter('جديد', this)">🟡 جديد</button>
-                            <button type="button" class="filter-chip" onclick="setOrderFilter('جاري التوصيل', this)">🚚 جاري التوصيل</button>
-                            <button type="button" class="filter-chip" onclick="setOrderFilter('تم التوصيل', this)">✅ تم التوصيل</button>
-                        </div>
-                        <div id="admin-orders-list"></div>
-                    </div>
-
-                    <!-- تبويب الأكواد -->
-                    <div id="coupons-tab" class="tab-content" style="display:none;">
-                        <h4>🎟️ إنشاء كود خصم جديد</h4>
-                        <input type="text" id="coupon-code" placeholder="اسم الكود (مثلاً: JOHANDA10)">
-                        <div class="row-inputs">
-                            <select id="coupon-type">
-                                <option value="percent">نسبة مئوية (%)</option>
-                                <option value="fixed">مبلغ ثابت (ج.م)</option>
-                            </select>
-                            <input type="number" id="coupon-value" placeholder="قيمة الخصم (مثلاً: 10 أو 50)">
-                        </div>
-                        <button class="main-btn" onclick="addCoupon()">إضافة الكود</button>
-
-                        <hr style="margin:15px 0; border-color:var(--border-color);">
-                        <h4>الأكواد الفعالة حالياً</h4>
-                        <div id="admin-coupons-list"></div>
-                    </div>
-
-                    <!-- تبويب الإعدادات -->
-                    <div id="payment-tab" class="tab-content" style="display:none;">
-                        <h4>💳 أرقام استلام التحويلات</h4>
-                        <label class="select-label">🔴 رقم فودافون كاش:</label>
-                        <input type="tel" id="admin-vf-num" placeholder="01009426945">
-                        
-                        <label class="select-label" style="margin-top:8px;">🟣 رقم إنستاباي (InstaPay):</label>
-                        <input type="text" id="admin-ip-num" placeholder="01223638381">
-
-                        <hr style="margin:15px 0; border-color:var(--border-color);">
-                        <h4>🚚 إعدادات الشحن (داخل الإسماعيلية)</h4>
-                        <div class="row-inputs">
-                            <div style="flex:1;">
-                                <label class="select-label">سعر الشحن (ج.م):</label>
-                                <input type="number" id="admin-ship-cost" placeholder="40">
-                            </div>
-                            <div style="flex:1;">
-                                <label class="select-label">شحن مجاني فوق (ج.م):</label>
-                                <input type="number" id="admin-free-ship" placeholder="1500">
-                            </div>
-                        </div>
-
-                        <hr style="margin:15px 0; border-color:var(--border-color);">
-                        <h4>📢 نص الشريط العلوي المتحرك</h4>
-                        <textarea id="admin-marquee-text" rows="2" placeholder="اكتب جملة العروض أو الإعلان العلوي..."></textarea>
-
-                        <button class="main-btn" onclick="saveStoreSettings()">حفظ جميع الإعدادات ✅</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- زر واتساب عائم -->
     <button class="floating-wa" onclick="openQuickWhatsApp()" title="تواصل معنا واتساب">
         💬 استفسر واتساب
     </button>
 
-    <!-- الفوتر -->
+    <!-- الفوتر (مربوط بالـ 3 ضغطات السرية) -->
     <footer>
         <div class="footer-content">
             <img src="logo.png" alt="Johanda Logo" class="footer-logo">
@@ -570,7 +404,7 @@
                 <span>🚚 توصيل داخل الإسماعيلية</span>
                 <span>💳 فودافون كاش / إنستاباي</span>
             </div>
-            <p class="copyright">© 2026 جميع الحقوق محفوظة لـ جوهندا ستور</p>
+            <p class="copyright" onclick="secretAdminTap()" style="cursor: pointer; user-select: none;">© 2026 جميع الحقوق محفوظة لـ جوهندا ستور</p>
         </div>
     </footer>
 
