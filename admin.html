@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الأونر | جوهندا ستور</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="toast-box" class="toast-box">
+        <span id="toast-msg">✅ تم بنجاح!</span>
+    </div>
+
+    <div class="view-header-bar">
+        <a href="index.html" class="view-back-btn" style="text-decoration:none;">➔</a>
+        <h2>🔐 لوحة تحكم الأونر — جوهندا ستور</h2>
+    </div>
+
+    <div class="admin-page-container">
+        <div class="admin-card-box">
+            <div id="admin-login">
+                <h4 style="margin-bottom:8px;">تسجيل دخول الأونر (آمن 100%)</h4>
+                <input type="email" id="admin-email" placeholder="البريد الإلكتروني للأونر">
+                <input type="password" id="admin-pass" placeholder="كلمة المرور">
+                <button class="main-btn" id="login-btn" onclick="loginAdmin()">دخول</button>
+                <p id="login-error" style="color:#d93838; font-size:12px; margin-top:8px; text-align:center;"></p>
+            </div>
+
+            <div id="admin-panel" style="display: none;">
+                <div class="stats-grid stats-4">
+                    <div class="stat-card"><span id="stat-total-products">0</span><small>المنتجات</small></div>
+                    <div class="stat-card"><span id="stat-total-orders">0</span><small>الطلبات</small></div>
+                    <div class="stat-card"><span id="stat-active-offers">0</span><small>العروض</small></div>
+                    <div class="stat-card"><span id="stat-coupons">0</span><small>الأكواد</small></div>
+                </div>
+
+                <div class="stats-grid stats-2">
+                    <div class="stat-card revenue-done"><span id="stat-revenue-done">0 ج.م</span><small>💰 مبيعات مكتملة</small></div>
+                    <div class="stat-card revenue-pending"><span id="stat-revenue-pending">0 ج.م</span><small>⏳ مبيعات قيد التنفيذ</small></div>
+                </div>
+
+                <div class="admin-quick-bar">
+                    <button type="button" class="mini-btn edit-btn" onclick="copyStoreLink()">🔗 نسخ رابط المتجر</button>
+                    <button type="button" class="mini-btn del-btn" onclick="logoutAdmin()">🔒 تسجيل خروج</button>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="switchAdminTab('products-tab', this)">👕 المنتجات</button>
+                    <button class="tab-btn" onclick="switchAdminTab('orders-tab', this)">📦 الطلبات</button>
+                    <button class="tab-btn" onclick="switchAdminTab('coupons-tab', this)">🎟️ الأكواد</button>
+                    <button class="tab-btn" onclick="switchAdminTab('payment-tab', this)">⚙️ الإعدادات</button>
+                </div>
+
+                <div id="products-tab" class="tab-content">
+                    <h4 id="form-title">➕ إضافة منتج جديد</h4>
+                    <input type="text" id="prod-name" placeholder="اسم المنتج (مثلاً: بيجامة قطن حريمي)">
+                    <select id="prod-category">
+                        <option value="بيجامات حريمي">القسم: بيجامات حريمي</option>
+                        <option value="بيجامات بناتي">القسم: بيجامات بناتي</option>
+                        <option value="بيجامات رجالي">القسم: بيجامات رجالي</option>
+                        <option value="ترنجات رجالي">القسم: ترنجات رجالي</option>
+                        <option value="بيجامات أولادي">القسم: بيجامات أولادي</option>
+                        <option value="جلابيات">القسم: جلابيات</option>
+                        <option value="المفروشات">القسم: المفروشات</option>
+                    </select>
+                    <textarea id="prod-desc" placeholder="وصف المنتج" rows="2"></textarea>
+                    <div class="row-inputs">
+                        <input type="number" id="prod-price" placeholder="السعر الأساسي (ج.م)">
+                        <input type="number" id="prod-discount" placeholder="بعد الخصم (اختياري)">
+                    </div>
+                    <input type="text" id="prod-sizes" placeholder="المقاسات (مثلاً: M, L, XL, XXL)">
+                    <input type="text" id="prod-colors" placeholder="الألوان (مثلاً: كشمير, نبيتي, زيتي, أسود)">
+                    <label class="file-label">📸 صور المنتج (حتى 4 صور):
+                        <input type="file" id="prod-img" accept="image/*" multiple>
+                    </label>
+                    <button class="main-btn" id="save-prod-btn" onclick="saveProductForm()">حفظ ونشر المنتج</button>
+                    <button class="cancel-edit-btn" id="cancel-edit-btn" style="display:none;" onclick="resetProductForm()">إلغاء التعديل</button>
+
+                    <hr style="margin:15px 0; border-color:var(--border-color);">
+                    <h4>📦 المنتجات الحالية</h4>
+                    <div class="row-inputs" style="align-items:center;">
+                        <input type="text" id="admin-prod-search" placeholder="🔍 بحث سريع..." onkeyup="renderAdminProducts()" style="flex:1;">
+                        <select id="admin-prod-sort" onchange="renderAdminProducts()" style="width:auto; min-width:120px;">
+                            <option value="newest">الأحدث</option>
+                            <option value="low-price">الأقل سعراً</option>
+                            <option value="high-price">الأعلى سعراً</option>
+                            <option value="out-of-stock">النافذة أولاً</option>
+                        </select>
+                    </div>
+                    <div id="admin-products-list"></div>
+                </div>
+
+                <div id="orders-tab" class="tab-content" style="display:none;">
+                    <div class="orders-tab-header">
+                        <h4>📦 سجل طلبات العملاء</h4>
+                        <button type="button" class="mini-btn export-btn" onclick="exportOrdersToCSV()">📊 تصدير إكسل</button>
+                    </div>
+                    <input type="text" id="admin-order-search" placeholder="🔍 ابحث باسم العميل أو الموبايل أو رقم الطلب" onkeyup="renderAdminOrders()">
+                    <div class="order-filter-bar" id="order-filter-bar">
+                        <button type="button" class="filter-chip active" onclick="setOrderFilter('الكل', this)">الكل</button>
+                        <button type="button" class="filter-chip" onclick="setOrderFilter('جديد', this)">🟡 جديد</button>
+                        <button type="button" class="filter-chip" onclick="setOrderFilter('جاري التوصيل', this)">🚚 جاري التوصيل</button>
+                        <button type="button" class="filter-chip" onclick="setOrderFilter('تم التوصيل', this)">✅ تم التوصيل</button>
+                    </div>
+                    <div id="admin-orders-list"></div>
+                </div>
+
+                <div id="coupons-tab" class="tab-content" style="display:none;">
+                    <h4>🎟️ إنشاء كود خصم جديد</h4>
+                    <input type="text" id="coupon-code" placeholder="اسم الكود (مثلاً: JOHANDA10)">
+                    <div class="row-inputs">
+                        <select id="coupon-type">
+                            <option value="percent">نسبة مئوية (%)</option>
+                            <option value="fixed">مبلغ ثابت (ج.م)</option>
+                        </select>
+                        <input type="number" id="coupon-value" placeholder="قيمة الخصم">
+                    </div>
+                    <button class="main-btn" onclick="addCoupon()">إضافة الكود</button>
+                    <hr style="margin:15px 0; border-color:var(--border-color);">
+                    <h4>الأكواد الفعالة حالياً</h4>
+                    <div id="admin-coupons-list"></div>
+                </div>
+
+                <div id="payment-tab" class="tab-content" style="display:none;">
+                    <h4>💳 أرقام استلام التحويلات</h4>
+                    <label class="select-label">🔴 رقم فودافون كاش:</label>
+                    <input type="tel" id="admin-vf-num" placeholder="01009426945">
+                    <label class="select-label" style="margin-top:8px;">🟣 رقم إنستاباي (InstaPay):</label>
+                    <input type="text" id="admin-ip-num" placeholder="01223638381">
+                    <hr style="margin:15px 0; border-color:var(--border-color);">
+                    <h4>🚚 إعدادات الشحن</h4>
+                    <div class="row-inputs">
+                        <div style="flex:1;"><label class="select-label">سعر الشحن:</label><input type="number" id="admin-ship-cost" placeholder="40"></div>
+                        <div style="flex:1;"><label class="select-label">شحن مجاني فوق:</label><input type="number" id="admin-free-ship" placeholder="1500"></div>
+                    </div>
+                    <hr style="margin:15px 0; border-color:var(--border-color);">
+                    <h4>📢 نص الشريط العلوي</h4>
+                    <textarea id="admin-marquee-text" rows="2"></textarea>
+                    <button class="main-btn" onclick="saveStoreSettings()">حفظ الإعدادات ✅</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مكتبات Firebase الأساسية + Auth + Firestore -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCinXXQtWTEZu_LMLljYw4l1k9ybKgImSs",
+            authDomain: "johanda-store-ab0e3.firebaseapp.com",
+            projectId: "johanda-store-ab0e3",
+            storageBucket: "johanda-store-ab0e3.firebasestorage.app",
+            messagingSenderId: "257847850177",
+            appId: "1:257847850177:web:0d31d5864fe8f124421040"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        let products = [], coupons = [], orders = [];
+        let editingProductId = null;
+        let currentOrderFilter = "الكل";
+        let storeSettings = {
+            vodafone: "01009426945",
+            instapay: "01223638381",
+            shippingCost: 40,
+            freeShippingThreshold: 1500,
+            marqueeText: "🌿 خامات قطنية 100% فاخرة منذ عام 1985"
+        };
+        let toastTimeout;
+        let listenersStarted = false;
+
+        function showToast(text) {
+            const toast = document.getElementById("toast-box");
+            if (!toast) return;
+            document.getElementById("toast-msg").innerText = text;
+            toast.classList.add("show");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.remove("show"), 3000);
+        }
+
+        function getProductImages(prod) {
+            if (prod.images && prod.images.length > 0) return prod.images;
+            if (prod.image) return [prod.image];
+            return ["logo.png"];
+        }
+
+        function compressImage(file, maxWidth = 700, quality = 0.65) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.src = e.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        let w = img.width, h = img.height;
+                        if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL("image/jpeg", quality));
+                    };
+                    img.onerror = reject;
+                };
+                reader.onerror = reject;
+            });
+        }
+
+        function readMultipleFiles(fileList) {
+            return Promise.all(Array.from(fileList).slice(0, 4).map(f => compressImage(f, 700, 0.65)));
+        }
+
+        function startAdminListeners() {
+            if (listenersStarted) return;
+            listenersStarted = true;
+
+            db.collection("products").orderBy("createdAt", "desc").onSnapshot(snap => {
+                products = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                refreshAdminDashboard();
+            });
+            db.collection("coupons").onSnapshot(snap => {
+                coupons = snap.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
+                refreshAdminDashboard();
+            });
+            db.collection("orders").orderBy("createdAt", "desc").onSnapshot(snap => {
+                orders = snap.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
+                updateOrderStatsUI();
+                renderAdminOrders();
+            });
+            db.collection("settings").doc("payment").onSnapshot(doc => {
+                if (doc.exists) {
+                    const d = doc.data();
+                    storeSettings = {
+                        vodafone: d.vodafone || "01009426945",
+                        instapay: d.instapay || "01223638381",
+                        shippingCost: typeof d.shippingCost === "number" ? d.shippingCost : 40,
+                        freeShippingThreshold: typeof d.freeShippingThreshold === "number" ? d.freeShippingThreshold : 1500,
+                        marqueeText: d.marqueeText || storeSettings.marqueeText
+                    };
+                }
+            });
+        }
+
+        // متابعة حالة تسجيل الدخول تلقائياً
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                document.getElementById("admin-login").style.display = "none";
+                document.getElementById("admin-panel").style.display = "block";
+                startAdminListeners();
+            } else {
+                document.getElementById("admin-panel").style.display = "none";
+                document.getElementById("admin-login").style.display = "block";
+            }
+        });
+
+        async function loginAdmin() {
+            const email = document.getElementById("admin-email").value.trim();
+            const pass = document.getElementById("admin-pass").value.trim();
+            const errBox = document.getElementById("login-error");
+            const btn = document.getElementById("login-btn");
+
+            errBox.innerText = "";
+            if (!email || !pass) {
+                errBox.innerText = "من فضلك اكتب الإيميل وكلمة المرور!";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "جاري التحقق...";
+            try {
+                await auth.signInWithEmailAndPassword(email, pass);
+                document.getElementById("admin-pass").value = "";
+                showToast("✅ تم تسجيل الدخول بأمان!");
+            } catch (err) {
+                errBox.innerText = "❌ الإيميل أو كلمة المرور غير صحيحة!";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "دخول";
+            }
+        }
+
+        async function logoutAdmin() {
+            resetProductForm();
+            await auth.signOut();
+            showToast("🔒 تم تسجيل الخروج");
+        }
+
+        function switchAdminTab(tabId, btnElement) {
+            document.querySelectorAll(".tab-content").forEach(tab => tab.style.display = "none");
+            document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(tabId).style.display = "block";
+            btnElement.classList.add("active");
+        }
+
+        function copyStoreLink() {
+            const url = window.location.origin + window.location.pathname.replace("admin.html", "index.html");
+            navigator.clipboard.writeText(url);
+            showToast("🔗 تم نسخ رابط المتجر!");
+        }
+
+        function updateOrderStatsUI() {
+            let doneTotal = 0, pendingTotal = 0;
+            orders.forEach(ord => {
+                const amount = Number(ord.total) || 0;
+                if (ord.status === "تم التوصيل") doneTotal += amount;
+                else pendingTotal += amount;
+            });
+            document.getElementById("stat-total-orders").innerText = orders.length;
+            document.getElementById("stat-revenue-done").innerText = `${doneTotal} ج.م`;
+            document.getElementById("stat-revenue-pending").innerText = `${pendingTotal} ج.م`;
+        }
+
+        function refreshAdminDashboard() {
+            document.getElementById("stat-total-products").innerText = products.length;
+            document.getElementById("stat-active-offers").innerText = products.filter(p => p.discountPrice && p.discountPrice < p.price).length;
+            document.getElementById("stat-coupons").innerText = coupons.length;
+            updateOrderStatsUI();
+            document.getElementById("admin-vf-num").value = storeSettings.vodafone;
+            document.getElementById("admin-ip-num").value = storeSettings.instapay;
+            document.getElementById("admin-ship-cost").value = storeSettings.shippingCost;
+            document.getElementById("admin-free-ship").value = storeSettings.freeShippingThreshold;
+            document.getElementById("admin-marquee-text").value = storeSettings.marqueeText;
+            renderAdminProducts();
+            renderAdminOrders();
+            renderAdminCoupons();
+        }
+
+        async function saveProductForm() {
+            const name = document.getElementById("prod-name").value.trim();
+            const category = document.getElementById("prod-category").value;
+            const desc = document.getElementById("prod-desc").value.trim();
+            const price = Number(document.getElementById("prod-price").value);
+            const discountPrice = Number(document.getElementById("prod-discount").value) || null;
+            const sizesStr = document.getElementById("prod-sizes").value.trim();
+            const colorsStr = document.getElementById("prod-colors").value.trim();
+            const imgInput = document.getElementById("prod-img");
+            const saveBtn = document.getElementById("save-prod-btn");
+            if (!name || !price || !sizesStr) return alert("املأ اسم المنتج والسعر والمقاسات!");
+
+            const sizesArray = sizesStr.split(",").map(s => s.trim()).filter(Boolean);
+            const colorsArray = colorsStr ? colorsStr.split(",").map(c => c.trim()).filter(Boolean) : [];
+            saveBtn.disabled = true; saveBtn.innerText = "جاري الحفظ...";
+
+            try {
+                let uploadedImages = null;
+                if (imgInput.files && imgInput.files.length > 0) uploadedImages = await readMultipleFiles(imgInput.files);
+                if (editingProductId) {
+                    const oldProd = products.find(p => p.id === editingProductId);
+                    await db.collection("products").doc(editingProductId).update({
+                        name, category, desc, price, discountPrice, sizes: sizesArray, colors: colorsArray,
+                        images: uploadedImages || (oldProd ? getProductImages(oldProd) : ["logo.png"])
+                    });
+                    showToast("✅ تم حفظ التعديلات!");
+                } else {
+                    await db.collection("products").add({
+                        name, category, desc, price, discountPrice, sizes: sizesArray, colors: colorsArray,
+                        images: uploadedImages || ["logo.png"], inStock: true,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    showToast("🎉 تم نشر المنتج الجديد!");
+                }
+                resetProductForm();
+            } catch (err) { alert("خطأ: " + err.message); }
+            finally { saveBtn.disabled = false; }
+        }
+
+        function editProduct(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+            editingProductId = id;
+            document.getElementById("form-title").innerText = "✏️ تعديل: " + prod.name;
+            document.getElementById("prod-name").value = prod.name;
+            document.getElementById("prod-category").value = prod.category;
+            document.getElementById("prod-desc").value = prod.desc || "";
+            document.getElementById("prod-price").value = prod.price;
+            document.getElementById("prod-discount").value = prod.discountPrice || "";
+            document.getElementById("prod-sizes").value = (prod.sizes || []).join(", ");
+            document.getElementById("prod-colors").value = (prod.colors || []).join(", ");
+            document.getElementById("save-prod-btn").innerText = "حفظ التعديلات ✅";
+            document.getElementById("cancel-edit-btn").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function resetProductForm() {
+            editingProductId = null;
+            document.getElementById("form-title").innerText = "➕ إضافة منتج جديد";
+            ["prod-name","prod-desc","prod-price","prod-discount","prod-sizes","prod-colors","prod-img"].forEach(id => document.getElementById(id).value = "");
+            document.getElementById("save-prod-btn").innerText = "حفظ ونشر المنتج";
+            document.getElementById("cancel-edit-btn").style.display = "none";
+        }
+
+        async function toggleStock(id) {
+            const prod = products.find(p => p.id === id);
+            if (prod) await db.collection("products").doc(id).update({ inStock: prod.inStock === false });
+        }
+        async function deleteProduct(id) {
+            if (confirm("حذف المنتج نهائياً؟")) await db.collection("products").doc(id).delete();
+        }
+
+        function renderAdminProducts() {
+            const adminList = document.getElementById("admin-products-list");
+            const q = (document.getElementById("admin-prod-search")?.value || "").toLowerCase().trim();
+            const sortBy = document.getElementById("admin-prod-sort")?.value || "newest";
+            let listToShow = products.filter(p => p.name.toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q));
+            if (sortBy === "low-price") listToShow.sort((a, b) => (a.discountPrice || a.price) - (b.discountPrice || b.price));
+            else if (sortBy === "high-price") listToShow.sort((a, b) => (b.discountPrice || b.price) - (a.discountPrice || a.price));
+            else if (sortBy === "out-of-stock") listToShow.sort((a, b) => (a.inStock === false ? 0 : 1) - (b.inStock === false ? 0 : 1));
+            adminList.innerHTML = listToShow.length ? listToShow.map(prod => {
+                const imgs = getProductImages(prod);
+                const avail = prod.inStock !== false;
+                return `<div class="admin-item">
+                    <div class="admin-item-info"><img src="${imgs[0]}"><div><strong>${prod.name}</strong><br><small>${prod.discountPrice || prod.price} ج.م | ${avail ? '🟢 متوفر' : '🔴 نفد'}</small></div></div>
+                    <div class="admin-actions-btns">
+                        <button class="mini-btn edit-btn" onclick="editProduct('${prod.id}')">تعديل</button>
+                        <button class="mini-btn stock-btn" onclick="toggleStock('${prod.id}')">${avail ? 'نفد' : 'توفر'}</button>
+                        <button class="mini-btn del-btn" onclick="deleteProduct('${prod.id}')">حذف</button>
+                    </div>
+                </div>`;
+            }).join("") : "<p style='color:#777; font-size:12px;'>لا توجد منتجات مطابقة.</p>";
+        }
+
+        function setOrderFilter(status, btnEl) {
+            currentOrderFilter = status;
+            document.querySelectorAll("#order-filter-bar .filter-chip").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            renderAdminOrders();
+        }
+
+        function messageCustomerWhatsApp(phone, name, orderId, status) {
+            let clean = String(phone || "").replace(/\D/g, "");
+            if (clean.startsWith("0")) clean = "2" + clean;
+            const msg = `أهلاً أ/ ${name} 🌿\nمعاك متجر *جوهندا ستور* بخصوص طلبك رقم *${orderId}*.\nحالة الطلب: *${status}*.`;
+            window.open(`https://wa.me/${clean}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        function renderAdminOrders() {
+            const list = document.getElementById("admin-orders-list");
+            const q = (document.getElementById("admin-order-search")?.value || "").toLowerCase().trim();
+            const filtered = orders.filter(ord => {
+                const st = ord.status || "جديد";
+                return (currentOrderFilter === "الكل" || st === currentOrderFilter) &&
+                    (!q || (ord.orderId || "").toLowerCase().includes(q) || (ord.customerName || "").toLowerCase().includes(q) || String(ord.phone || "").includes(q));
+            });
+            list.innerHTML = filtered.length ? filtered.map(ord => {
+                const st = ord.status || "جديد";
+                const itemsText = (ord.items || []).map(it => `• ${it.name} (${it.size}${it.color ? ' - ' + it.color : ''}) × ${it.qty}`).join("<br>");
+                return `<div class="order-card-admin">
+                    <div class="order-card-top">
+                        <strong>${ord.orderId || '#JH'}</strong>
+                        <div style="display:flex; gap:6px; align-items:center;">
+                            <select class="order-status-select" onchange="updateOrderStatus('${ord.docId}', this.value)">
+                                <option value="جديد" ${st === 'جديد' ? 'selected' : ''}>🟡 جديد</option>
+                                <option value="جاري التوصيل" ${st === 'جاري التوصيل' ? 'selected' : ''}>🚚 جاري التوصيل</option>
+                                <option value="تم التوصيل" ${st === 'تم التوصيل' ? 'selected' : ''}>✅ تم التوصيل</option>
+                            </select>
+                            <button class="mini-btn del-btn" onclick="deleteOrder('${ord.docId}')">حذف</button>
+                        </div>
+                    </div>
+                    <div><strong>👤 العميل:</strong> ${ord.customerName} (${ord.phone})</div>
+                    <div><strong>📍 العنوان:</strong> ${ord.address}</div>
+                    <div><strong>💳 الدفع:</strong> ${ord.paymentMethod}</div>
+                    <div style="margin:4px 0;">${itemsText}</div>
+                    <div><strong>💰 الإجمالي:</strong> ${ord.total} ج.م</div>
+                    <button type="button" class="order-wa-btn" onclick="messageCustomerWhatsApp('${ord.phone}', '${(ord.customerName||'').replace(/'/g,'')}', '${ord.orderId||'#JH'}', '${st}')">💬 واتساب العميل</button>
+                </div>`;
+            }).join("") : "<p style='color:#777; font-size:12px;'>لا توجد طلبات مطابقة.</p>";
+        }
+
+        async function updateOrderStatus(docId, status) { await db.collection("orders").doc(docId).update({ status }); showToast("✅ تم تحديث الحالة!"); }
+        async function deleteOrder(docId) { if (confirm("حذف الطلب؟")) await db.collection("orders").doc(docId).delete(); }
+
+        function exportOrdersToCSV() {
+            if (!orders.length) return alert("لا توجد طلبات!");
+            const headers = ["رقم الطلب", "العميل", "الموبايل", "العنوان", "الدفع", "الأصناف", "الإجمالي", "الحالة"];
+            const rows = orders.map(o => [
+                o.orderId || "#JH", o.customerName || "", o.phone || "", o.address || "", o.paymentMethod || "",
+                (o.items || []).map(i => `${i.name} (${i.size}) x${i.qty}`).join(" | "), o.total || 0, o.status || "جديد"
+            ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+            const blob = new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob); a.download = `johanda-orders.csv`; a.click();
+        }
+
+        async function addCoupon() {
+            const code = document.getElementById("coupon-code").value.trim().toUpperCase();
+            const type = document.getElementById("coupon-type").value;
+            const value = Number(document.getElementById("coupon-value").value);
+            if (!code || !value) return alert("اكتب الكود والقيمة!");
+            await db.collection("coupons").doc(code).set({ code, type, value });
+            document.getElementById("coupon-code").value = ""; document.getElementById("coupon-value").value = "";
+            showToast("🎟️ تم تفعيل الكود!");
+        }
+        async function deleteCoupon(code) { await db.collection("coupons").doc(code).delete(); }
+        function renderAdminCoupons() {
+            const list = document.getElementById("admin-coupons-list");
+            list.innerHTML = coupons.length ? coupons.map(c => `<div class="admin-item"><div><strong>${c.code}</strong> — <small>${c.type === "percent" ? c.value + "%" : c.value + " ج.م"}</small></div><button class="mini-btn del-btn" onclick="deleteCoupon('${c.code}')">حذف</button></div>`).join("") : "<p style='color:#777; font-size:12px;'>لا توجد أكواد.</p>";
+        }
+
+        async function saveStoreSettings() {
+            const vf = document.getElementById("admin-vf-num").value.trim();
+            const ip = document.getElementById("admin-ip-num").value.trim();
+            if (!vf || !ip) return alert("اكتب رقم فودافون كاش وإنستاباي!");
+            await db.collection("settings").doc("payment").set({
+                vodafone: vf, instapay: ip,
+                shippingCost: Number(document.getElementById("admin-ship-cost").value) || 40,
+                freeShippingThreshold: Number(document.getElementById("admin-free-ship").value) || 1500,
+                marqueeText: document.getElementById("admin-marquee-text").value.trim() || storeSettings.marqueeText
+            });
+            showToast("✅ تم حفظ الإعدادات!");
+        }
+    </script>
+</body>
+</html>
