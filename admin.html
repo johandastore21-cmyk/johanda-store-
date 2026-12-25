@@ -645,6 +645,12 @@
         }
 
         function printOrderInvoice(ord) {
+            const itemsTotal = (ord.items || []).reduce((sum, it) => sum + ((Number(it.price) || 0) * (Number(it.qty) || 1)), 0);
+            const discountVal = Number(ord.discount) || 0;
+            const shippingVal = typeof ord.shippingCost === "number"
+                ? ord.shippingCost
+                : Math.max(0, (Number(ord.total) || 0) - itemsTotal + discountVal);
+
             const itemsRows = (ord.items || []).map(it => `
                 <div class="item-block">
                     <div class="item-name">${escapeHTML(it.name)}</div>
@@ -652,6 +658,7 @@
                     <div class="item-price-row"><span>الكمية: ${Number(it.qty) || 1}</span><strong>${(Number(it.price) || 0) * (Number(it.qty) || 1)} ج.م</strong></div>
                 </div>
             `).join("");
+
             const win = window.open("", "_blank", "width=360,height=700");
             win.document.write(`
                 <html dir="rtl" lang="ar"><head><meta charset="UTF-8"><title>بوليصة شحن - #${escapeHTML(ord.orderId || "")}</title>
@@ -666,7 +673,9 @@
                     .item-block { border-bottom: 1px dashed #000; padding-bottom: 7px; margin-bottom: 7px; }
                     .item-name { font-size: 17px; font-weight: 900; } .item-meta { font-size: 14px; font-weight: 700; }
                     .item-price-row { display: flex; justify-content: space-between; font-size: 16px; margin-top: 2px; }
-                    .total-box { border: 3px solid #000; padding: 10px; text-align: center; margin-top: 12px; border-radius: 6px; }
+                    .summary-rows { margin: 8px 0; padding-top: 4px; font-size: 15px; }
+                    .summary-line { display: flex; justify-content: space-between; margin-bottom: 4px; }
+                    .total-box { border: 3px solid #000; padding: 10px; text-align: center; margin-top: 10px; border-radius: 6px; }
                     .total-box small { display: block; font-size: 15px; font-weight: 800; } .total-box strong { font-size: 26px; font-weight: 900; }
                     .footer { text-align: center; font-size: 13px; margin-top: 12px; border-top: 2px dashed #000; padding-top: 8px; }
                     @media print { body { width: 100%; padding: 0; margin: 0; } }
@@ -678,6 +687,11 @@
                     <div class="info-row">📍 العنوان: ${escapeHTML(ord.address)}</div>
                     <div class="info-row">💳 الدفع: ${escapeHTML(ord.paymentMethod)}</div>
                     <div class="section-title">الأصناف المطلوبة</div>${itemsRows}
+                    <div class="summary-rows">
+                        <div class="summary-line"><span>المجموع الفرعي:</span><strong>${itemsTotal} ج.م</strong></div>
+                        <div class="summary-line"><span>التوصيل:</span><strong>${shippingVal === 0 ? "مجاني" : shippingVal + " ج.م"}</strong></div>
+                        ${discountVal > 0 ? `<div class="summary-line"><span>الخصم:</span><strong>-${discountVal} ج.م</strong></div>` : ""}
+                    </div>
                     <div class="total-box"><small>الإجمالي المطلوب تحصيله</small><strong>${Number(ord.total) || 0} ج.م</strong></div>
                     <div class="footer">شكراً لتسوقك من جوهندا ستور 🌿<br>التاريخ: ${getEgyptDateTime()}</div>
                     <script>window.print();<\/script>
