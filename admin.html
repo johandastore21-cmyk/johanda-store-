@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>لوحة تحكم الأونر | جوهندا ستور</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
     <style>
         :root {
             --bg-black: #0a0a0c; --card-dark: #141418; --input-dark: #1d1d24;
@@ -94,6 +95,148 @@
         .receipt-thumb { max-width: 140px; border-radius: 8px; border: 1px solid var(--gold); margin-top: 6px; cursor: pointer; display: block; }
         #img-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:9999999; align-items:center; justify-content:center; padding:16px; }
         #img-modal img { max-width:95%; max-height:90vh; border-radius:12px; border:2px solid var(--gold); }
+    </style>
+    <style id="pro-animations">
+        /* 1. خلفية حية بتتحرك بنعومة */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -50%;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.14), transparent 35%),
+                radial-gradient(circle at 70% 70%, rgba(217, 38, 56, 0.12), transparent 35%),
+                radial-gradient(circle at 50% 10%, rgba(245, 211, 108, 0.08), transparent 40%);
+            animation: ambientFloat 16s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: -1;
+            will-change: transform;
+        }
+        @keyframes ambientFloat {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-4%, 4%) scale(1.08); }
+        }
+
+        /* 2. حركة حلقة اللوجو في شاشة البداية */
+        .admin-splash-ring {
+            animation: splashPulse 2s ease-in-out infinite, splashFloat 3s ease-in-out infinite;
+        }
+        @keyframes splashPulse {
+            0%, 100% { box-shadow: 0 0 22px rgba(220, 0, 20, 0.75), 0 0 42px rgba(212, 175, 55, 0.35); }
+            50%      { box-shadow: 0 0 38px rgba(255, 30, 56, 0.95), 0 0 65px rgba(245, 211, 108, 0.65); }
+        }
+        @keyframes splashFloat {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-8px); }
+        }
+
+        /* 3. لمعة دهبي ماشية على الهيدر */
+        .view-header-bar {
+            position: sticky;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .view-header-bar::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -120%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(245, 211, 108, 0.16), transparent);
+            animation: headerShimmer 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes headerShimmer {
+            0%   { left: -120%; }
+            55%, 100% { left: 160%; }
+        }
+
+        /* 4. لمعة وحركة للأزرار الرئيسية */
+        .main-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .main-btn::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            animation: btnShine 3.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .main-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
+        }
+        .main-btn:active {
+            transform: scale(0.97);
+        }
+        @keyframes btnShine {
+            0%   { left: -100%; }
+            40%, 100% { left: 150%; }
+        }
+
+        /* 5. حركة كروت الإحصائيات */
+        .stat-card {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            animation: slideUpFade 0.5s ease both;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 10px 24px rgba(212, 175, 55, 0.18);
+        }
+        .stat-card span {
+            display: inline-block;
+            transition: transform 0.25s ease;
+        }
+        .stat-card:hover span {
+            transform: scale(1.1);
+        }
+
+        /* 6. نبض للإشعارات (الطلبات الجديدة والمتأخرين) */
+        #badge-new-orders, #badge-late-inst {
+            animation: badgePulse 1.4s ease-in-out infinite;
+        }
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 38, 56, 0.7); }
+            50%      { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(217, 38, 56, 0); }
+        }
+
+        /* 7. دخول ناعم عند التنقل بين التبويبات */
+        .tab-content {
+            animation: slideUpFade 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .admin-item, .order-card-admin {
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            animation: slideUpFade 0.35s ease both;
+        }
+        .admin-item:hover, .order-card-admin:hover {
+            transform: translateX(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+            border-color: rgba(212, 175, 55, 0.6);
+        }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 8. تفاعل ناعم لكل الأزرار الصغيرة والفلاتر */
+        .mini-btn, .filter-chip, .tab-btn, .order-wa-btn, .order-print-btn {
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+        }
+        .mini-btn:hover, .filter-chip:hover, .order-wa-btn:hover, .order-print-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+        }
+        .mini-btn:active, .filter-chip:active {
+            transform: scale(0.95);
+        }
+
+        /* 9. احترام إعدادات تقليل الحركة على الجهاز */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
     </style>
 </head>
 <body>
@@ -221,7 +364,7 @@
                         <button type="button" class="filter-chip" onclick="setInstFilter('منتظم', this)">🟢 منتظم</button>
                         <button type="button" class="filter-chip" onclick="setInstFilter('مكتمل', this)">✅ خالص</button>
                     </div>
-                    <input type="text" id="admin-inst-search" placeholder="🔍 بحث باسم العميل أو الموبايل..." onkeyup="adminInstLimit=30; renderInstallments()">
+                    <input type="text" id="admin-inst-search" placeholder="🔍 بحث باسم العميل أو الموبايل (أو اضرب بالاسكانر)..." onkeyup="adminInstLimit=30; renderInstallments()">
                     <div id="admin-installments-list"></div>
                 </div>
 
@@ -768,9 +911,10 @@
 
         function printInstallmentReceipt(c) {
             const remaining = Math.max(0, (Number(c.totalAmount) || 0) - (Number(c.paidAmount) || 0));
-            const win = window.open("", "_blank", "width=360,height=700");
+            const win = window.open("", "_blank", "width=360,height=740");
             win.document.write(`
                 <html dir="rtl" lang="ar"><head><meta charset="UTF-8"><title>إيصال قسط - ${escapeHTML(c.name)}</title>
+                <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script>
                 <style>
                     @page { size: 80mm auto; margin: 4mm; } * { box-sizing: border-box; }
                     body { font-family: Arial, Tahoma, sans-serif; width: 72mm; max-width: 100%; margin: 0 auto; padding: 6px; color: #000; background: #fff; font-size: 16px; line-height: 1.6; font-weight: 700; }
@@ -780,7 +924,9 @@
                     .row { display: flex; justify-content: space-between; border-bottom: 1px dashed #000; padding: 5px 0; font-size: 16px; }
                     .rem-box { border: 3px solid #000; padding: 10px; text-align: center; margin-top: 12px; border-radius: 6px; }
                     .rem-box strong { font-size: 26px; font-weight: 900; display: block; }
-                    .footer { text-align: center; font-size: 13px; margin-top: 12px; border-top: 2px dashed #000; padding-top: 8px; }
+                    .barcode-box { text-align: center; margin-top: 12px; padding-top: 8px; border-top: 2px dashed #000; }
+                    .barcode-box svg { max-width: 100%; height: auto; }
+                    .footer { text-align: center; font-size: 13px; margin-top: 10px; border-top: 2px dashed #000; padding-top: 8px; }
                     @media print { body { width: 100%; padding: 0; margin: 0; } }
                 </style></head><body>
                     <div class="header"><h1>جوهندا ستور</h1><div class="sub">JOHANDA COTTON HOME WEAR</div><div class="sub">الإسماعيلية — EST. 1985</div></div>
@@ -792,8 +938,68 @@
                     <div class="row"><span>القسط القادم:</span><strong>${Number(c.nextAmount) || 0} ج.م</strong></div>
                     <div class="row"><span>تاريخ الاستحقاق:</span><strong>${escapeHTML(c.nextDueDate || "غير محدد")}</strong></div>
                     <div class="rem-box"><span>المتبقي على الحساب</span><strong>${remaining} ج.م</strong></div>
+                    <div class="barcode-box">
+                        <svg id="inst-barcode"></svg>
+                        <div style="font-size:12px; margin-top:2px;">امسح الباركود للوصول السريع للحساب</div>
+                    </div>
                     <div class="footer">شكراً لتعاملكم مع جوهندا ستور 🌿<br>تاريخ الطباعة: ${getEgyptDateTime()}</div>
-                    <script>window.print();<\/script>
+                    <script>
+                        try {
+                            JsBarcode("#inst-barcode", "${escapeHTML(c.phone)}", {
+                                format: "CODE128",
+                                width: 2,
+                                height: 48,
+                                displayValue: true,
+                                fontSize: 14,
+                                margin: 4
+                            });
+                        } catch(e) {}
+                        setTimeout(() => window.print(), 250);
+                    <\/script>
+                </body></html>
+            `);
+            win.document.close();
+        }
+
+        function printBarcodeStickerByPhone(phone) {
+            const c = installments.find(item => item.phone === phone);
+            if (!c) return;
+            const win = window.open("", "_blank", "width=260,height=200");
+            win.document.write(`
+                <html dir="rtl" lang="ar"><head><meta charset="UTF-8"><title>باركود - ${escapeHTML(c.name)}</title>
+                <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script>
+                <style>
+                    @page { size: 50mm 25mm; margin: 0; }
+                    * { box-sizing: border-box; margin: 0; padding: 0; }
+                    body {
+                        width: 50mm; height: 25mm;
+                        font-family: Arial, Tahoma, sans-serif;
+                        background: #fff; color: #000;
+                        display: flex; flex-direction: column;
+                        align-items: center; justify-content: center;
+                        text-align: center; overflow: hidden; padding: 1mm;
+                    }
+                    .store { font-size: 7pt; font-weight: 900; letter-spacing: 0.5px; margin-bottom: 1px; }
+                    .cust { font-size: 8pt; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 48mm; margin-bottom: 1px; }
+                    svg { max-width: 46mm; height: 13mm; display: block; margin: 0 auto; }
+                    @media print { body { width: 50mm; height: 25mm; } }
+                </style></head><body>
+                    <div class="store">JOHANDA STORE</div>
+                    <div class="cust">${escapeHTML(c.name)}</div>
+                    <svg id="sticker-barcode"></svg>
+                    <script>
+                        try {
+                            JsBarcode("#sticker-barcode", "${escapeHTML(c.phone)}", {
+                                format: "CODE128",
+                                width: 1.5,
+                                height: 32,
+                                displayValue: true,
+                                fontSize: 10,
+                                margin: 0
+                            });
+                        } catch(e) {}
+                        setTimeout(() => window.print(), 300);
+                    <\/script>
                 </body></html>
             `);
             win.document.close();
@@ -830,7 +1036,7 @@
             list.innerHTML = visible.length ? visible.map(c => {
                 const st = getInstStatus(c), remaining = (Number(c.totalAmount) || 0) - (Number(c.paidAmount) || 0);
                 const badgeColor = st === "متأخر" ? "#ff5c6c" : (st === "مكتمل" ? "#25d366" : "#f5d36c");
-                return `<div class="order-card-admin" style="border-right-color:${badgeColor};"><div class="order-card-top"><strong>👤 ${escapeHTML(c.name)} (${escapeHTML(c.phone)})</strong><span style="color:${badgeColor}; font-weight:800; font-size:12px;">${st === "متأخر" ? "🔴 متأخر" : st === "مكتمل" ? "✅ خالص" : "🟢 منتظم"}</span></div><div>🔑 الكود السري (PIN): <strong style="color:#f5d36c;">${escapeHTML(c.pin)}</strong></div><div>💰 الإجمالي: ${Number(c.totalAmount) || 0} ج.م | المدفوع: ${Number(c.paidAmount) || 0} ج.م | <strong style="color:#ff5c6c;">المتبقي: ${remaining > 0 ? remaining : 0} ج.م</strong></div><div>📅 القسط القادم: <strong>${Number(c.nextAmount) || 0} ج.م</strong> — يوم <strong>${escapeHTML(c.nextDueDate || "غير محدد")}</strong></div><div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;"><button class="mini-btn edit-btn" onclick="addInstallmentPayment('${escapeHTML(c.phone)}', ${Number(c.paidAmount)||0}, ${Number(c.totalAmount)||0})">➕ دفعة</button><button class="mini-btn edit-btn" style="background:rgba(217,38,56,0.2); border-color:#ff5c6c; color:#ff5c6c;" onclick="addInstallmentPurchase('${escapeHTML(c.phone)}', ${Number(c.totalAmount)||0})">🛒 شراء</button><button class="mini-btn stock-btn" onclick="editInstallmentCustomerByPhone('${escapeHTML(c.phone)}')">✏️ تعديل</button><button class="mini-btn stock-btn" onclick="printInstallmentReceiptByPhone('${escapeHTML(c.phone)}')">🧾 إيصال</button><button class="mini-btn export-btn" style="background:#25d366; color:#fff;" onclick="sendInstallmentReminderByPhone('${escapeHTML(c.phone)}')">💬 واتساب</button><button class="mini-btn del-btn" onclick="deleteInstallment('${escapeHTML(c.phone)}')">حذف</button></div></div>`;
+                return `<div class="order-card-admin" style="border-right-color:${badgeColor};"><div class="order-card-top"><strong>👤 ${escapeHTML(c.name)} (${escapeHTML(c.phone)})</strong><span style="color:${badgeColor}; font-weight:800; font-size:12px;">${st === "متأخر" ? "🔴 متأخر" : st === "مكتمل" ? "✅ خالص" : "🟢 منتظم"}</span></div><div>🔑 الكود السري (PIN): <strong style="color:#f5d36c;">${escapeHTML(c.pin)}</strong></div><div>💰 الإجمالي: ${Number(c.totalAmount) || 0} ج.م | المدفوع: ${Number(c.paidAmount) || 0} ج.م | <strong style="color:#ff5c6c;">المتبقي: ${remaining > 0 ? remaining : 0} ج.م</strong></div><div>📅 القسط القادم: <strong>${Number(c.nextAmount) || 0} ج.م</strong> — يوم <strong>${escapeHTML(c.nextDueDate || "غير محدد")}</strong></div><div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;"><button class="mini-btn edit-btn" onclick="addInstallmentPayment('${escapeHTML(c.phone)}', ${Number(c.paidAmount)||0}, ${Number(c.totalAmount)||0})">➕ دفعة</button><button class="mini-btn edit-btn" style="background:rgba(217,38,56,0.2); border-color:#ff5c6c; color:#ff5c6c;" onclick="addInstallmentPurchase('${escapeHTML(c.phone)}', ${Number(c.totalAmount)||0})">🛒 شراء</button><button class="mini-btn stock-btn" onclick="editInstallmentCustomerByPhone('${escapeHTML(c.phone)}')">✏️ تعديل</button><button class="mini-btn stock-btn" onclick="printInstallmentReceiptByPhone('${escapeHTML(c.phone)}')">🧾 إيصال</button><button class="mini-btn edit-btn" onclick="printBarcodeStickerByPhone('${escapeHTML(c.phone)}')">🏷️ باركود</button><button class="mini-btn export-btn" style="background:#25d366; color:#fff;" onclick="sendInstallmentReminderByPhone('${escapeHTML(c.phone)}')">💬 واتساب</button><button class="mini-btn del-btn" onclick="deleteInstallment('${escapeHTML(c.phone)}')">حذف</button></div></div>`;
             }).join("") : "<p style='color:#9ca3af; font-size:12px;'>لا يوجد عملاء قسط مطابقين.</p>";
             if (filtered.length > adminInstLimit) list.innerHTML += `<button class="main-btn" style="margin-top:8px;" onclick="adminInstLimit += 30; renderInstallments();">عرض المزيد (${filtered.length - adminInstLimit} متبقي)</button>`;
         }
@@ -865,6 +1071,27 @@
             if (!vf || !ip) return alert("اكتب رقم فودافون كاش وإنستاباي!");
             await db.collection("settings").doc("payment").set({ vodafone: vf, instapay: ip, shippingCost: Number(document.getElementById("admin-ship-cost").value) || 40, freeShippingThreshold: Number(document.getElementById("admin-free-ship").value) || 1500, marqueeText: document.getElementById("admin-marquee-text").value.trim() || storeSettings.marqueeText });
             showToast("✅ تم حفظ الإعدادات!");
+        }
+
+        /* ======== تفعيل قارئ الباركود (الاسكانر) في خانة بحث القسط ======== */
+        const instSearchEl = document.getElementById("admin-inst-search");
+        if (instSearchEl) {
+            instSearchEl.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    const phone = normalizePhone(this.value);
+                    if (!phone) return;
+                    this.value = phone;
+                    adminInstLimit = 30;
+                    renderInstallments();
+                    const found = installments.find(c => c.phone === phone);
+                    if (found) {
+                        showToast(`✅ تم العثور على العميل: ${found.name}`);
+                    } else {
+                        showToast("❌ مفيش عميل قسط بالرقم ده!");
+                    }
+                }
+            });
         }
     </script>
 </body>
