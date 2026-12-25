@@ -61,10 +61,7 @@
         }
         .cart-btn { font-size: 10.5px !important; padding: 6px 7px !important; white-space: nowrap; }
 
-        /* شريط البحث فوق الملابس زي أمازون */
-        .amazon-search-wrap {
-            margin: 10px 0 12px;
-        }
+        .amazon-search-wrap { margin: 10px 0 12px; }
         .amazon-search-bar {
             display: flex;
             align-items: center;
@@ -174,6 +171,63 @@
         .inst-stat-box small { display: block; font-size: 11px; color: #9ca3af; }
         .inst-stat-box strong { font-size: 14px; color: #f5d36c; }
         .inst-next-box { background: rgba(212, 175, 55, 0.1); border: 1px dashed #d4af37; border-radius: 12px; padding: 12px; text-align: center; margin-top: 10px; }
+        .inst-pay-form {
+            background: #1d1d24; border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 12px;
+            padding: 14px; margin-top: 14px; text-align: right;
+        }
+        .inst-pay-form input, .inst-pay-form select {
+            width: 100%; background: #121217; color: #fff; border: 1px solid #2e2e3a;
+            border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; font-family: 'Cairo', sans-serif; font-size: 13px;
+        }
+        .inst-copy-pill {
+            display: inline-block; background: rgba(212, 175, 55, 0.15); color: #f5d36c;
+            border: 1px solid #d4af37; border-radius: 8px; padding: 6px 10px; font-size: 12px;
+            font-weight: 700; cursor: pointer; margin-bottom: 8px; width: 100%; text-align: center;
+        }
+        .inst-file-label {
+            display: block; border: 1px dashed #d4af37; background: rgba(212, 175, 55, 0.08);
+            color: #f5d36c; padding: 10px; border-radius: 10px; text-align: center; font-size: 12px;
+            cursor: pointer; margin-bottom: 10px;
+        }
+
+        #view-cart, #view-installments, #view-track, #view-wishlist { padding-bottom: 140px !important; }
+        body.hide-popups #live-sale-popup, body.hide-popups .floating-wa { display: none !important; opacity: 0 !important; pointer-events: none !important; }
+
+        .quick-checkout-jump {
+            display: block; width: 100%; background: linear-gradient(135deg, #25d366, #15803d); color: #fff;
+            border: none; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 800;
+            text-align: center; cursor: pointer; margin: 10px 0 14px; font-family: 'Cairo', sans-serif;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .amz-cart-card {
+            background: var(--card-bg, #141418); border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 14px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 12px;
+        }
+        .amz-cart-top { display: flex; align-items: flex-start; gap: 12px; }
+        .amz-cart-img {
+            width: 115px; min-width: 115px; height: auto; max-height: 165px;
+            border-radius: 14px; object-fit: contain; border: 1.5px solid #d4af37; background: #1d1d24;
+        }
+        .amz-cart-info { flex: 1; min-width: 0; text-align: right; }
+        .amz-cart-title { font-size: 15px; font-weight: 800; color: var(--text-color, #fff); margin-bottom: 4px; line-height: 1.4; }
+        .amz-cart-price { font-size: 19px; font-weight: 900; color: #f5d36c; margin: 3px 0; }
+        .amz-cart-meta { font-size: 12px; color: #9ca3af; margin-bottom: 3px; }
+        .amz-cart-stock { font-size: 12px; color: #25d366; font-weight: 700; }
+        .amz-cart-return { font-size: 11.5px; color: #60a5fa; margin-top: 2px; }
+        .amz-cart-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .amz-qty-pill {
+            display: inline-flex; align-items: center; border: 2px solid #d4af37; border-radius: 999px;
+            overflow: hidden; background: rgba(212, 175, 55, 0.08); height: 36px;
+        }
+        .amz-qty-pill button { width: 36px; height: 100%; border: none; background: transparent; color: var(--text-color, #fff); font-size: 17px; font-weight: 800; cursor: pointer; }
+        .amz-qty-pill span { min-width: 28px; text-align: center; font-weight: 800; font-size: 14px; color: #f5d36c; }
+        .amz-pill-btn {
+            height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.06); color: var(--text-color, #fff); font-size: 12.5px;
+            font-weight: 700; cursor: pointer; font-family: 'Cairo', sans-serif;
+        }
+        .amz-pill-btn.amz-del { border-color: rgba(217, 38, 56, 0.5); color: #ff6b7a; }
     </style>
 </head>
 <body>
@@ -262,7 +316,6 @@
         </div>
     </div>
 
-    <!-- خانة البحث فوق الملابس مباشرة (زي أمازون) + الأقسام -->
     <section class="filter-section container" id="shop-section">
         <div class="amazon-search-wrap">
             <div class="amazon-search-bar">
@@ -329,7 +382,6 @@
                     <div class="qty-selector"><button onclick="changeQty(-1)">-</button><span id="detail-qty">1</span><button onclick="changeQty(1)">+</button></div>
                     <button class="main-btn" id="detail-add-btn" onclick="confirmAddToCart()">أضف إلى عربة التسوق 🛒</button>
 
-                    <!-- تقييمات العملاء الحقيقية -->
                     <hr style="margin:18px 0; border-color:var(--border-color);">
                     <div id="product-reviews-box">
                         <h4 style="margin-bottom:8px; color:var(--primary-green);">⭐ تقييمات العملاء</h4>
@@ -348,7 +400,6 @@
         </div>
     </section>
 
-    <!-- صفحة تتبع الطلب المستقلة (بالرقم أو الموبايل) -->
     <section id="view-track" class="app-view">
         <div class="view-header-bar"><button class="view-back-btn" onclick="goView('home')">➔</button><h2>📦 تتبع طلبك</h2></div>
         <div class="container">
@@ -367,7 +418,6 @@
         <div class="container"><div class="products-grid" id="wishlist-products-list"></div></div>
     </section>
 
-    <!-- صفحة القسط صافية بدون تتبع الطلب -->
     <section id="view-installments" class="app-view">
         <div class="view-header-bar"><button class="view-back-btn" onclick="goView('home')">➔</button><h2>💳 حساب القسط — عملاء جوهندا</h2></div>
         <div class="container">
@@ -386,6 +436,8 @@
     <section id="view-cart" class="app-view">
         <div class="view-header-bar"><button class="view-back-btn" onclick="goView('home')">➔</button><h2>🛒 عربة التسوق</h2></div>
         <div class="cart-page-container" id="cart-page-body">
+            <button type="button" class="quick-checkout-jump" onclick="document.getElementById('cust-name').scrollIntoView({ behavior: 'smooth', block: 'center' });">⬇️ انزل مباشرة لإكمال البيانات وإرسال الطلب</button>
+
             <div class="checkout-step-box">
                 <div class="step-badge-header"><span class="step-num">1</span><strong>راجع طلبك</strong></div>
                 <div id="cart-items"></div>
@@ -458,7 +510,6 @@
     <div id="image-lightbox" class="lightbox-overlay" onclick="closeLightbox()"><button class="lightbox-close" onclick="closeLightbox()">✖</button><img id="lightbox-img" src="" alt="معاينة الصورة" onclick="event.stopPropagation()"></div>
     <button id="back-to-top-btn" onclick="scrollToTop()" title="العودة للأعلى">⬆</button>
 
-    <!-- الشريط السفلي: تتبع طلبك مكان البحث -->
     <nav class="bottom-nav">
         <button id="nav-btn-home" class="active-nav" onclick="goView('home')"><span class="nav-icon">🏠</span><span>الرئيسية</span></button>
         <button id="nav-btn-track" onclick="goView('track')"><span class="nav-icon">📦</span><span>تتبع طلبك</span></button>
@@ -477,6 +528,14 @@
             if (splash) splash.classList.add("hide-splash");
         }, 3000);
 
+        let currentClientInstData = null;
+
+        function escapeHTML(str) {
+            return String(str ?? "").replace(/[&<>"']/g, ch => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[ch]));
+        }
+
         function normalizePhone(input) {
             const arabicNums = "٠١٢٣٤٥٦٧٨٩";
             let str = String(input || "").replace(/[٠-٩]/g, d => arabicNums.indexOf(d));
@@ -489,7 +548,113 @@
             return new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
         }
 
+        function getEgyptDateTime() {
+            const now = new Date();
+            const date = now.toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
+            const time = now.toLocaleTimeString("ar-EG", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hour12: true });
+            return `${date} — ${time}`;
+        }
+
+        function compressReceiptImage(file, maxWidth = 700, quality = 0.6) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.src = e.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        let w = img.width, h = img.height;
+                        if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL("image/jpeg", quality));
+                    };
+                    img.onerror = reject;
+                };
+                reader.onerror = reject;
+            });
+        }
+
+        function renderAmazonStyleCart() {
+            const cartContainer = document.getElementById("cart-items");
+            if (!cartContainer) return;
+            const cartArr = (typeof cart !== "undefined" && Array.isArray(cart)) ? cart : [];
+            const prodsArr = (typeof products !== "undefined" && Array.isArray(products)) ? products : [];
+            if (cartArr.length === 0) return;
+
+            cartContainer.innerHTML = cartArr.map((item, idx) => {
+                const prodObj = prodsArr.find(p => p.id === item.id);
+                const imgSrc = item.image || (prodObj && prodObj.images && prodObj.images[0]) || (prodObj && prodObj.image) || "logo.png";
+                const qty = Number(item.qty) || 1;
+                const price = Number(item.price) || 0;
+                const minusIcon = qty <= 1 ? "🗑️" : "−";
+
+                return `
+                    <div class="amz-cart-card">
+                        <div class="amz-cart-top">
+                            <img src="${escapeHTML(imgSrc)}" alt="${escapeHTML(item.name || '')}" class="amz-cart-img">
+                            <div class="amz-cart-info">
+                                <div class="amz-cart-title">${escapeHTML(item.name || '')}</div>
+                                <div class="amz-cart-meta">المقاس: <strong>${escapeHTML(item.size || '-')}</strong>${item.color ? ` | اللون: <strong>${escapeHTML(item.color)}</strong>` : ''}</div>
+                                <div class="amz-cart-price">${price * qty} <small style="font-size:13px;">ج.م</small></div>
+                                <div class="amz-cart-stock">✅ متوفر — توصيل خلال 24 ساعة بالإسماعيلية</div>
+                                <div class="amz-cart-return">🔄 استبدال سهل خلال 3 أيام</div>
+                            </div>
+                        </div>
+                        <div class="amz-cart-actions">
+                            <div class="amz-qty-pill">
+                                <button type="button" onclick="amzChangeCartQty(${idx}, 1)">+</button>
+                                <span>${qty}</span>
+                                <button type="button" onclick="amzChangeCartQty(${idx}, -1)">${minusIcon}</button>
+                            </div>
+                            <button type="button" class="amz-pill-btn amz-del" onclick="amzRemoveCartItem(${idx})">حذف</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function amzChangeCartQty(idx, delta) {
+            if (typeof updateCartQty === "function") updateCartQty(idx, delta);
+            else if (typeof changeCartItemQty === "function") changeCartItemQty(idx, delta);
+            else if (typeof cart !== "undefined" && cart[idx]) {
+                cart[idx].qty = (Number(cart[idx].qty) || 1) + delta;
+                if (cart[idx].qty <= 0) cart.splice(idx, 1);
+                localStorage.setItem("johanda_cart", JSON.stringify(cart));
+                if (typeof renderCart === "function") renderCart();
+                if (typeof updateCartCount === "function") updateCartCount();
+            }
+            setTimeout(renderAmazonStyleCart, 30);
+        }
+
+        function amzRemoveCartItem(idx) {
+            if (typeof removeFromCart === "function") removeFromCart(idx);
+            else if (typeof cart !== "undefined") {
+                cart.splice(idx, 1);
+                localStorage.setItem("johanda_cart", JSON.stringify(cart));
+                if (typeof renderCart === "function") renderCart();
+                if (typeof updateCartCount === "function") updateCartCount();
+            }
+            setTimeout(renderAmazonStyleCart, 30);
+        }
+
+        let _amzCartLock = false;
+        const _cartObsTarget = document.getElementById("cart-items");
+        if (_cartObsTarget) {
+            new MutationObserver(() => {
+                if (_amzCartLock) return;
+                if (_cartObsTarget.querySelector(".amz-cart-card")) return;
+                _amzCartLock = true;
+                renderAmazonStyleCart();
+                setTimeout(() => { _amzCartLock = false; }, 50);
+            }).observe(_cartObsTarget, { childList: true });
+        }
+
         function goView(name) {
+            if (name === "cart" || name === "installments" || name === "track") document.body.classList.add("hide-popups");
+            else document.body.classList.remove("hide-popups");
+
             if (name === "installments" || name === "track") {
                 if (typeof switchView === "function") switchView("home");
                 document.querySelectorAll(".hero, .trust-strip-wrap, #shop-section, main.container, #recent-section, .trust-section, footer").forEach(el => {
@@ -512,6 +677,7 @@
             const navBtn = document.getElementById("nav-btn-" + name);
             if (navBtn) navBtn.classList.add("active-nav");
             if (typeof switchView === "function") switchView(name);
+            if (name === "cart") setTimeout(renderAmazonStyleCart, 50);
         }
 
         async function trackMyOrder() {
@@ -519,44 +685,30 @@
             const resBox = document.getElementById("track-order-result");
             const btn = document.getElementById("track-order-btn");
 
-            if (!rawInput) {
-                resBox.innerHTML = "<span style='color:#d93838;'>اكتب رقم موبايلك أو رقم الطلب أولاً!</span>";
-                return;
-            }
+            if (!rawInput) { resBox.innerHTML = "<span style='color:#d93838;'>اكتب رقم موبايلك أو رقم الطلب أولاً!</span>"; return; }
 
             const cleanedPhone = normalizePhone(rawInput);
             const cleanedId = rawInput.replace(/[^0-9]/g, "");
 
-            btn.disabled = true;
-            btn.innerText = "جاري البحث...";
-            resBox.innerHTML = "";
+            btn.disabled = true; btn.innerText = "جاري البحث..."; resBox.innerHTML = "";
 
             try {
                 let docs = [];
-
                 if (cleanedPhone.length >= 10) {
-                    const snapPhone = await firebase.firestore().collection("orders")
-                        .where("phone", "==", cleanedPhone).get();
+                    const snapPhone = await firebase.firestore().collection("orders").where("phone", "==", cleanedPhone).get();
                     if (!snapPhone.empty) docs = snapPhone.docs;
                 }
-
                 if (docs.length === 0) {
                     const tryIds = [rawInput.toUpperCase(), cleanedId, `#JH-${cleanedId}`].filter(Boolean);
                     for (const testId of tryIds) {
-                        const snapId = await firebase.firestore().collection("orders")
-                            .where("orderId", "==", testId).limit(5).get();
-                        if (!snapId.empty) {
-                            docs = snapId.docs;
-                            break;
-                        }
+                        const snapId = await firebase.firestore().collection("orders").where("orderId", "==", testId).limit(5).get();
+                        if (!snapId.empty) { docs = snapId.docs; break; }
                     }
                 }
-
                 if (docs.length === 0) {
                     resBox.innerHTML = "<span style='color:#d93838; font-weight:700;'>❌ مفيش طلب بالرقم ده، تأكد من رقم الموبايل أو رقم الطلب.</span>";
                     return;
                 }
-
                 resBox.innerHTML = docs.map(doc => {
                     const ord = doc.data();
                     const st = ord.status || "جديد";
@@ -564,17 +716,16 @@
                     const icon = st === "تم التوصيل" ? "✅" : (st === "جاري التوصيل" ? "🚚" : "🟡");
                     return `
                         <div style="background:#141418; color:#fff; border:1px solid ${color}; border-radius:12px; padding:12px; text-align:right; margin-bottom:10px;">
-                            <div><strong>رقم الطلب:</strong> <span style="color:#f5d36c;">${ord.orderId}</span></div>
-                            <div><strong>العميل:</strong> ${ord.customerName}</div>
-                            <div><strong>الإجمالي:</strong> ${ord.total} ج.م</div>
-                            <div style="margin-top:6px;"><strong>الحالة:</strong> <span style="color:${color}; font-weight:800;">${icon} ${st}</span></div>
+                            <div><strong>رقم الطلب:</strong> <span style="color:#f5d36c;">${escapeHTML(ord.orderId)}</span></div>
+                            <div><strong>العميل:</strong> ${escapeHTML(ord.customerName)}</div>
+                            <div><strong>الإجمالي:</strong> ${Number(ord.total) || 0} ج.م</div>
+                            <div style="margin-top:6px;"><strong>الحالة:</strong> <span style="color:${color}; font-weight:800;">${icon} ${escapeHTML(st)}</span></div>
                         </div>`;
                 }).join("");
             } catch (e) {
                 resBox.innerHTML = "<span style='color:#d93838;'>حدث خطأ أثناء الاتصال.</span>";
             } finally {
-                btn.disabled = false;
-                btn.innerText = "تتبع الطلب 🔍";
+                btn.disabled = false; btn.innerText = "تتبع الطلب 🔍";
             }
         }
 
@@ -588,8 +739,8 @@
                 list.innerHTML = snap.docs.map(d => {
                     const r = d.data();
                     return `<div style="background:var(--gray); padding:8px; border-radius:8px; margin-bottom:6px; border:1px solid var(--border-color);">
-                        <strong>${r.name}</strong> <span style="color:#f59e0b;">${"⭐".repeat(r.stars || 5)}</span>
-                        <div style="font-size:12px; color:var(--sub-text);">${r.comment}</div>
+                        <strong>${escapeHTML(r.name)}</strong> <span style="color:#f59e0b;">${"⭐".repeat(Math.min(5, Math.max(1, Number(r.stars) || 5)))}</span>
+                        <div style="font-size:12px; color:var(--sub-text);">${escapeHTML(r.comment)}</div>
                     </div>`;
                 }).join("");
             } catch (e) { list.innerHTML = ""; }
@@ -628,10 +779,13 @@
                 const c = doc.data();
                 if (String(c.pin) !== String(pin)) { errEl.innerText = "❌ الكود السري (PIN) غير صحيح!"; return; }
 
+                currentClientInstData = c;
                 const total = Number(c.totalAmount) || 0;
                 const paid = Number(c.paidAmount) || 0;
                 const remaining = total - paid > 0 ? total - paid : 0;
                 const today = getEgyptTodayISO();
+                const vfNum = (typeof storeSettings !== "undefined" && storeSettings.vodafone) ? storeSettings.vodafone : "01009426945";
+                const ipNum = (typeof storeSettings !== "undefined" && storeSettings.instapay) ? storeSettings.instapay : "01223638381";
 
                 let statusClass = "inst-status-ok", statusText = "🟢 حساب منتظم";
                 if (remaining <= 0) { statusClass = "inst-status-done"; statusText = "✅ تم السداد بالكامل"; }
@@ -641,21 +795,51 @@
                 const historyHTML = payments.length ? `
                     <div style="margin-top:12px; background:#1d1d24; border-radius:10px; padding:10px; border:1px solid rgba(255,255,255,0.08);">
                         <strong style="color:#f5d36c; font-size:12px; display:block; margin-bottom:6px;">🧾 سجل الدفعات السابقة:</strong>
-                        ${payments.map(p => `<div style="display:flex; justify-content:space-between; font-size:12px; padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.06);"><span style="color:#d1d5db;">📅 ${p.date}</span><strong style="color:#25d366;">+ ${p.amount} ج.م</strong></div>`).join("")}
+                        ${payments.map(p => `<div style="display:flex; justify-content:space-between; font-size:12px; padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.06);"><span style="color:#d1d5db;">📅 ${escapeHTML(p.date)}</span><strong style="color:#25d366;">+ ${Number(p.amount) || 0} ج.م</strong></div>`).join("")}
                     </div>` : "";
+
+                const purchases = Array.isArray(c.purchases) ? c.purchases.slice().reverse() : [];
+                const purchasesHTML = purchases.length ? `
+                    <div style="margin-top:12px; background:#1d1d24; border-radius:10px; padding:10px; border:1px solid rgba(255,255,255,0.08);">
+                        <strong style="color:#f5d36c; font-size:12px; display:block; margin-bottom:6px;">🛍️ المشتريات المضافة على الحساب:</strong>
+                        ${purchases.map(pr => `<div style="display:flex; justify-content:space-between; font-size:12px; padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.06);"><div><span style="color:#fff;">${escapeHTML(pr.note || "مشتريات")}</span><br><small style="color:#9ca3af;">📅 ${escapeHTML(pr.date || "")}</small></div><strong style="color:#ff5c6c;">+ ${Number(pr.amount) || 0} ج.م</strong></div>`).join("")}
+                    </div>` : "";
+
+                const payNowSection = remaining > 0 ? `
+                    <button type="button" class="main-btn" style="margin-top:12px; background:linear-gradient(135deg,#25d366,#15803d); color:#fff;" onclick="toggleInstPayForm()">💸 سداد القسط الآن (فودافون كاش / إنستاباي)</button>
+                    <div id="inst-pay-form" class="inst-pay-form" style="display:none;">
+                        <h4 style="color:#f5d36c; font-size:14px; margin-bottom:8px;">📤 إرسال تأكيد تحويل القسط</h4>
+                        <button type="button" class="inst-copy-pill" onclick="copyTextQuick('${escapeHTML(vfNum)}', 'فودافون كاش')">🔴 نسخ رقم فودافون كاش: <span dir="ltr">${escapeHTML(vfNum)}</span></button>
+                        <button type="button" class="inst-copy-pill" style="border-color:#a855f7; color:#d8b4fe; background:rgba(168,85,247,0.12);" onclick="copyTextQuick('${escapeHTML(ipNum)}', 'إنستاباي')">🟣 نسخ رقم إنستاباي: <span dir="ltr">${escapeHTML(ipNum)}</span></button>
+                        <select id="inst-pay-method">
+                            <option value="فودافون كاش">الطريقة: فودافون كاش 🔴</option>
+                            <option value="إنستاباي">الطريقة: إنستاباي (InstaPay) 🟣</option>
+                        </select>
+                        <input type="number" id="inst-pay-amount" value="${Number(c.nextAmount) || remaining}" placeholder="المبلغ المحوّل (ج.م)">
+                        <input type="text" id="inst-pay-ref" placeholder="آخر 4 أرقام من رقم الموبايل أو الرقم المرجعي" maxlength="20">
+                        <label class="inst-file-label">📸 ارفع صورة إيصال التحويل (اختياري لكن يسرّع التأكيد)
+                            <input type="file" id="inst-pay-img" accept="image/*" style="display:none;" onchange="updateInstFileLabel(this)">
+                            <div id="inst-file-name" style="margin-top:4px; color:#25d366; font-weight:700;"></div>
+                        </label>
+                        <button type="button" class="main-btn" id="inst-pay-submit-btn" onclick="submitInstallmentPaymentRequest()">إرسال طلب السداد للمراجعة ✅</button>
+                        <p id="inst-pay-msg" style="font-size:12px; margin-top:8px; text-align:center; font-weight:700;"></p>
+                    </div>
+                ` : "";
 
                 resEl.innerHTML = `
                     <div class="inst-result-card">
                         <span class="inst-status-pill ${statusClass}">${statusText}</span>
-                        <h3 style="margin:4px 0 2px; color:#f5d36c;">أهلاً أ/ ${c.name}</h3>
-                        <small style="color:#9ca3af;">رقم الهاتف: ${c.phone}</small>
+                        <h3 style="margin:4px 0 2px; color:#f5d36c;">أهلاً أ/ ${escapeHTML(c.name)}</h3>
+                        <small style="color:#9ca3af;">رقم الهاتف: ${escapeHTML(c.phone)}</small>
                         <div class="inst-grid">
                             <div class="inst-stat-box"><small>إجمالي الحساب</small><strong>${total} ج.م</strong></div>
                             <div class="inst-stat-box"><small>المدفوع</small><strong style="color:#25d366;">${paid} ج.م</strong></div>
                             <div class="inst-stat-box"><small>المتبقي</small><strong style="color:#ff5c6c;">${remaining} ج.م</strong></div>
                         </div>
-                        ${remaining > 0 ? `<div class="inst-next-box"><small style="color:#d4af37; display:block;">القسط القادم المطلوب</small><strong style="font-size:20px; color:#fff;">${c.nextAmount || 0} ج.م</strong><div style="font-size:13px; color:#f5d36c; margin-top:4px;">📅 المعاد: ${c.nextDueDate || "غير محدد"}</div></div>` : `<div class="inst-next-box" style="border-color:#25d366; background:rgba(37,211,102,0.1);"><strong style="color:#25d366;">شكراً لالتزامك! حسابك خالص بالكامل 🎉</strong></div>`}
+                        ${remaining > 0 ? `<div class="inst-next-box"><small style="color:#d4af37; display:block;">القسط القادم المطلوب</small><strong style="font-size:20px; color:#fff;">${Number(c.nextAmount) || 0} ج.م</strong><div style="font-size:13px; color:#f5d36c; margin-top:4px;">📅 المعاد: ${escapeHTML(c.nextDueDate || "غير محدد")}</div></div>` : `<div class="inst-next-box" style="border-color:#25d366; background:rgba(37,211,102,0.1);"><strong style="color:#25d366;">شكراً لالتزامك! حسابك خالص بالكامل 🎉</strong></div>`}
+                        ${payNowSection}
                         ${historyHTML}
+                        ${purchasesHTML}
                         <button type="button" class="main-btn" style="margin-top:14px;" onclick="resetInstallmentLookup()">تسجيل خروج / بحث برقم آخر</button>
                     </div>`;
                 document.getElementById("inst-login-form").style.display = "none";
@@ -667,7 +851,82 @@
             }
         }
 
+        function toggleInstPayForm() {
+            const box = document.getElementById("inst-pay-form");
+            if (box) box.style.display = box.style.display === "none" ? "block" : "none";
+        }
+        function copyTextQuick(txt, label) {
+            navigator.clipboard.writeText(txt);
+            if (typeof showToast === "function") showToast(`📋 تم نسخ رقم ${label}: ${txt}`);
+            else alert(`تم النسخ: ${txt}`);
+        }
+        function updateInstFileLabel(input) {
+            const el = document.getElementById("inst-file-name");
+            if (el) el.innerText = input.files && input.files[0] ? `✅ تم اختيار: ${input.files[0].name}` : "";
+        }
+
+        async function submitInstallmentPaymentRequest() {
+            if (!currentClientInstData) return;
+            const method = document.getElementById("inst-pay-method").value;
+            const amount = Number(document.getElementById("inst-pay-amount").value);
+            const ref = (document.getElementById("inst-pay-ref").value || "").trim();
+            const fileInput = document.getElementById("inst-pay-img");
+            const msgEl = document.getElementById("inst-pay-msg");
+            const btn = document.getElementById("inst-pay-submit-btn");
+
+            if (!amount || amount <= 0) { msgEl.style.color = "#ff5c6c"; msgEl.innerText = "اكتب المبلغ المحوّل بشكل صحيح!"; return; }
+            if (!ref) { msgEl.style.color = "#ff5c6c"; msgEl.innerText = "اكتب آخر 4 أرقام من رقم الموبايل أو الرقم المرجعي!"; return; }
+
+            btn.disabled = true; btn.innerText = "جاري الإرسال...";
+            msgEl.innerText = "";
+
+            try {
+                let receiptImg = null;
+                if (fileInput.files && fileInput.files[0]) {
+                    const file = fileInput.files[0];
+                    if (!file.type.startsWith("image/")) {
+                        msgEl.style.color = "#ff5c6c";
+                        msgEl.innerText = "❌ من فضلك اختر صورة صحيحة فقط (JPG / PNG)!";
+                        btn.disabled = false; btn.innerText = "إرسال طلب السداد للمراجعة ✅";
+                        return;
+                    }
+                    if (file.size > 5 * 1024 * 1024) {
+                        msgEl.style.color = "#ff5c6c";
+                        msgEl.innerText = "❌ حجم الصورة كبير جداً (الحد الأقصى 5 ميجابايت)!";
+                        btn.disabled = false; btn.innerText = "إرسال طلب السداد للمراجعة ✅";
+                        return;
+                    }
+                    receiptImg = await compressReceiptImage(file, 700, 0.6);
+                }
+
+                await firebase.firestore().collection("installment_payments").add({
+                    phone: currentClientInstData.phone,
+                    name: currentClientInstData.name,
+                    method,
+                    amount,
+                    refLastDigits: ref,
+                    receiptImage: receiptImg,
+                    status: "pending",
+                    date: getEgyptDateTime(),
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                msgEl.style.color = "#25d366";
+                msgEl.innerText = "✅ تم إرسال طلب السداد بنجاح! هيتم مراجعته واعتماده ونزوله في حسابك خلال لحظات.";
+                document.getElementById("inst-pay-ref").value = "";
+                fileInput.value = "";
+                document.getElementById("inst-file-name").innerText = "";
+                if (typeof showToast === "function") showToast("✅ تم إرسال تأكيد التحويل!");
+            } catch (err) {
+                msgEl.style.color = "#ff5c6c";
+                msgEl.innerText = "❌ حصل خطأ أثناء الإرسال: " + err.message;
+            } finally {
+                btn.disabled = false; btn.innerText = "إرسال طلب السداد للمراجعة ✅";
+            }
+        }
+
         function resetInstallmentLookup() {
+            currentClientInstData = null;
             document.getElementById("client-inst-phone").value = "";
             document.getElementById("client-inst-pin").value = "";
             document.getElementById("client-inst-result").style.display = "none";
