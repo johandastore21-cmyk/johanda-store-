@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" href="logo.png">
 
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         html, body {
             max-width: 100vw !important;
@@ -117,9 +117,9 @@
             word-wrap: break-word;
         }
 
-        footer { padding-bottom: 100px !important; }
+        footer { padding-bottom: 115px !important; }
         .copyright { display: inline-block; padding: 12px 18px !important; margin-top: 12px !important; position: relative; z-index: 10; }
-        .floating-wa { right: auto !important; left: 12px !important; bottom: 72px !important; font-size: 12px !important; padding: 8px 12px !important; }
+        .floating-wa { right: auto !important; left: 12px !important; bottom: 86px !important; font-size: 12px !important; padding: 8px 12px !important; }
         img { max-width: 100%; height: auto; }
 
         #splash-screen {
@@ -229,6 +229,477 @@
         }
         .amz-pill-btn.amz-del { border-color: rgba(217, 38, 56, 0.5); color: #ff6b7a; }
     </style>
+
+    <!-- 🔥 ULTRA LUXURY EDITION STYLES & ANIMATIONS -->
+    <style id="store-ultra-luxury">
+        /* 1. خلفية الـ Hero السينمائية + شبكة فخمة + إضاءة 3D متحركة */
+        .hero {
+            position: relative !important;
+            overflow: hidden !important;
+            padding: 36px 16px 42px !important;
+            background:
+                linear-gradient(rgba(212, 175, 55, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.045) 1px, transparent 1px),
+                linear-gradient(145deg, #06180d 0%, #0f381e 40%, #154726 65%, #071b0e 100%) !important;
+            background-size: 32px 32px, 32px 32px, 220% 220% !important;
+            border-bottom: 2px solid rgba(245, 211, 108, 0.35) !important;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45) !important;
+            animation: heroBgFlow 10s ease-in-out infinite alternate !important;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at 20% 25%, rgba(245, 211, 108, 0.32), transparent 32%),
+                radial-gradient(circle at 80% 75%, rgba(37, 211, 102, 0.18), transparent 35%),
+                radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.18), transparent 40%);
+            animation: heroAuraMove 7s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hero::after {
+            content: "✦   ✧   ✦   ✧   ✦   ✧   ✦";
+            position: absolute;
+            bottom: -15px; left: 0; right: 0;
+            text-align: center;
+            font-size: 16px;
+            letter-spacing: 32px;
+            color: rgba(245, 211, 108, 0.45);
+            text-shadow: 0 0 10px rgba(245, 211, 108, 0.8);
+            animation: sparklesRise 8s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hero-content { position: relative; z-index: 2; }
+
+        @keyframes heroBgFlow {
+            0%   { background-position: 0 0, 0 0, 0% 50%; }
+            100% { background-position: 0 0, 0 0, 100% 50%; }
+        }
+        @keyframes heroAuraMove {
+            0%   { transform: translate(-8%, -6%) scale(1); }
+            100% { transform: translate(8%, 6%) scale(1.18); }
+        }
+        @keyframes sparklesRise {
+            0%   { transform: translateY(0); opacity: 0; }
+            15%  { opacity: 0.85; }
+            85%  { opacity: 0.6; }
+            100% { transform: translateY(-440px); opacity: 0; }
+        }
+
+        /* 2. هالة ضوئية دهبية دوّارة حوالين اللوجو الرئيسي (Conic Aura) */
+        .hero-logo-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            border-radius: 26px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            animation: floatLuxury 3.2s ease-in-out infinite;
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.45);
+        }
+        .hero-logo-wrap::before {
+            content: "";
+            position: absolute;
+            width: 170%;
+            height: 170%;
+            background: conic-gradient(from 0deg, transparent 0%, #f5d36c 25%, #25d366 45%, transparent 60%, #d4af37 85%, transparent 100%);
+            animation: spinAura 3.5s linear infinite;
+            z-index: 0;
+        }
+        .hero-logo-wrap .hero-logo {
+            position: relative;
+            z-index: 1;
+            margin: 0 !important;
+            border-radius: 22px !important;
+            display: block !important;
+            background: #fff !important;
+            border: 2px solid rgba(255,255,255,0.9) !important;
+        }
+        @keyframes spinAura {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes floatLuxury {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-9px); }
+        }
+
+        /* 3. عنوان Hero متوهج + شارة فخمة */
+        .hero h2 {
+            font-weight: 900 !important;
+            background: linear-gradient(90deg, #fff 0%, #f5d36c 35%, #fff 55%, #d4af37 85%, #fff 100%) !important;
+            background-size: 240% auto !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+            animation: goldTextFlow 3.6s linear infinite !important;
+        }
+        @keyframes goldTextFlow {
+            0%   { background-position: 240% center; }
+            100% { background-position: 0% center; }
+        }
+        .hero-badge {
+            background: rgba(212, 175, 55, 0.16) !important;
+            backdrop-filter: blur(8px) !important;
+            border: 1.5px solid #f5d36c !important;
+            color: #f5d36c !important;
+            box-shadow: 0 0 18px rgba(245, 211, 108, 0.35), inset 0 0 12px rgba(245, 211, 108, 0.15) !important;
+        }
+
+        /* 4. زرار "تسوق التشكيلة الآن" بأقوى ستايل دهبي 3D + لمعة سريعة */
+        .hero-cta {
+            position: relative !important;
+            overflow: hidden !important;
+            background: linear-gradient(135deg, #f5d36c 0%, #d4af37 55%, #b88a1e 100%) !important;
+            color: #0b1f12 !important;
+            font-weight: 900 !important;
+            border: 1px solid rgba(255,255,255,0.6) !important;
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.55), inset 0 1px 0 rgba(255,255,255,0.7) !important;
+            animation: ctaLuxuryPulse 2.2s ease-in-out infinite !important;
+        }
+        .hero-cta::after, .main-btn::after, .whatsapp-btn::after, .header-inst-btn::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -120%;
+            width: 55%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+            animation: fastShine 2.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .main-btn, .whatsapp-btn, .header-inst-btn { position: relative; overflow: hidden; }
+        @keyframes ctaLuxuryPulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.045); box-shadow: 0 14px 36px rgba(245, 211, 108, 0.8); }
+        }
+        @keyframes fastShine {
+            0%   { left: -120%; }
+            42%, 100% { left: 165%; }
+        }
+
+        /* 5. الهيدر الزجاجي الفخم + لمعة دهبي */
+        header {
+            background: rgba(11, 36, 20, 0.88) !important;
+            backdrop-filter: blur(14px) !important;
+            border-bottom: 1.5px solid rgba(245, 211, 108, 0.35) !important;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+            overflow: hidden !important;
+        }
+        header::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -120%;
+            width: 45%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(245, 211, 108, 0.28), transparent);
+            animation: fastShine 3.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* 6. كروت المميزات الزجاجية (Glassmorphism) */
+        .trust-strip-wrap { margin-top: -18px !important; position: relative; z-index: 5; }
+        .trust-strip {
+            background: rgba(15, 25, 19, 0.88) !important;
+            backdrop-filter: blur(12px) !important;
+            border: 1.5px solid rgba(245, 211, 108, 0.35) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35) !important;
+        }
+        .trust-item {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+        }
+        .trust-item:hover {
+            transform: translateY(-4px) !important;
+            border-color: #f5d36c !important;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25) !important;
+        }
+
+        /* 7. بانر العروض بإطار دهبي متوهج + نبض التايمر */
+        .flash-sale-banner {
+            position: relative !important;
+            overflow: hidden !important;
+            border: 1.5px solid rgba(245, 211, 108, 0.55) !important;
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.22) !important;
+        }
+        .time-box {
+            border: 1px solid rgba(245, 211, 108, 0.5) !important;
+            box-shadow: 0 0 10px rgba(245, 211, 108, 0.2) !important;
+        }
+
+        /* 8. كروت المنتجات: حركة 3D ناعمة عند اللمس أو الهوفر */
+        .product-card, .review-card {
+            border: 1px solid rgba(212, 175, 55, 0.22) !important;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+        }
+        .product-card:hover, .review-card:hover {
+            transform: translateY(-6px) scale(1.01) !important;
+            border-color: rgba(245, 211, 108, 0.7) !important;
+            box-shadow: 0 16px 32px rgba(212, 175, 55, 0.25) !important;
+        }
+
+        /* 9. شريط التنقل السفلي العائم (Floating Glass Dock) */
+        .bottom-nav {
+            width: calc(100% - 16px) !important;
+            left: 8px !important;
+            right: 8px !important;
+            bottom: 8px !important;
+            border-radius: 22px !important;
+            background: rgba(12, 22, 16, 0.9) !important;
+            backdrop-filter: blur(18px) !important;
+            border: 1.5px solid rgba(245, 211, 108, 0.4) !important;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55) !important;
+        }
+        .bottom-nav button.active-nav {
+            background: rgba(245, 211, 108, 0.14) !important;
+            border-radius: 14px !important;
+        }
+
+        /* 10. نبض زرار الواتساب وعداد السلة */
+        .floating-wa {
+            border: 1.5px solid rgba(255,255,255,0.5) !important;
+            animation: waPulseUltra 1.9s ease-in-out infinite !important;
+        }
+        .nav-badge, #cart-count {
+            animation: badgePop 1.4s ease-in-out infinite !important;
+        }
+        @keyframes waPulseUltra {
+            0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45); }
+            50%      { transform: translateY(-4px) scale(1.07); box-shadow: 0 10px 28px rgba(37, 211, 102, 0.85); }
+        }
+        @keyframes badgePop {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.2); }
+        }
+    </style>
+
+    <!-- 👑 SECTION UPGRADES: FLASH SALE, SEARCH, PRODUCTS, RECENT & REVIEWS -->
+    <style id="store-sections-ultra">
+        /* 1. شريط العروض (Flash Sale) بشكل ملكي متوهج */
+        .flash-sale-banner {
+            background: linear-gradient(135deg, #2b0b11 0%, #4d121d 50%, #24080e 100%) !important;
+            border: 1.5px solid rgba(245, 211, 108, 0.65) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 12px 30px rgba(217, 38, 56, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+            position: relative !important;
+            overflow: hidden !important;
+        }
+        .flash-sale-banner::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -120%;
+            width: 45%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(245, 211, 108, 0.18), transparent);
+            animation: fastShine 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .flash-info strong {
+            color: #f5d36c !important;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+        .time-box {
+            background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%) !important;
+            border: 1.5px solid #f5d36c !important;
+            border-radius: 14px !important;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+        }
+        .time-box span {
+            color: #fff !important;
+            font-weight: 900 !important;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        /* 2. شريط البحث الزجاجي الفخم */
+        .amazon-search-bar {
+            background: rgba(15, 28, 20, 0.85) !important;
+            backdrop-filter: blur(12px) !important;
+            border: 1.5px solid rgba(245, 211, 108, 0.45) !important;
+            border-radius: 18px !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+        }
+        .amazon-search-bar:focus-within {
+            border-color: #f5d36c !important;
+            box-shadow: 0 0 20px rgba(245, 211, 108, 0.35) !important;
+        }
+        .amazon-search-bar input {
+            color: #f4f4f5 !important;
+        }
+        .amazon-search-bar input::placeholder {
+            color: rgba(245, 211, 108, 0.55) !important;
+        }
+        .amazon-search-bar .search-go-btn {
+            background: linear-gradient(135deg, #f5d36c 0%, #d4af37 100%) !important;
+            border-radius: 14px 0 0 14px !important;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.6) !important;
+        }
+
+        /* 3. أزرار الأقسام (Categories) — الشغال دهبي ملكي */
+        .cat-btn {
+            background: rgba(15, 28, 20, 0.85) !important;
+            border: 1.5px solid rgba(245, 211, 108, 0.3) !important;
+            color: #e5e7eb !important;
+            border-radius: 999px !important;
+            font-weight: 700 !important;
+            transition: all 0.25s ease !important;
+        }
+        .cat-btn.active {
+            background: linear-gradient(135deg, #f5d36c 0%, #d4af37 100%) !important;
+            color: #0b1f12 !important;
+            border-color: #f5d36c !important;
+            font-weight: 900 !important;
+            box-shadow: 0 6px 18px rgba(245, 211, 108, 0.45) !important;
+            transform: translateY(-2px);
+        }
+
+        /* 4. كروت المنتجات (فخامة + سعر دهبي + أزرار لامعة) */
+        .product-card {
+            background: linear-gradient(180deg, rgba(18, 32, 23, 0.95) 0%, rgba(10, 18, 13, 0.98) 100%) !important;
+            border: 1.5px solid rgba(245, 211, 108, 0.28) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4) !important;
+            overflow: hidden !important;
+        }
+        .product-card .price,
+        .product-card .product-price,
+        .product-card .new-price {
+            color: #f5d36c !important;
+            font-weight: 900 !important;
+            text-shadow: 0 2px 8px rgba(245, 211, 108, 0.25) !important;
+        }
+        .product-card .low-stock-badge,
+        .product-card .stock-badge,
+        .product-card .badge-hot {
+            background: linear-gradient(135deg, #f97316, #dc2626) !important;
+            color: #fff !important;
+            border: 1px solid rgba(255,255,255,0.4) !important;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.5) !important;
+            animation: badgePop 1.6s ease-in-out infinite !important;
+        }
+        .product-card .quick-add-btn,
+        .product-card button:first-of-type:not(.fav-btn):not(.wishlist-btn) {
+            background: linear-gradient(135deg, #f5d36c 0%, #d4af37 100%) !important;
+            color: #0b1f12 !important;
+            font-weight: 900 !important;
+            border: none !important;
+            border-radius: 12px !important;
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.35) !important;
+        }
+        .product-card .sizes-btn,
+        .product-card .details-btn,
+        .product-card button:last-of-type:not(.fav-btn):not(.wishlist-btn) {
+            background: rgba(255, 255, 255, 0.06) !important;
+            border: 1px solid rgba(245, 211, 108, 0.45) !important;
+            color: #f5d36c !important;
+            border-radius: 12px !important;
+            font-weight: 700 !important;
+        }
+
+        /* 5. قسم "شاهدته مؤخراً" */
+        .recent-section {
+            background: rgba(15, 26, 19, 0.8) !important;
+            border: 1.5px solid rgba(245, 211, 108, 0.28) !important;
+            border-radius: 22px !important;
+            padding: 16px 12px !important;
+            backdrop-filter: blur(10px) !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35) !important;
+        }
+        .recent-header h3 {
+            color: #f5d36c !important;
+            font-weight: 900 !important;
+        }
+        .clear-recent-btn {
+            border: 1px solid rgba(245, 211, 108, 0.4) !important;
+            color: #f5d36c !important;
+            border-radius: 999px !important;
+            padding: 4px 12px !important;
+            background: rgba(245, 211, 108, 0.08) !important;
+        }
+        .recent-card {
+            background: linear-gradient(180deg, rgba(18, 32, 23, 0.95) 0%, rgba(10, 18, 13, 0.98) 100%) !important;
+            border: 1.5px solid rgba(245, 211, 108, 0.3) !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+        }
+        .recent-card span,
+        .recent-card strong {
+            color: #f5d36c !important;
+        }
+
+        /* 6. قسم "آراء عملائنا في الإسماعيلية" */
+        .section-heading {
+            color: #f5d36c !important;
+            font-weight: 900 !important;
+            text-shadow: 0 2px 10px rgba(245, 211, 108, 0.2) !important;
+        }
+        .review-card {
+            background: linear-gradient(145deg, rgba(18, 32, 23, 0.92) 0%, rgba(10, 18, 13, 0.96) 100%) !important;
+            border: 1.5px solid rgba(245, 211, 108, 0.35) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35) !important;
+        }
+        .review-card .stars {
+            filter: drop-shadow(0 0 6px rgba(245, 211, 108, 0.55));
+        }
+        .review-card span {
+            color: #f5d36c !important;
+            font-weight: 700 !important;
+        }
+    </style>
+
+    <!-- 🚀 3D FLYING CLONE CARD TRANSITION (CLEAR 360° SPIN) -->
+    <style id="card-fly-360">
+        #fly-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 18, 10, 0.82);
+            backdrop-filter: blur(8px);
+            z-index: 99998;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        #fly-backdrop.show { opacity: 1; }
+
+        .flying-card-clone {
+            position: fixed !important;
+            z-index: 99999 !important;
+            margin: 0 !important;
+            pointer-events: none !important;
+            opacity: 1 !important;
+            border: 3px solid #f5d36c !important;
+            border-radius: 22px !important;
+            box-shadow: 0 0 45px rgba(245, 211, 108, 0.95), 0 0 90px rgba(37, 211, 102, 0.55) !important;
+            backface-visibility: visible !important;
+            -webkit-backface-visibility: visible !important;
+            transform-style: preserve-3d !important;
+            will-change: transform, top, left;
+            transition:
+                top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                left 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        }
+
+        .flying-card-clone.go-center {
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) perspective(900px) rotateY(0deg) scale(1.18) !important;
+            animation: cardSpin360Full 0.95s ease-in-out 0.15s forwards !important;
+        }
+
+        @keyframes cardSpin360Full {
+            0%   { transform: translate(-50%, -50%) perspective(900px) rotateY(0deg) scale(1.12); opacity: 1; }
+            25%  { transform: translate(-50%, -50%) perspective(900px) rotateY(90deg) scale(1.22); opacity: 1; }
+            50%  { transform: translate(-50%, -50%) perspective(900px) rotateY(180deg) scale(1.25); opacity: 1; }
+            75%  { transform: translate(-50%, -50%) perspective(900px) rotateY(270deg) scale(1.22); opacity: 1; }
+            100% { transform: translate(-50%, -50%) perspective(900px) rotateY(360deg) scale(1.18); opacity: 1; }
+        }
+
+        .flying-card-clone.fade-out {
+            opacity: 0 !important;
+            transform: translate(-50%, -50%) perspective(900px) rotateY(360deg) scale(1.5) !important;
+            transition: opacity 0.3s ease, transform 0.3s ease !important;
+        }
+    </style>
 </head>
 <body>
 
@@ -288,8 +759,10 @@
 
     <section class="hero">
         <div class="hero-content">
-            <img src="logo.png" alt="Johanda Logo" class="hero-logo"><br>
-            <span class="hero-badge">تشكيلة شتاء 2026 — الإسماعيلية</span>
+            <div class="hero-logo-wrap">
+                <img src="logo.png" alt="Johanda Logo" class="hero-logo">
+            </div><br>
+            <span class="hero-badge">✨ تشكيلة شتاء 2026 — الإسماعيلية</span>
             <h2>أرقى المفروشات والملابس القطنية</h2>
             <p>تصميمات عصرية وخامات ناعمة تدوم طويلاً، صُممت خصيصاً لراحتك</p>
             <a href="#shop-section" class="hero-cta">تسوق التشكيلة الآن ⬇️</a>
@@ -932,6 +1405,60 @@
             document.getElementById("client-inst-result").style.display = "none";
             document.getElementById("inst-login-form").style.display = "block";
         }
+
+        /* 🚀 تشغيل حركة خروج الكرت من مكانه + لفة 360° كاملة في نص الشاشة + الدخول للصفحة */
+        (function () {
+            const backdrop = document.createElement("div");
+            backdrop.id = "fly-backdrop";
+            document.body.appendChild(backdrop);
+
+            let busy = false;
+
+            document.addEventListener("click", function (e) {
+                if (busy) return;
+                if (e.target.closest(".fav-btn, .wishlist-btn, .quick-add-btn")) return;
+
+                const card = e.target.closest(".product-card");
+                if (!card) return;
+
+                const triggerEl = e.target.closest("[onclick], img, h3, h4, .product-card");
+                if (!triggerEl) return;
+
+                e.preventDefault();
+                e.stopPropagation();
+                busy = true;
+
+                const rect = card.getBoundingClientRect();
+
+                const clone = card.cloneNode(true);
+                clone.classList.add("flying-card-clone");
+                clone.style.top = rect.top + "px";
+                clone.style.left = rect.left + "px";
+                clone.style.width = rect.width + "px";
+                clone.style.height = rect.height + "px";
+                document.body.appendChild(clone);
+
+                card.style.visibility = "hidden";
+                backdrop.classList.add("show");
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        clone.classList.add("go-center");
+                    });
+                });
+
+                setTimeout(() => {
+                    clone.classList.add("fade-out");
+                    triggerEl.click();
+                    setTimeout(() => {
+                        clone.remove();
+                        backdrop.classList.remove("show");
+                        card.style.visibility = "";
+                        busy = false;
+                    }, 320);
+                }, 1150);
+            }, true);
+        })();
     </script>
 </body>
 </html>
