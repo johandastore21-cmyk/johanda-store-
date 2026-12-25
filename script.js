@@ -57,6 +57,13 @@ const COLOR_HEX_MAP = {
     "موف": "#8e44ad", "بنفسجي": "#6f42c1", "ليلكي": "#c8a2c8", "لافندر": "#b57edc", "باذنجاني": "#4a1942"
 };
 
+function safeText(str) {
+    if (typeof escapeHTML === "function") return escapeHTML(str);
+    return String(str ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+}
+
 function resolveColorHex(name) {
     const clean = cleanOptionName(name).trim();
     if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(clean)) return clean;
@@ -218,22 +225,20 @@ function buildProductCardHTML(prod) {
     let cardColorsHTML = "";
     if (prod.colors && prod.colors.length > 0) {
         const shownColors = prod.colors.slice(0, 5);
-        const dots = shownColors.map(c => `<span class="card-color-dot" style="background:${resolveColorHex(c)};" title="${cleanOptionName(c)}"></span>`).join("");
+        const dots = shownColors.map(c => `<span class="card-color-dot" style="background:${resolveColorHex(c)};" title="${safeText(cleanOptionName(c))}"></span>`).join("");
         const more = prod.colors.length > 5 ? `<span class="card-color-more">+${prod.colors.length - 5}</span>` : "";
         cardColorsHTML = `<div class="card-colors-row">${dots}${more}</div>`;
     }
     const priceHTML = hasDiscount ? `<span class="current-price">${finalPrice} ج.م</span> <span class="old-price">${prod.price} ج.م</span>` : `<span class="current-price">${finalPrice} ج.م</span>`;
-    const actionButtonsHTML = isAvailable ? `<div class="card-btns-col"><button class="quick-add-btn" onclick="quickAddToCart(event, '${prod.id}')">⚡ أضف سريعاً</button><button class="details-outline-btn">المقاسات والألوان 👕</button></div>` : `<button class="disabled-btn">غير متوفر حالياً</button>`;
+    const actionButtonsHTML = isAvailable ? `<div class="card-btns-col"><button class="quick-add-btn" onclick="quickAddToCart(event, '${safeText(prod.id)}')">⚡ أضف سريعاً</button><button class="details-outline-btn">المقاسات والألوان 👕</button></div>` : `<button class="disabled-btn">غير متوفر حالياً</button>`;
 
-    return `<div class="product-card" onclick="openProductModal('${prod.id}')">${badgeHTML}${multiImgBadge}<button class="fav-card-btn" onclick="toggleWishlist(event, '${prod.id}')">${isFav ? '❤️' : '🤍'}</button><img src="${imgs[0]}" alt="${prod.name}" loading="lazy" decoding="async" style="${!isAvailable ? 'opacity:0.6;' : ''}"><div class="product-info"><span class="cat-tag">${prod.category}</span><h3>${prod.name}</h3>${cardColorsHTML}<div class="price-box">${priceHTML}</div>${actionButtonsHTML}</div></div>`;
+    return `<div class="product-card" onclick="openProductModal('${safeText(prod.id)}')">${badgeHTML}${multiImgBadge}<button class="fav-card-btn" onclick="toggleWishlist(event, '${safeText(prod.id)}')">${isFav ? '❤️' : '🤍'}</button><img src="${safeText(imgs[0])}" alt="${safeText(prod.name)}" loading="lazy" decoding="async" style="${!isAvailable ? 'opacity:0.6;' : ''}"><div class="product-info"><span class="cat-tag">${safeText(prod.category)}</span><h3>${safeText(prod.name)}</h3>${cardColorsHTML}<div class="price-box">${priceHTML}</div>${actionButtonsHTML}</div></div>`;
 }
 
 function onHomeSearchInput() {
     const input = document.getElementById("home-search-input");
     const clearBtn = document.getElementById("home-search-clear");
-    if (clearBtn && input) {
-        clearBtn.style.display = input.value.trim() ? "inline-block" : "none";
-    }
+    if (clearBtn && input) clearBtn.style.display = input.value.trim() ? "inline-block" : "none";
     homeProductsLimit = PRODUCTS_PER_PAGE;
     renderProducts();
 }
@@ -310,7 +315,7 @@ function renderRecentlyViewed() {
     const validProducts = recentlyViewed.map(id => products.find(p => p.id === id)).filter(Boolean);
     if (validProducts.length === 0 || activeView !== "home") { section.style.display = "none"; return; }
     section.style.display = "block";
-    list.innerHTML = validProducts.map(prod => `<div class="recent-card" onclick="openProductModal('${prod.id}')"><img src="${getProductImages(prod)[0]}" alt="${prod.name}" loading="lazy" decoding="async"><div class="recent-card-info"><h4>${prod.name}</h4><span>${prod.discountPrice || prod.price} ج.م</span></div></div>`).join("");
+    list.innerHTML = validProducts.map(prod => `<div class="recent-card" onclick="openProductModal('${safeText(prod.id)}')"><img src="${safeText(getProductImages(prod)[0])}" alt="${safeText(prod.name)}" loading="lazy" decoding="async"><div class="recent-card-info"><h4>${safeText(prod.name)}</h4><span>${Number(prod.discountPrice || prod.price) || 0} ج.م</span></div></div>`).join("");
 }
 
 function quickAddToCart(event, id) {
@@ -385,7 +390,7 @@ function openProductModal(id) {
     if (imgs.length > 1) {
         counterEl.style.display = "inline-block"; counterEl.innerText = `1 / ${imgs.length}`;
         thumbsBox.style.display = "flex";
-        thumbsBox.innerHTML = imgs.map((src, idx) => `<img src="${src}" loading="lazy" decoding="async" class="thumb-img ${idx === 0 ? 'active' : ''}" onclick="switchGalleryImage(${idx}, ${imgs.length}, '${src}', this)">`).join("");
+        thumbsBox.innerHTML = imgs.map((src, idx) => `<img src="${safeText(src)}" loading="lazy" decoding="async" class="thumb-img ${idx === 0 ? 'active' : ''}" onclick="switchGalleryImage(${idx}, ${imgs.length}, '${safeText(src)}', this)">`).join("");
     } else { counterEl.style.display = "none"; thumbsBox.style.display = "none"; }
 
     document.getElementById("size-guide-box").style.display = "none";
@@ -403,17 +408,17 @@ function openProductModal(id) {
     if (selectedProduct.colors && selectedProduct.colors.length > 0) {
         colorsSection.style.display = "block"; selectedColor = ""; let firstSet = false;
         selectedProduct.colors.forEach((col) => {
-            const isOut = isItemOutOfStock(col), cleanName = cleanOptionName(col), hex = resolveColorHex(cleanName), safeName = cleanName.replace(/'/g, "");
-            if (!isOut && !firstSet) { selectedColor = cleanName; firstSet = true; if (colorLabel) colorLabel.innerText = cleanName; colorsBox.innerHTML += `<button type="button" class="color-swatch selected" style="background-color:${hex};" title="${cleanName}" onclick="chooseColor('${safeName}', this)"></button>`; }
-            else if (isOut) colorsBox.innerHTML += `<button type="button" class="color-swatch out-of-stock" style="background-color:${hex};" title="${cleanName} (نفد)" disabled></button>`;
-            else colorsBox.innerHTML += `<button type="button" class="color-swatch" style="background-color:${hex};" title="${cleanName}" onclick="chooseColor('${safeName}', this)"></button>`;
+            const isOut = isItemOutOfStock(col), cleanName = cleanOptionName(col), hex = resolveColorHex(cleanName), safeName = safeText(cleanName.replace(/'/g, ""));
+            if (!isOut && !firstSet) { selectedColor = cleanName; firstSet = true; if (colorLabel) colorLabel.innerText = cleanName; colorsBox.innerHTML += `<button type="button" class="color-swatch selected" style="background-color:${hex};" title="${safeName}" onclick="chooseColor('${safeName}', this)"></button>`; }
+            else if (isOut) colorsBox.innerHTML += `<button type="button" class="color-swatch out-of-stock" style="background-color:${hex};" title="${safeName} (نفد)" disabled></button>`;
+            else colorsBox.innerHTML += `<button type="button" class="color-swatch" style="background-color:${hex};" title="${safeName}" onclick="chooseColor('${safeName}', this)"></button>`;
         });
     } else { colorsSection.style.display = "none"; selectedColor = ""; if (colorLabel) colorLabel.innerText = ""; }
 
     const sizesBox = document.getElementById("detail-sizes"); sizesBox.innerHTML = ""; selectedSize = ""; let firstSizeSet = false;
     (selectedProduct.sizes || ["Standard"]).forEach((sz) => {
-        const isOut = isItemOutOfStock(sz), cleanSize = cleanOptionName(sz);
-        if (!isOut && !firstSizeSet) { selectedSize = cleanSize; firstSizeSet = true; sizesBox.innerHTML += `<button class="size-chip sz-chip selected" onclick="chooseSize('${cleanSize}', this)">${cleanSize}</button>`; }
+        const isOut = isItemOutOfStock(sz), cleanSize = safeText(cleanOptionName(sz));
+        if (!isOut && !firstSizeSet) { selectedSize = cleanOptionName(sz); firstSizeSet = true; sizesBox.innerHTML += `<button class="size-chip sz-chip selected" onclick="chooseSize('${cleanSize}', this)">${cleanSize}</button>`; }
         else if (isOut) sizesBox.innerHTML += `<button class="size-chip sz-chip out-of-stock" disabled>${cleanSize} (نفد)</button>`;
         else sizesBox.innerHTML += `<button class="size-chip sz-chip" onclick="chooseSize('${cleanSize}', this)">${cleanSize}</button>`;
     });
@@ -483,7 +488,7 @@ function updateCartUI() {
     if (cart.length === 0) cartItemsDiv.innerHTML = "<p style='text-align:center; color:#777; padding:12px;'>عربة التسوق فارغة حالياً</p>";
     cart.forEach((item, index) => {
         const itemTotal = item.price * item.qty; subtotal += itemTotal;
-        cartItemsDiv.innerHTML += `<div class="cart-item"><div><strong>${item.name}</strong><br><small>المقاس: ${item.size}${item.color ? ` | اللون: ${item.color}` : ""}</small><br><div class="cart-qty-controls"><button onclick="changeCartItemQty(${index}, -1)">-</button><strong>${item.qty}</strong><button onclick="changeCartItemQty(${index}, 1)">+</button></div></div><div style="text-align:left;"><strong>${itemTotal} ج.م</strong><br><button onclick="removeFromCart(${index})" style="color:#d93838; border:none; background:none; cursor:pointer; font-size:11px; margin-top:4px;">حذف ✖</button></div></div>`;
+        cartItemsDiv.innerHTML += `<div class="cart-item"><div><strong>${safeText(item.name)}</strong><br><small>المقاس: ${safeText(item.size)}${item.color ? ` | اللون: ${safeText(item.color)}` : ""}</small><br><div class="cart-qty-controls"><button onclick="changeCartItemQty(${index}, -1)">-</button><strong>${Number(item.qty) || 1}</strong><button onclick="changeCartItemQty(${index}, 1)">+</button></div></div><div style="text-align:left;"><strong>${itemTotal} ج.م</strong><br><button onclick="removeFromCart(${index})" style="color:#d93838; border:none; background:none; cursor:pointer; font-size:11px; margin-top:4px;">حذف ✖</button></div></div>`;
     });
     let shippingCost = subtotal > 0 ? storeSettings.shippingCost : 0;
     const freeLimit = storeSettings.freeShippingThreshold || 1500, freeShipBanner = document.getElementById("free-ship-banner"), progressFill = document.getElementById("ship-progress-fill");
@@ -508,7 +513,11 @@ function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); }
 
 function sendOrderToWhatsApp() {
     if (cart.length === 0) return alert("عربة التسوق فارغة!");
-    const name = document.getElementById("cust-name").value.trim(), phone = document.getElementById("cust-phone").value.trim(), address = document.getElementById("cust-address").value.trim(), payMethod = document.getElementById("payment-method").value;
+    const name = document.getElementById("cust-name").value.trim();
+    const rawPhone = document.getElementById("cust-phone").value.trim();
+    const phone = typeof normalizePhone === "function" ? normalizePhone(rawPhone) : rawPhone;
+    const address = document.getElementById("cust-address").value.trim();
+    const payMethod = document.getElementById("payment-method").value;
     if (!name || !phone || !address) return alert("من فضلك املأ جميع بيانات التوصيل!");
     localStorage.setItem("johanda_customer", JSON.stringify({ name, phone, address }));
     lastGeneratedOrderId = `${Math.floor(1000 + Math.random() * 9000)}`;
@@ -517,7 +526,7 @@ function sendOrderToWhatsApp() {
     cart.forEach((item, i) => {
         const colInfo = item.color ? ` - لون: ${item.color}` : "";
         message += `${i + 1}. ${item.name} (مقاس: ${item.size}${colInfo}) × ${item.qty} = ${item.price * item.qty} ج.م\n`;
-        receiptItemsHTML += `• ${item.name} (${item.size}${colInfo}) × ${item.qty}<br>`;
+        receiptItemsHTML += `• ${safeText(item.name)} (${safeText(item.size)}${item.color ? ' - لون: ' + safeText(item.color) : ''}) × ${Number(item.qty) || 1}<br>`;
     });
     const shippingText = document.getElementById("cart-shipping").innerText;
     message += `\n🚚 *التوصيل:* ${shippingText}`;
@@ -526,7 +535,7 @@ function sendOrderToWhatsApp() {
     message += `\n💰 *الإجمالي النهائي المطلوب:* ${finalTotal} ج.م`;
     db.collection("orders").add({ orderId: lastGeneratedOrderId, customerName: name, phone, address, paymentMethod: payMethod, items: cart, total: Number(finalTotal), status: "جديد", coupon: activeCoupon ? activeCoupon.code : null, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
     document.getElementById("receipt-order-id").innerText = lastGeneratedOrderId;
-    document.getElementById("receipt-details").innerHTML = `<strong>👤 العميل:</strong> ${name} (${phone})<br><strong>📍 العنوان:</strong> ${address}<br><strong>💳 الدفع:</strong> ${payMethod}<br><hr style="margin:6px 0; border-color:var(--border-color);"><strong>📋 الأصناف:</strong><br>${receiptItemsHTML}<hr style="margin:6px 0; border-color:var(--border-color);"><strong>💰 الإجمالي النهائي:</strong> <span style="color:var(--primary-green); font-weight:800;">${finalTotal} ج.م</span>`;
+    document.getElementById("receipt-details").innerHTML = `<strong>👤 العميل:</strong> ${safeText(name)} (${safeText(phone)})<br><strong>📍 العنوان:</strong> ${safeText(address)}<br><strong>💳 الدفع:</strong> ${safeText(payMethod)}<br><hr style="margin:6px 0; border-color:var(--border-color);"><strong>📋 الأصناف:</strong><br>${receiptItemsHTML}<hr style="margin:6px 0; border-color:var(--border-color);"><strong>💰 الإجمالي النهائي:</strong> <span style="color:var(--primary-green); font-weight:800;">${safeText(finalTotal)} ج.م</span>`;
     document.getElementById("receipt-modal").style.display = "block";
     cart = []; updateCartUI();
     window.open(`https://wa.me/${storeWhatsApp}?text=${encodeURIComponent(message)}`, "_blank");
