@@ -528,14 +528,46 @@ function sendOrderToWhatsApp() {
         message += `${i + 1}. ${item.name} (مقاس: ${item.size}${colInfo}) × ${item.qty} = ${item.price * item.qty} ج.م\n`;
         receiptItemsHTML += `• ${safeText(item.name)} (${safeText(item.size)}${item.color ? ' - لون: ' + safeText(item.color) : ''}) × ${Number(item.qty) || 1}<br>`;
     });
+
     const shippingText = document.getElementById("cart-shipping").innerText;
+    const subtotalNum = cart.reduce((sum, item) => sum + (Number(item.price) * Number(item.qty)), 0);
+    const shippingNum = shippingText.includes("مجاني") ? 0 : (parseInt(shippingText) || storeSettings.shippingCost || 0);
+    const discountNum = Number(document.getElementById("discount-amount")?.innerText) || 0;
+    const finalTotal = document.getElementById("cart-total").innerText;
+
     message += `\n🚚 *التوصيل:* ${shippingText}`;
     if (activeCoupon) message += `\n🎟️ *كود الخصم:* ${activeCoupon.code}`;
-    const finalTotal = document.getElementById("cart-total").innerText;
     message += `\n💰 *الإجمالي النهائي المطلوب:* ${finalTotal} ج.م`;
-    db.collection("orders").add({ orderId: lastGeneratedOrderId, customerName: name, phone, address, paymentMethod: payMethod, items: cart, total: Number(finalTotal), status: "جديد", coupon: activeCoupon ? activeCoupon.code : null, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+
+    db.collection("orders").add({
+        orderId: lastGeneratedOrderId,
+        customerName: name,
+        phone,
+        address,
+        paymentMethod: payMethod,
+        items: cart,
+        subtotal: subtotalNum,
+        shippingCost: shippingNum,
+        discount: discountNum,
+        total: Number(finalTotal),
+        status: "جديد",
+        coupon: activeCoupon ? activeCoupon.code : null,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).catch(() => {});
+
     document.getElementById("receipt-order-id").innerText = lastGeneratedOrderId;
-    document.getElementById("receipt-details").innerHTML = `<strong>👤 العميل:</strong> ${safeText(name)} (${safeText(phone)})<br><strong>📍 العنوان:</strong> ${safeText(address)}<br><strong>💳 الدفع:</strong> ${safeText(payMethod)}<br><hr style="margin:6px 0; border-color:var(--border-color);"><strong>📋 الأصناف:</strong><br>${receiptItemsHTML}<hr style="margin:6px 0; border-color:var(--border-color);"><strong>💰 الإجمالي النهائي:</strong> <span style="color:var(--primary-green); font-weight:800;">${safeText(finalTotal)} ج.م</span>`;
+    document.getElementById("receipt-details").innerHTML = `
+        <strong>👤 العميل:</strong> ${safeText(name)} (${safeText(phone)})<br>
+        <strong>📍 العنوان:</strong> ${safeText(address)}<br>
+        <strong>💳 الدفع:</strong> ${safeText(payMethod)}<br>
+        <hr style="margin:6px 0; border-color:var(--border-color);">
+        <strong>📋 الأصناف:</strong><br>${receiptItemsHTML}
+        <hr style="margin:6px 0; border-color:var(--border-color);">
+        <strong>المجموع الفرعي:</strong> ${subtotalNum} ج.م<br>
+        <strong>🚚 التوصيل:</strong> ${shippingNum === 0 ? "مجاني 🎉" : shippingNum + " ج.م"}<br>
+        ${discountNum > 0 ? `<strong>🎟️ الخصم:</strong> -${discountNum} ج.م<br>` : ""}
+        <strong>💰 الإجمالي النهائي:</strong> <span style="color:var(--primary-green); font-weight:800;">${safeText(finalTotal)} ج.م</span>
+    `;
     document.getElementById("receipt-modal").style.display = "block";
     cart = []; updateCartUI();
     window.open(`https://wa.me/${storeWhatsApp}?text=${encodeURIComponent(message)}`, "_blank");
