@@ -647,13 +647,14 @@
         }
     </style>
 
-    <!-- 🚀 3D FLYING CLONE CARD TRANSITION (CLEAR 360° SPIN) -->
+    <!-- 🚀 3D FLYING CLONE CARD TRANSITION (FIXED 360° SPIN) -->
     <style id="card-fly-360">
         #fly-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(5, 18, 10, 0.82);
+            background: rgba(5, 18, 10, 0.85);
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             z-index: 99998;
             opacity: 0;
             pointer-events: none;
@@ -672,32 +673,33 @@
             box-shadow: 0 0 45px rgba(245, 211, 108, 0.95), 0 0 90px rgba(37, 211, 102, 0.55) !important;
             backface-visibility: visible !important;
             -webkit-backface-visibility: visible !important;
-            transform-style: preserve-3d !important;
             will-change: transform, top, left;
             transition:
-                top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                left 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+                top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .flying-card-clone.go-center {
             top: 50% !important;
             left: 50% !important;
-            transform: translate(-50%, -50%) perspective(900px) rotateY(0deg) scale(1.18) !important;
-            animation: cardSpin360Full 0.95s ease-in-out 0.15s forwards !important;
+            animation: cardSpin360Full 0.95s ease-in-out 0.1s forwards;
+            -webkit-animation: cardSpin360Full 0.95s ease-in-out 0.1s forwards;
         }
 
         @keyframes cardSpin360Full {
-            0%   { transform: translate(-50%, -50%) perspective(900px) rotateY(0deg) scale(1.12); opacity: 1; }
-            25%  { transform: translate(-50%, -50%) perspective(900px) rotateY(90deg) scale(1.22); opacity: 1; }
-            50%  { transform: translate(-50%, -50%) perspective(900px) rotateY(180deg) scale(1.25); opacity: 1; }
-            75%  { transform: translate(-50%, -50%) perspective(900px) rotateY(270deg) scale(1.22); opacity: 1; }
-            100% { transform: translate(-50%, -50%) perspective(900px) rotateY(360deg) scale(1.18); opacity: 1; }
+            0%   { transform: translate(-50%, -50%) perspective(900px) rotateY(0deg) scale(1.1); }
+            50%  { transform: translate(-50%, -50%) perspective(900px) rotateY(180deg) scale(1.22); }
+            100% { transform: translate(-50%, -50%) perspective(900px) rotateY(360deg) scale(1.15); }
+        }
+        @-webkit-keyframes cardSpin360Full {
+            0%   { -webkit-transform: translate(-50%, -50%) perspective(900px) rotateY(0deg) scale(1.1); }
+            50%  { -webkit-transform: translate(-50%, -50%) perspective(900px) rotateY(180deg) scale(1.22); }
+            100% { -webkit-transform: translate(-50%, -50%) perspective(900px) rotateY(360deg) scale(1.15); }
         }
 
         .flying-card-clone.fade-out {
             opacity: 0 !important;
-            transform: translate(-50%, -50%) perspective(900px) rotateY(360deg) scale(1.5) !important;
-            transition: opacity 0.3s ease, transform 0.3s ease !important;
+            transition: opacity 0.3s ease;
         }
     </style>
 </head>
